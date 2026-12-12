@@ -1625,13 +1625,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-titulo-data.rvi{background:#3b6ea5 !important; color:#fff !important;}
   .cl-sel-top{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em;}
   .cl-todos{border:1px solid #9aa79c; background:#fff; border-radius:14px; padding:4px 11px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:none; letter-spacing:0; font-family:inherit; cursor:pointer;}
-  .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+  .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; padding:10px; background:#f3f5f0; border:1px solid #dde3d8; border-radius:12px;}
   .cl-chips button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:16px; padding:6px 11px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer;}
   .cl-chips button.on{background:#a8c256; border-color:#a8c256;}
   .cl-ver{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; font-weight:700; color:#1f3d2b;}
   .cl-ver.hidden{display:none;}
   .cl-ver select{flex:1; margin:0;}
-  .mp-clima-per{display:grid; grid-template-columns:repeat(5,1fr); gap:5px;}
+  .mp-clima-per{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
   .mp-clima-per button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:10px; padding:8px 1px; font-weight:800; font-size:12.5px; font-family:inherit; white-space:nowrap;}
   .mp-clima-per button.on{background:#a8c256; border-color:#a8c256;}
   .mp-clima-graf{margin-top:10px; background:#fff; border:1px solid #e3e6df; border-radius:10px; padding:8px 6px 4px;}
@@ -1823,7 +1823,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.9</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.10</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1871,7 +1871,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <p class="mp-small mp-ajuda" id="mpClimaAjuda">Duas fontes que se completam. <b>Satélite</b>: em cada passagem (mais ou menos a cada 5 dias), mede quanto <b>do talhão</b> estava coberto de nuvem ou sombra — é exato para o talhão, mas só nos dias em que o satélite passou. <b>Passagem limpa</b> (bolinha verde) = o satélite passou e no máximo 20% do talhão estava com nuvem ou sombra: imagem boa para usar. Laranja = parcial (21 a 69%), cinza = encoberta (70% ou mais). <b>Clima (Open-Meteo)</b>: todos os dias, a nuvem média entre 8h e 17h e a chuva do dia no ponto do talhão — é estimativa de modelo para a região. Nublado = 70% ou mais do céu coberto; parcial = 40 a 70%; aberto = menos de 40%. O levantamento fica guardado para ver offline.</p>
       <div class="cl-sel-top"><span>Talhões</span><button type="button" id="clTodos" class="cl-todos">Marcar todos</button></div>
       <div class="cl-chips" id="clChips"></div>
-      <div class="mp-clima-per" id="mpClimaPer"><button type="button" data-dias="15">15 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="60">60 dias</button><button type="button" data-dias="90" class="on">90 dias</button><button type="button" data-dias="120">120 dias</button></div>
+      <div class="cl-sel-top" style="margin-top:4px"><span>Período</span></div>
+      <div class="mp-clima-per" id="mpClimaPer"><button type="button" data-dias="15">15 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="45">45 dias</button><button type="button" data-dias="60">60 dias</button><button type="button" data-dias="90" class="on">90 dias</button><button type="button" data-dias="120">120 dias</button></div>
       <button type="button" class="mp-btn" id="mpBtnClima" style="width:100%; margin-top:8px;">Levantar pluviometria e nebulosidade</button>
       <div class="cl-ver hidden" id="clVer"><span>Ver resultado de</span><select id="clSelTalhao" class="mp-select"></select></div>
       <div class="mp-small mp-auto-status" id="mpClimaStatus"></div>
@@ -3530,7 +3531,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.9</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.10</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3984,7 +3985,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.9', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.10', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
