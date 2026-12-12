@@ -1832,7 +1832,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.15</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.16</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3540,7 +3540,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.15</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.16</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3994,7 +3994,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.15', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.16', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4202,7 +4202,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.15',
+    versao: 'V2.16',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5973,6 +5973,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     return P;
   }
   function cmpDesenhar(P){
+    if(P && P.dt && P.sel){ const z = ehZona(P.sel.value); P.dt.style.display = z ? 'none' : ''; }
     const m = P.m, size = m.getSize(), dpr = window.devicePixelRatio || 1;
     const cv = P.canvas;
     cv.width = size.x * dpr; cv.height = size.y * dpr; cv.style.width = size.x + 'px'; cv.style.height = size.y + 'px';
@@ -6061,7 +6062,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const salvo = S.ndvi[S.sel]; S.ndvi[S.sel] = copia;
     try{ return renderImagemMapa(S.sel, null); } finally { S.ndvi[S.sel] = salvo; }
   }
-  function cmpRotulo(P){ return CAMADAS[P.sel.value].curto + ' ' + P.dt.value; }
+  function cmpRotulo(P){
+    if(ehZona(P.sel.value)){ const o = cmpImagem(P), L = o && o.camadas && o.camadas[P.sel.value]; return CAMADAS[P.sel.value].titulo + (L && L.zonas ? ' (safras ' + L.zonas.safras + ')' : ''); }
+    return CAMADAS[P.sel.value].curto + ' ' + P.dt.value; }
   // junta os dois lados numa imagem só, na disposição que está na tela
   async function cmpMontar(){
     const urls = [cmpImagemPainel(cmp.A), cmpImagemPainel(cmp.B)];
@@ -6927,7 +6930,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.font = 'bold 64px Arial'; ctx.fillText((fz + ' · ' + (um ? nomes[0] : nomes.length + ' talhões')).slice(0, 48), pad, 92);
     ctx.fillStyle = '#c9d7b0'; ctx.font = '44px Arial';
-    ctx.fillText('Imagem · ' + (datas.length === 1 ? datas[0] : datas.length ? datas.join(', ') : '') + ' · ' + (cam ? CAMADAS[cam].curto : 'camadas variadas'), pad, 160);
+    if(cam && ehZona(cam)){ const Lz = o1 && o1.camadas && o1.camadas[cam]; ctx.fillText(CAMADAS[cam].titulo + (Lz && Lz.zonas ? ' · safras ' + Lz.zonas.safras : ''), pad, 160); }
+    else ctx.fillText('Imagem · ' + (datas.length === 1 ? datas[0] : datas.length ? datas.join(', ') : '') + ' · ' + (cam ? CAMADAS[cam].curto : 'camadas variadas'), pad, 160);
     // imagens dos talhões (sem transparência)
     const salvo = S.ndvi; S.ndvi = {}; nomes.forEach(n => { S.ndvi[n] = Object.assign({}, salvo[n], {op: 1}); });
     try{ pintarNdvi(ctx, proj, k, true); } finally { S.ndvi = salvo; }
