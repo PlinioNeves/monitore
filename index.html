@@ -1832,7 +1832,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.12</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.13</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3540,7 +3540,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.12</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.13</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3994,7 +3994,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.12', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.13', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -5159,7 +5159,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }).join('');
   }
   const ORDEM_CAMADAS = ['tc', 'ndvi', 'ndre', 'ndmi', 'fc', 'rad'];
-  const ORDEM_TODAS = ORDEM_CAMADAS.concat(['rad30']);   // para listas (comparar, marcados)
+  const ORDEM_TODAS = ORDEM_CAMADAS.concat(['rad30', 'zn', 'zn3', 'zr', 'zr3']);   // para listas (comparar, marcados)
   const ehRadar = k => k === 'rad' || k === 'rad30';
   // botão RVI: mostra a versão em uso (RVI ou RVI 30m); tocar de novo alterna
   function botaoCamada(k, atual, tem){
@@ -5997,7 +5997,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function cmpCamadas(P, quer){
     const o = cmpImagem(P);
     const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k]) : [];
-    P.sel.innerHTML = disp.map(k => `<option value="${k}">${CAMADAS[k].curto}</option>`).join('');
+    P.sel.innerHTML = disp.map(k => `<option value="${k}">${ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto}</option>`).join('');
     P.sel.value = disp.includes(quer) ? quer : (disp.includes('ndvi') ? 'ndvi' : disp[0] || '');
   }
   function cmpLayout(pilha){
@@ -6247,7 +6247,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       || '<span class="mp-small">Carregue o KML primeiro.</span>';
     // camadas que existem em pelo menos um marcado
     const cams = ORDEM_TODAS.filter(k => m0.some(n => S.ndvi[n] && S.ndvi[n].camadas && S.ndvi[n].camadas[k]));
-    $('mpVariosCam').innerHTML = m0.length && cams.length ? cams.map(k => `<button type="button" data-cam-varios="${k}">${CAMADAS[k].curto}</button>`).join('') : '';
+    $('mpVariosCam').innerHTML = m0.length && cams.length ? cams.map(k => `<button type="button" data-cam-varios="${k}">${ehZona(k) ? CAMADAS[k].titulo.replace(' níveis', '') : CAMADAS[k].curto}</button>`).join('') : '';
   }
   function marcarComo(lista){ S.marcados = lista; renderVarios(); redesenharTudo(false); renderAjuste(); mudou(); }
   $('mpBtnVarios').addEventListener('click', () => { $('mpVarios').classList.toggle('hidden'); renderVarios(); });
