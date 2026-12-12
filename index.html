@@ -1684,9 +1684,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-mapa{position:absolute; inset:0; background:#3a4643;}
   .cmp-ctrl{position:absolute; left:6px; top:6px; right:6px; z-index:900; display:flex; flex-wrap:wrap; gap:4px; pointer-events:none;}
   .cmp-ctrl .cmp-sel{pointer-events:auto;}
-  .cmp-q{pointer-events:auto; width:32px; height:32px; border-radius:50%; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff; font-weight:800; font-size:15px; padding:0; cursor:pointer;}
-  .cmp-q.on{background:#ffeb3b; color:#1f2b29;}
-  .cmp-exp{pointer-events:auto; flex-basis:100%; background:rgba(31,43,41,.94); color:#fff; border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.4; margin-top:2px;}
+  .cmp-q{pointer-events:auto; align-self:center; width:22px; height:22px; border-radius:50%; border:1px solid rgba(255,255,255,.55); background:rgba(31,43,41,.45); color:rgba(255,255,255,.85); font-weight:700; font-size:12px; line-height:1; padding:0; cursor:pointer;}
+  .cmp-q.on{background:rgba(255,235,59,.85); color:#1f2b29; border-color:transparent;}
+  .cmp-exp{pointer-events:auto; flex-basis:100%; background:rgba(31,43,41,.85); color:#fff; border-radius:10px; padding:5px 8px; font-size:11.5px; line-height:1.3; margin-top:2px;}
   .cmp-exp b{color:#ffeb3b;}
   .cmp-exp.hidden{display:none;}
   .cmp-sel{max-width:100%; font-size:13px; font-weight:800; padding:6px 8px; border-radius:16px; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff;}
@@ -1837,7 +1837,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.17</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.18</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3545,7 +3545,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.17</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.18</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3999,7 +3999,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.17', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.18', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4207,7 +4207,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.17',
+    versao: 'V2.18',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5966,20 +5966,20 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   const CMP_CHAVE = 'sentinelcamp_comparar';
   const cmp = {A: null, B: null, sinc: false};
   const EXPLICA = {
-    tc: 'Cor real, como uma foto vista de cima. Mostra nuvem (branca), sombra de nuvem (escura), solo exposto e falhas.',
-    ndvi: 'Índice de vigor da vegetação. Verde = mais folha e biomassa; vermelho = menos, dentro deste talhão. Muito bom na fase inicial; satura quando a lavoura fecha.',
-    ndre: 'Parecido com o NDVI, mas usa a banda red-edge: continua separando diferenças com a lavoura fechada. Bom para vigor no pico e nitrogênio.',
-    ndmi: 'Umidade na folha. Ajuda a separar estresse hídrico de nutrição: vigor baixo com umidade normal aponta nutrição, praga ou doença.',
-    fc: 'Falsa cor com infravermelho: vermelho ou rosa forte = vegetação vigorosa; tons claros ou verde-azulados = solo, palha ou planta fraca. Nuvem aparece branca e sombra de nuvem, preta.',
-    rad: 'RVI: vigor medido pelo radar, que enxerga através das nuvens. Tem data própria e imagem mais granulada. Verde = mais biomassa.',
-    rad30: 'RVI suavizado 30 m: média de 3×3 pixels do radar, sem o granulado. Verde = mais biomassa.'
+    tc: 'Foto real: mostra nuvem, sombra e solo.',
+    ndvi: 'Vigor: verde = mais, vermelho = menos.',
+    ndre: 'Vigor com a lavoura já fechada.',
+    ndmi: 'Umidade na folha (estresse hídrico).',
+    fc: 'Rosa = vigor; claro = solo; branco = nuvem.',
+    rad: 'Vigor pelo radar: passa pela nuvem.',
+    rad30: 'Radar suavizado em 30 m.'
   };
   function explicaCamada(k, P){
     if(ehZona(k)){
       const o = cmpImagem(P), Lz = o && o.camadas && o.camadas[k], Z = Lz && Lz.zonas;
-      return '<b>' + CAMADAS[k].titulo + '</b>: junta as safras' + (Z ? ' ' + Z.safras : ' desde 20/21') + ' (' + (k[1] === 'r' ? 'NDRE de dezembro a janeiro, lavoura fechada' : 'NDVI de 1/nov a 15/dez, fase inicial') + '), cada safra comparada com a média do talhão. Vermelho = parte que fica abaixo da média safra após safra; verde = acima. Não é uma data: é o padrão das safras.';
+      return 'Safras' + (Z ? ' ' + Z.safras : '') + ': vermelho abaixo da média, verde acima.';
     }
-    return '<b>' + (CAMADAS[k] ? CAMADAS[k].titulo : k) + '</b>: ' + (EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : ''));
+    return EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : '');
   }
   function cmpAtualizaAjuda(P, L){ const box = $('cmpExp' + L); if(box && !box.classList.contains('hidden')) box.innerHTML = explicaCamada(P.sel.value, P); }
   function cmpCriar(idMapa, idSel){
