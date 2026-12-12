@@ -1688,6 +1688,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-q.on{background:rgba(255,235,59,.85); color:#1f2b29; border-color:transparent;}
   .cmp-exp{pointer-events:auto; flex-basis:100%; background:rgba(31,43,41,.85); color:#fff; border-radius:10px; padding:5px 8px; font-size:11.5px; line-height:1.3; margin-top:2px;}
   .cmp-exp b{color:#ffeb3b;}
+  .cmp-exp{max-height:45vh; overflow-y:auto;}
+  .cmp-exp-c{font-weight:800; white-space:normal;}
+  .cmp-exp-d{margin-top:5px; padding-top:5px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; opacity:.92;}
   .cmp-exp.hidden{display:none;}
   .cmp-sel{max-width:100%; font-size:13px; font-weight:800; padding:6px 8px; border-radius:16px; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff;}
   .cmp-mapa .leaflet-control-zoom{display:none;}
@@ -1837,7 +1840,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.18</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.19</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1944,6 +1947,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <dt>NDRE</dt><dd>Usa a banda <i>red-edge</i>. Mais sensível ao <b>teor de clorofila/nitrogênio</b> e continua diferenciando quando o NDVI já saturou. Bom para lavoura no fechamento.</dd>
               <dt>NDMI (umidade)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
               <dt>RVI (radar)</dt><dd><i>Radar Vegetation Index</i>, do satélite de <b>radar</b>: <b>enxerga através das nuvens</b>. Mostra vigor e biomassa pela forma como a lavoura devolve o sinal do radar (verde = mais biomassa). Vem da passagem mais próxima da data escolhida (até 6 dias), por isso tem <b>data própria</b>. Use quando a imagem vier com nuvem. A imagem é mais "granulada" que as outras imagens. <b>Toque de novo no botão RVI</b> para alternar para o <b>RVI 30m</b> (média de 3×3 pixels): sem o granulado, mais fácil de ler, mas com menos detalhe. Com a lavoura ainda aberta, o radar mostra mais o <b>solo</b> (umidade, rugosidade) do que a planta.</dd>
+              <dt>Zonas por histórico (Zonas NDVI e Zonas NDRE)</dt><dd>Juntam as safras desde 20/21: o <b>NDVI de 1/nov a 15/dez</b> (fase inicial) e o <b>NDRE de dezembro a janeiro</b> (lavoura fechada). Cada safra é comparada com a média do próprio talhão, e o mapa mostra o que se repete: <b>vermelho</b> = parte que fica abaixo da média safra após safra; <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>False Color (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
             </dl>
             <p class="mp-guia-tit" style="font-size:13px; margin-top:4px;">Valores da legenda</p>
@@ -3545,7 +3549,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.18</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.19</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3999,7 +4003,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.18', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.19', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4207,7 +4211,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.18',
+    versao: 'V2.19',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5977,11 +5981,19 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function explicaCamada(k, P){
     if(ehZona(k)){
       const o = cmpImagem(P), Lz = o && o.camadas && o.camadas[k], Z = Lz && Lz.zonas;
-      return 'Safras' + (Z ? ' ' + Z.safras : '') + ': vermelho abaixo da média, verde acima.';
+      return 'Média das safras: vermelho abaixo, verde acima.';
     }
     return EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : '');
   }
-  function cmpAtualizaAjuda(P, L){ const box = $('cmpExp' + L); if(box && !box.classList.contains('hidden')) box.innerHTML = explicaCamada(P.sel.value, P); }
+  const GUIA_DT = {tc: 'True Color', ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', fc: 'False Color', rad: 'RVI', rad30: 'RVI', zn: 'Zonas por histórico', zn3: 'Zonas por histórico', zr: 'Zonas por histórico', zr3: 'Zonas por histórico'};
+  function detalheCamada(k){
+    const alvo = GUIA_DT[k]; if(!alvo) return '';
+    const dt = Array.from(document.querySelectorAll('#mpCamadasAjuda dt')).find(x => x.textContent.trim().toUpperCase().startsWith(alvo.toUpperCase()));
+    const dd = dt && dt.nextElementSibling;
+    return dd && dd.tagName === 'DD' ? dd.innerHTML : '';
+  }
+  function htmlAjuda(k, P){ const d = detalheCamada(k); return '<div class="cmp-exp-c">' + explicaCamada(k, P) + '</div>' + (d ? '<div class="cmp-exp-d">' + d + '</div>' : ''); }
+  function cmpAtualizaAjuda(P, L){ const box = $('cmpExp' + L); if(box && !box.classList.contains('hidden')) box.innerHTML = htmlAjuda(P.sel.value, P); }
   function cmpCriar(idMapa, idSel){
     const m = L.map(idMapa, {zoomAnimation:false, fadeAnimation:false, attributionControl:false, zoomControl:false, maxZoom:20, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
     new CamadaFundo(TILE_URL, {maxNativeZoom:18, maxZoom:20}).addTo(m);
@@ -5992,7 +6004,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     m.on('move zoom resize viewreset', () => cmpDesenhar(P));
     P.sel.addEventListener('change', () => { cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1)); });
     const Lq = idSel.slice(-1), bq = document.querySelector('[data-cmpq="' + Lq + '"]');
-    if(bq) bq.addEventListener('click', () => { const box = $('cmpExp' + Lq); const abre = box.classList.contains('hidden'); box.classList.toggle('hidden', !abre); bq.classList.toggle('on', abre); if(abre) box.innerHTML = explicaCamada(P.sel.value, P); });
+    if(bq) bq.addEventListener('click', () => { const box = $('cmpExp' + Lq); const abre = box.classList.contains('hidden'); box.classList.toggle('hidden', !abre); bq.classList.toggle('on', abre); if(abre) box.innerHTML = htmlAjuda(P.sel.value, P); });
     P.dt.addEventListener('change', () => { cmpCamadas(P, P.sel.value); cmpDesenhar(P); });
     return P;
   }
