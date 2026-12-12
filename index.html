@@ -1628,6 +1628,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; padding:10px; background:#f3f5f0; border:1px solid #dde3d8; border-radius:12px;}
   .cl-chips button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:16px; padding:6px 11px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer;}
   .cl-chips button.on{background:#a8c256; border-color:#a8c256;}
+  .cl-pass{margin:10px 0 4px; padding:10px; background:#f7f8f5; border:1px solid #e1e6dc; border-radius:12px;}
+  .cl-pass-t{font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+  .cl-pass-l{display:flex; flex-wrap:wrap; gap:5px;}
+  .cl-p{display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid #d5dbd0; border-radius:12px; padding:3px 8px; font-size:12px; font-weight:700; color:#1f2b29;}
+  .cl-p i{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .cl-p.limpa{border-color:#00b140;} .cl-p.encoberta{color:#7a7f84;}
+  .cl-pass-a{font-size:11px; color:#5f6d64; margin-top:6px;}
   .cl-ver{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; font-weight:700; color:#1f3d2b;}
   .cl-ver.hidden{display:none;}
   .cl-ver select{flex:1; margin:0;}
@@ -1823,7 +1830,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.10</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.11</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3531,7 +3538,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.10</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.11</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3985,7 +3992,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.10', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.11', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -5503,7 +5510,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function classeDia(n){ return n == null ? 'sem' : n >= 70 ? 'nub' : n >= 40 ? 'par' : 'abe'; }
   function classePass(n){ return n == null ? 'sem' : n <= 20 ? 'limpa' : n < 70 ? 'parcial' : 'encoberta'; }
   const COR_DIA = {abe: '#f2c94c', par: '#c3c8ce', nub: '#6f7a85', sem: '#eef0ec'};
-  const COR_PASS = {limpa: '#2e9e4f', parcial: '#f08c2e', encoberta: '#8a939c', sem: '#c7ccc4'};
+  const COR_PASS = {limpa: '#00b140', parcial: '#ff8a00', encoberta: '#e3262b', sem: '#c7ccc4'};
   function graficoClima(c){
     const dias = [];
     const fim = new Date(c.fim + 'T12:00:00'), ini = new Date(c.ini + 'T12:00:00');
@@ -5582,6 +5589,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—'}</b>de chuva em ${c.tempook ? r.diasChuva : '—'} dias</div>
         <div><b>${c.s2ok ? (r.ult ? r.desde + ' dias' : 'nenhuma') : '—'}</b>${r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período'}</div>
       </div>
+      ${c.s2ok && (c.s2 || []).length ? `<div class="cl-pass"><div class="cl-pass-t">Passagens do satélite (${(c.s2 || []).length})</div><div class="cl-pass-l">${(c.s2 || []).slice().sort((a, b) => a.d < b.d ? -1 : 1).map(p => `<span class="cl-p ${classePass(p.nuvem)}"><i style="background:${COR_PASS[classePass(p.nuvem)]}"></i>${curtoDia(p.d)}${p.nuvem != null ? ' · ' + p.nuvem + '%' : ''}</span>`).join('')}</div><div class="cl-pass-a">% = nuvem ou sombra dentro do talhão naquela passagem</div></div>` : ''}
       <div class="mp-clima-txt">${c.tempook ? `Clima: ${r.cont.nub} nublados, ${r.cont.par} parciais e ${r.cont.abe} de céu aberto.` + (r.best >= 2 ? ` Maior sequência nublada: <b>${r.best} dias</b> (${curtoDia(r.bIni)} a ${curtoDia(r.bFim)}).` : '') : 'Clima: ' + esc(c.erroTempo || 'sem dados') + '.'}<br>
         Satélite: ${c.s2ok ? `${r.nPass} passagens — ${r.pc.limpa} limpas, ${r.pc.parcial} parciais, ${r.pc.encoberta} encobertas (${fonteS2}).` + (r.limpas.length ? ' Datas limpas: ' + r.limpas.slice(-6).map(curtoDia).join(', ') + '.' : '') + (r.pc.limpa === 0 || (r.desde != null && r.desde > 15) ? ' <b>Bom momento para usar a camada RVI</b> (radar), que enxerga através da nuvem.' : '') : esc(c.erroS2 || 'sem dados') + '.'}</div>`;
   }
