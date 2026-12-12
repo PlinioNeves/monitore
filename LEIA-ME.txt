@@ -1,0 +1,29 @@
+MONITORE. 2.0 — APP PARA CELULAR (V2.1)
+======================================
+
+O QUE É
+- Abre na lista de CLIENTES (cadastro): produtor → fazendas → talhões (KML/KMZ) → safra e plantio.
+- "Nova visita nesta fazenda" abre a visita da v115 (Visita, Talhões, Imagens, Clima, Relatório,
+  Histórico) já com o produtor, a fazenda e os talhões carregados.
+- O botão "‹ Voltar" (ou o voltar do celular) salva a visita e volta para o cadastro.
+- As visitas aparecem na fazenda e no histórico de cada talhão.
+- Fazenda sem KML: "Salvar sem KML por enquanto" e "+ Talhão sem KML" (só o nome). Esses talhões
+  entram na visita pelo nome; quando o KML chegar, carregue na fazenda (mesmo nome = ganha o contorno).
+
+ENDEREÇO
+- Repositório PlinioNeves/monitore → https://plinioneves.github.io/monitore/
+- A v115 continua separada em /sentinel-camp/. Os dados da 2.0 ficam num banco próprio
+  (não misturam com a v115). O código de acesso das imagens é o mesmo da v115.
+
+PUBLICAR / ATUALIZAR
+1. No repositório monitore: "Add file" > "Upload files".
+2. Arraste TODOS os arquivos desta pasta (index.html, sw.js, manifest.webmanifest e os ícones).
+3. "Commit changes". Em 1 a 2 minutos o endereço acima já mostra a versão nova.
+
+INSTALAR NO CELULAR
+- Android (Chrome): abra o endereço > menu ⋮ > "Instalar app".
+- iPhone (Safari): Compartilhar > "Adicionar à Tela de Início".
+
+BACKUP
+- Na tela de Clientes: "Salvar" gera um arquivo com todos os clientes; "Restaurar" traz de volta.
+- As visitas (fotos, pontos, relatórios) continuam com o backup da aba Histórico.
