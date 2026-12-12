@@ -1,4 +1,4 @@
-MONITORE. 2.0 — APP PARA CELULAR (V2.1)
+MONITORE. 2.0 — APP PARA CELULAR (V2.9)
 ======================================
 
 O QUE É
@@ -25,5 +25,5 @@ INSTALAR NO CELULAR
 - iPhone (Safari): Compartilhar > "Adicionar à Tela de Início".
 
 BACKUP
-- Na tela de Clientes: "Salvar" gera um arquivo com todos os clientes; "Restaurar" traz de volta.
-- As visitas (fotos, pontos, relatórios) continuam com o backup da aba Histórico.
+- Na tela de Clientes: "Backup" gera um arquivo com todos os clientes; "Restaurar" traz de volta.
+- O Backup leva tudo num arquivo só: clientes + visitas (fotos, pontos, relatórios).
