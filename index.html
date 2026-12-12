@@ -1832,7 +1832,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.13</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.14</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3540,7 +3540,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.13</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.14</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3994,7 +3994,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.13', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.14', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -5504,7 +5504,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     try{
       const r = await api('/nuvens', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({geometria: {type: 'MultiPolygon', coordinates: aneis}, dias})});
       const j = await r.json();
-      return {lista: (j.passagens || []).map(p => ({d: p.data, nuvem: p.nuvem})), noTalhao: true};
+      const lista = (j.passagens || []).map(p => ({d: p.data, nuvem: p.nuvem}));
+      if(lista.length) return {lista, noTalhao: true};
+      const bb0 = centroTalhao(t).bb;
+      const j0 = await (await api('/datas?bbox=' + [bb0.w, bb0.s, bb0.e, bb0.n].map(x => x.toFixed(5)).join(',') + '&dias=' + dias)).json();
+      return {lista: (j0.datas || []).map(p => ({d: p.data, nuvem: p.nuvem})).sort((a, b) => a.d < b.d ? -1 : 1), noTalhao: false};
     }catch(e){
       if(!/caminho n/i.test(e.message)) throw e;
       const bb = centroTalhao(t).bb;
@@ -5583,7 +5587,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const r = resumoClima(c);
     $('mpClimaStatus').textContent = 'Levantamento de ' + c.quando + ' · ' + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ')';
     $('mpClimaStatus').className = 'mp-small mp-auto-status';
-    const fonteS2 = c.s2ok ? (c.s2NoTalhao ? 'nuvem medida dentro do talhão' : 'nuvem da cena inteira — estimativa até ativar a medição por talhão') : 'não foi possível consultar';
+    const fonteS2 = c.s2ok ? (c.s2NoTalhao ? 'nuvem medida dentro do talhão' : 'nuvem da cena inteira — estimativa, sem medição própria do talhão') : 'não foi possível consultar';
     $('mpClimaRes').innerHTML =
       `<div class="mp-clima-graf">${graficoClima(c)}
         <div class="mp-clima-leg"><span><i class="b" style="background:${COR_PASS.limpa}"></i>Passagem limpa</span><span><i class="b" style="background:${COR_PASS.parcial}"></i>Parcial</span><span><i class="b" style="background:${COR_PASS.encoberta}"></i>Encoberta</span>
@@ -6811,7 +6815,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const s2 = S.ndvi[nomeTalhao] && S.ndvi[nomeTalhao].fonte === 'sentinel' ? S.ndvi[nomeTalhao] : null;
     // área do mapa: título em cima, escala embaixo, barra de cores à direita (Sentinel)
     const cam = s2 ? (s2.camada || 'ndvi') : null, fc = camadaRgb(cam), rotCam = cam ? CAMADAS[cam].titulo : 'NDVI';
-    const W = 1000, pad = 40, topo = 92, base = 64, cbW = s2 && !fc ? 130 : 0;
+    const W = 1000, pad = 40, topo = 92, base = 64, cbW = s2 && !fc ? (ehZona(cam) ? 210 : 130) : 0;
     const largMapa = W - 2*pad - cbW;
     const k = foco ? largMapa / wM : Math.min(largMapa / wM, 1100 / hM);
     const altMapa = foco ? Math.round(hM * k) : Math.round(hM * k);
@@ -6856,11 +6860,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     // legenda das zonas (caixinhas com o nome e os hectares)
     if(s2 && ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas){
       const Z = s2.camadas[cam].zonas, bx = W - cbW + 6;
-      ctx.font = '15px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for(let j = Z.niveis - 1; j >= 0; j--){
-        const y = topo + 20 + (Z.niveis - 1 - j) * 58;
-        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(bx, y, 26, 26); ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, y + .5, 25, 25);
-        ctx.fillStyle = '#222'; ctx.fillText(NOME_Z[Z.niveis][j], bx + 32, y + 7); ctx.fillText(Z.ha[j].toFixed(1).replace('.', ',') + ' ha', bx + 32, y + 23);
+        const y = topo + 20 + (Z.niveis - 1 - j) * 86;
+        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(bx, y, 40, 40); ctx.lineWidth = 1.5; ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, y + .5, 39, 39);
+        ctx.fillStyle = '#222'; ctx.font = 'bold 24px Arial'; ctx.fillText(NOME_Z[Z.niveis][j], bx + 50, y + 10);
+        ctx.font = '23px Arial'; ctx.fillText(Z.ha[j].toFixed(1).replace('.', ',') + ' ha', bx + 50, y + 36);
       }
     }
     // barra de cores vertical com valores
