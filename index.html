@@ -1840,7 +1840,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.19</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.20</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1947,7 +1947,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <dt>NDRE</dt><dd>Usa a banda <i>red-edge</i>. Mais sensível ao <b>teor de clorofila/nitrogênio</b> e continua diferenciando quando o NDVI já saturou. Bom para lavoura no fechamento.</dd>
               <dt>NDMI (umidade)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
               <dt>RVI (radar)</dt><dd><i>Radar Vegetation Index</i>, do satélite de <b>radar</b>: <b>enxerga através das nuvens</b>. Mostra vigor e biomassa pela forma como a lavoura devolve o sinal do radar (verde = mais biomassa). Vem da passagem mais próxima da data escolhida (até 6 dias), por isso tem <b>data própria</b>. Use quando a imagem vier com nuvem. A imagem é mais "granulada" que as outras imagens. <b>Toque de novo no botão RVI</b> para alternar para o <b>RVI 30m</b> (média de 3×3 pixels): sem o granulado, mais fácil de ler, mas com menos detalhe. Com a lavoura ainda aberta, o radar mostra mais o <b>solo</b> (umidade, rugosidade) do que a planta.</dd>
-              <dt>Zonas por histórico (Zonas NDVI e Zonas NDRE)</dt><dd>Juntam as safras desde 20/21: o <b>NDVI de 1/nov a 15/dez</b> (fase inicial) e o <b>NDRE de dezembro a janeiro</b> (lavoura fechada). Cada safra é comparada com a média do próprio talhão, e o mapa mostra o que se repete: <b>vermelho</b> = parte que fica abaixo da média safra após safra; <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
+              <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI de 1º de novembro a 15 de dezembro</b>, fase inicial da lavoura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
+              <dt>Zonas NDRE</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDRE de dezembro a janeiro</b>, com a lavoura já fechada, quando o NDVI satura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (vigor no pico, nitrogênio); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>False Color (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
             </dl>
             <p class="mp-guia-tit" style="font-size:13px; margin-top:4px;">Valores da legenda</p>
@@ -3549,7 +3550,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.19</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.20</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4003,7 +4004,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.19', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.20', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4211,7 +4212,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.19',
+    versao: 'V2.20',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5981,11 +5982,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function explicaCamada(k, P){
     if(ehZona(k)){
       const o = cmpImagem(P), Lz = o && o.camadas && o.camadas[k], Z = Lz && Lz.zonas;
-      return 'Média das safras: vermelho abaixo, verde acima.';
+      return (k[1] === 'r' ? 'NDRE dez–jan' : 'NDVI nov–dez') + ', safras desde 2020: vermelho abaixo, verde acima.';
     }
     return EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : '');
   }
-  const GUIA_DT = {tc: 'True Color', ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', fc: 'False Color', rad: 'RVI', rad30: 'RVI', zn: 'Zonas por histórico', zn3: 'Zonas por histórico', zr: 'Zonas por histórico', zr3: 'Zonas por histórico'};
+  const GUIA_DT = {tc: 'True Color', ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', fc: 'False Color', rad: 'RVI', rad30: 'RVI', zn: 'Zonas NDVI', zn3: 'Zonas NDVI', zr: 'Zonas NDRE', zr3: 'Zonas NDRE'};
   function detalheCamada(k){
     const alvo = GUIA_DT[k]; if(!alvo) return '';
     const dt = Array.from(document.querySelectorAll('#mpCamadasAjuda dt')).find(x => x.textContent.trim().toUpperCase().startsWith(alvo.toUpperCase()));
