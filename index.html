@@ -1684,6 +1684,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-mapa{position:absolute; inset:0; background:#3a4643;}
   .cmp-ctrl{position:absolute; left:6px; top:6px; right:6px; z-index:900; display:flex; flex-wrap:wrap; gap:4px; pointer-events:none;}
   .cmp-ctrl .cmp-sel{pointer-events:auto;}
+  .cmp-q{pointer-events:auto; width:32px; height:32px; border-radius:50%; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff; font-weight:800; font-size:15px; padding:0; cursor:pointer;}
+  .cmp-q.on{background:#ffeb3b; color:#1f2b29;}
+  .cmp-exp{pointer-events:auto; flex-basis:100%; background:rgba(31,43,41,.94); color:#fff; border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.4; margin-top:2px;}
+  .cmp-exp b{color:#ffeb3b;}
+  .cmp-exp.hidden{display:none;}
   .cmp-sel{max-width:100%; font-size:13px; font-weight:800; padding:6px 8px; border-radius:16px; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff;}
   .cmp-mapa .leaflet-control-zoom{display:none;}
   .cmp-dica{color:#cfd8d6; font-size:11.5px; padding:0 10px 6px;}
@@ -1832,7 +1837,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.16</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.17</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2120,8 +2125,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <div class="cmp-dica" id="cmpDica"></div>
   <div class="cmp-area lado" id="cmpArea">
-    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapA"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataA" aria-label="Data da primeira imagem"></select><select class="cmp-sel" id="cmpSelA" aria-label="Camada da primeira imagem"></select></div></div>
-    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapB"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataB" aria-label="Data da segunda imagem"></select><select class="cmp-sel" id="cmpSelB" aria-label="Camada da segunda imagem"></select></div></div>
+    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapA"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataA" aria-label="Data da primeira imagem"></select><select class="cmp-sel" id="cmpSelA" aria-label="Camada da primeira imagem"></select><button type="button" class="cmp-q" data-cmpq="A" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpA"></div></div></div>
+    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapB"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataB" aria-label="Data da segunda imagem"></select><select class="cmp-sel" id="cmpSelB" aria-label="Camada da segunda imagem"></select><button type="button" class="cmp-q" data-cmpq="B" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpB"></div></div></div>
   </div>
 </div>
 
@@ -3540,7 +3545,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.16</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.17</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3994,7 +3999,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.16', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.17', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4202,7 +4207,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.16',
+    versao: 'V2.17',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5960,6 +5965,23 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // ---------- comparar duas camadas do mesmo talhão ----------
   const CMP_CHAVE = 'sentinelcamp_comparar';
   const cmp = {A: null, B: null, sinc: false};
+  const EXPLICA = {
+    tc: 'Cor real, como uma foto vista de cima. Mostra nuvem (branca), sombra de nuvem (escura), solo exposto e falhas.',
+    ndvi: 'Índice de vigor da vegetação. Verde = mais folha e biomassa; vermelho = menos, dentro deste talhão. Muito bom na fase inicial; satura quando a lavoura fecha.',
+    ndre: 'Parecido com o NDVI, mas usa a banda red-edge: continua separando diferenças com a lavoura fechada. Bom para vigor no pico e nitrogênio.',
+    ndmi: 'Umidade na folha. Ajuda a separar estresse hídrico de nutrição: vigor baixo com umidade normal aponta nutrição, praga ou doença.',
+    fc: 'Falsa cor com infravermelho: vermelho ou rosa forte = vegetação vigorosa; tons claros ou verde-azulados = solo, palha ou planta fraca. Nuvem aparece branca e sombra de nuvem, preta.',
+    rad: 'RVI: vigor medido pelo radar, que enxerga através das nuvens. Tem data própria e imagem mais granulada. Verde = mais biomassa.',
+    rad30: 'RVI suavizado 30 m: média de 3×3 pixels do radar, sem o granulado. Verde = mais biomassa.'
+  };
+  function explicaCamada(k, P){
+    if(ehZona(k)){
+      const o = cmpImagem(P), Lz = o && o.camadas && o.camadas[k], Z = Lz && Lz.zonas;
+      return '<b>' + CAMADAS[k].titulo + '</b>: junta as safras' + (Z ? ' ' + Z.safras : ' desde 20/21') + ' (' + (k[1] === 'r' ? 'NDRE de dezembro a janeiro, lavoura fechada' : 'NDVI de 1/nov a 15/dez, fase inicial') + '), cada safra comparada com a média do talhão. Vermelho = parte que fica abaixo da média safra após safra; verde = acima. Não é uma data: é o padrão das safras.';
+    }
+    return '<b>' + (CAMADAS[k] ? CAMADAS[k].titulo : k) + '</b>: ' + (EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : ''));
+  }
+  function cmpAtualizaAjuda(P, L){ const box = $('cmpExp' + L); if(box && !box.classList.contains('hidden')) box.innerHTML = explicaCamada(P.sel.value, P); }
   function cmpCriar(idMapa, idSel){
     const m = L.map(idMapa, {zoomAnimation:false, fadeAnimation:false, attributionControl:false, zoomControl:false, maxZoom:20, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
     new CamadaFundo(TILE_URL, {maxNativeZoom:18, maxZoom:20}).addTo(m);
@@ -5968,7 +5990,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const linhas = L.layerGroup().addTo(m);
     const P = {m, canvas, linhas, sel: $(idSel), dt: $(idSel.replace('Sel', 'Data'))};
     m.on('move zoom resize viewreset', () => cmpDesenhar(P));
-    P.sel.addEventListener('change', () => cmpDesenhar(P));
+    P.sel.addEventListener('change', () => { cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1)); });
+    const Lq = idSel.slice(-1), bq = document.querySelector('[data-cmpq="' + Lq + '"]');
+    if(bq) bq.addEventListener('click', () => { const box = $('cmpExp' + Lq); const abre = box.classList.contains('hidden'); box.classList.toggle('hidden', !abre); bq.classList.toggle('on', abre); if(abre) box.innerHTML = explicaCamada(P.sel.value, P); });
     P.dt.addEventListener('change', () => { cmpCamadas(P, P.sel.value); cmpDesenhar(P); });
     return P;
   }
