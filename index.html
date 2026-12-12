@@ -1840,7 +1840,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.20</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.21</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1947,7 +1947,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <dt>NDRE</dt><dd>Usa a banda <i>red-edge</i>. Mais sensível ao <b>teor de clorofila/nitrogênio</b> e continua diferenciando quando o NDVI já saturou. Bom para lavoura no fechamento.</dd>
               <dt>NDMI (umidade)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
               <dt>RVI (radar)</dt><dd><i>Radar Vegetation Index</i>, do satélite de <b>radar</b>: <b>enxerga através das nuvens</b>. Mostra vigor e biomassa pela forma como a lavoura devolve o sinal do radar (verde = mais biomassa). Vem da passagem mais próxima da data escolhida (até 6 dias), por isso tem <b>data própria</b>. Use quando a imagem vier com nuvem. A imagem é mais "granulada" que as outras imagens. <b>Toque de novo no botão RVI</b> para alternar para o <b>RVI 30m</b> (média de 3×3 pixels): sem o granulado, mais fácil de ler, mas com menos detalhe. Com a lavoura ainda aberta, o radar mostra mais o <b>solo</b> (umidade, rugosidade) do que a planta.</dd>
-              <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI de 1º de novembro a 15 de dezembro</b>, fase inicial da lavoura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
+              <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI de 1º de novembro a 31 de dezembro</b>, fase inicial da lavoura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>Zonas NDRE</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDRE de dezembro a janeiro</b>, com a lavoura já fechada, quando o NDVI satura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (vigor no pico, nitrogênio); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>False Color (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
             </dl>
@@ -3550,7 +3550,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.20</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.21</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4004,7 +4004,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.20', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.21', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4212,7 +4212,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.20',
+    versao: 'V2.21',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5155,8 +5155,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   };
   CAMADAS.rad = {curto: 'RVI', titulo: 'RVI (radar)', dica: 'vigor pelo radar, enxerga através das nuvens; verde = mais biomassa'};
   CAMADAS.rad30 = {curto: 'RVI 30m', titulo: 'RVI suavizado 30 m (radar)', dica: 'média de 3×3 pixels do radar, sem o granulado; verde = mais biomassa'};
-  CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 15/dez, cada safra comparada com a média do talhão'};
-  CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 15/dez, cada safra comparada com a média do talhão'};
+  CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
+  CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
   CAMADAS.zr  = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (5 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
   CAMADAS.zr3 = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (3 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
   const ehZona = k => k === 'zn' || k === 'zn3' || k === 'zr' || k === 'zr3';
@@ -5366,10 +5366,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     return feitos;
   }
   // ---------- zonas por histórico ----------
+  const JAN_Z = {ndvi: '11-01/12-31', ndre: '12-01/01-31'};
   function janelasZonas(ind){
     const hoje = new Date(), lista = [];
     for(let y = 2020; y < 2100; y++){
-      const ini = ind === 'ndre' ? y + '-12-01' : y + '-11-01', fim = ind === 'ndre' ? (y + 1) + '-01-31' : y + '-12-15';
+      const ini = ind === 'ndre' ? y + '-12-01' : y + '-11-01', fim = ind === 'ndre' ? (y + 1) + '-01-31' : y + '-12-31';
       if(new Date(fim + 'T23:59:59') > hoje) break;
       lista.push({safra: String(y % 100).padStart(2, '0') + '/' + String((y + 1) % 100).padStart(2, '0'), ini, fim});
     }
@@ -5426,7 +5427,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         const cls = new Int8Array(mm.length).fill(-1), ha = new Array(niv).fill(0);
         for(let i = 0; i < mm.length; i++) if(isFinite(mm[i])){ const z = (mm[i] - me) / sd; let c = 0; while(c < cortes.length && z >= cortes[c]) c++; cls[i] = c; ha[c] += haPx; }
         o.camadas[niv === 5 ? base : base + '3'] = {img: pngDe(A.w, A.h, i => cls[i] >= 0 ? COR_Z[niv][cls[i]] : null), vmin: 0, vmax: niv - 1, med: NaN,
-          zonas: {niveis: niv, ha, anos: A.anos.length, safras: A.anos[0] + ' a ' + A.anos[A.anos.length - 1], indice: ind}};
+          zonas: {niveis: niv, ha, anos: A.anos.length, safras: A.anos[0] + ' a ' + A.anos[A.anos.length - 1], indice: ind, jan: JAN_Z[ind]}};
       });
       n++;
     });
@@ -6523,7 +6524,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const alvos = [...new Set((S.sel ? [S.sel] : []).concat(marcados()))].filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
       if(!alvos.length){ toast('Baixe primeiro uma imagem do satélite deste talhão (Buscar imagens).', 3000); return; }
       const ref = S.ndvi[alvos[0]];
-      const faltam = alvos.filter(n => !S.ndvi[n].camadas[base]);
+      const faltam = alvos.filter(n => { const c = S.ndvi[n].camadas[base]; return !c || !c.zonas || c.zonas.jan !== JAN_Z[ind]; });
       if(faltam.length){ const ok = await calcularZonas(ind, faltam); if(!ok) return; }
       const atual = ref.camada;
       const k = atual === base ? base + '3' : atual === base + '3' ? base : base;
