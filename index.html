@@ -1690,7 +1690,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-dica:empty{display:none;}
   .lagarta-ov{position:fixed; inset:0; z-index:2500; display:flex; align-items:center; justify-content:center; background:rgba(20,28,27,.35); pointer-events:auto;}
   .lagarta-ov.hidden{display:none;}
-  .lagarta-card{background:#fff; border-radius:16px; padding:14px 16px 12px; box-shadow:0 6px 24px rgba(0,0,0,.35); text-align:center; width:272px;}
+  .lagarta-card{background:#fff; border-radius:0; padding:14px 0 12px; box-shadow:0 6px 24px rgba(0,0,0,.35); text-align:center; width:100%;}
+  .lagarta-card svg{display:block; width:100%; height:70px;}
+  .lagarta-txt{padding:0 14px;}
   .lagarta-txt{font-size:13px; font-weight:800; color:var(--dark); margin-top:2px;}
   .campo-falta{border-color:#c0392b !important; background:#fdecea !important;}
   .mp-nome-talhao{position:absolute; right:10px; top:10px; z-index:800; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:rgba(31,43,41,.9); color:#fff; font-size:13px; font-weight:800; padding:6px 11px; border-radius:16px; box-shadow:0 1px 4px rgba(0,0,0,.3); border:2px solid #ffeb3b;}
@@ -1830,7 +1832,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.11</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.12</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2101,8 +2103,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class="toast" id="toast"></div>
 <div class="lagarta-ov hidden" id="lagartaOv">
   <div class="lagarta-card">
-    <svg id="lagartaSvg" viewBox="0 0 240 70" width="240" height="70" aria-hidden="true">
-      <path d="M0 58 Q60 52 120 58 T240 58" fill="none" stroke="#8fbf4a" stroke-width="5" stroke-linecap="round"/>
+    <svg id="lagartaSvg" viewBox="0 0 240 70" height="70" aria-hidden="true">
+      <path id="lagartaChao" d="M0 58 Q60 52 120 58 T240 58" fill="none" stroke="#8fbf4a" stroke-width="5" stroke-linecap="round"/>
       <g id="lagartaCorpo"></g>
     </svg>
     <div class="lagarta-txt" id="lagartaTxt">Processando...</div>
@@ -3538,7 +3540,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.11</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.12</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3992,7 +3994,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.11', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.12', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4861,7 +4863,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // ---------- "processando": lagarta falsa-medideira andando ----------
   const lagarta = {raf: null, t0: 0, n: 0};
   function lagartaDesenhar(t){
-    const L = 56, S = 26, CIC = 1100, W = 240, y = 54;            // comprimento, passo, ms por passo
+    const L = 56, S = 26, CIC = 1100, W = lagarta.W || 240, y = 54;   // comprimento, passo, ms por passo
     const ciclo = (t - lagarta.t0) / CIC, k = Math.floor(ciclo), f = ciclo - k;
     const base = ((k * S) % (W + L)) - L;                         // onde está o rabo no começo do passo
     let cauda, cabeca;
@@ -4881,6 +4883,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function processando(txt){
     $('lagartaTxt').textContent = txt || 'Processando...';
     $('lagartaOv').classList.remove('hidden');
+    // a faixa acompanha a largura da tela (1 unidade = 1 pixel)
+    const sv = $('lagartaSvg'), W = Math.max(240, Math.round(sv.getBoundingClientRect().width || 240));
+    if(W !== lagarta.W){ lagarta.W = W; sv.setAttribute('viewBox', '0 0 ' + W + ' 70'); $('lagartaChao').setAttribute('d', 'M0 58 Q' + (W / 4) + ' 52 ' + (W / 2) + ' 58 T' + W + ' 58'); }
     if(!lagarta.raf){ lagarta.t0 = performance.now(); lagarta.raf = requestAnimationFrame(lagartaDesenhar); }
   }
   function fimProcessando(){
