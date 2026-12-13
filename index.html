@@ -1623,6 +1623,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-data .mp-rvi{display:inline-block; margin-top:3px; background:#e4ecf6; color:#2f5f93; border-radius:8px; padding:1px 6px; font-size:10.5px; font-weight:800; line-height:1.4;}
   .mp-data .mp-rvi.sem{background:#f1f2ef; color:#8a938e;}
   .mp-titulo-data.rvi{background:#3b6ea5 !important; color:#fff !important;}
+  .cl-ajuda p{margin:0 0 7px;}
+  .cl-ajuda i.b{display:inline-block; width:9px; height:9px; border-radius:50%; vertical-align:0;}
+  .cl-conf{display:inline-block; font-size:10.5px; font-weight:800; border-radius:8px; padding:0 6px; margin-left:2px;}
+  .cl-conf.ok{background:#d8f1df; color:#14622f;} .cl-conf.medio{background:#fff1cc; color:#7a5a00;} .cl-conf.baixo{background:#fde2e1; color:#9b1c1c;}
   .cl-sel-top{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em;}
   .cl-todos{border:1px solid #9aa79c; background:#fff; border-radius:14px; padding:4px 11px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:none; letter-spacing:0; font-family:inherit; cursor:pointer;}
   .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; padding:10px; background:#f3f5f0; border:1px solid #dde3d8; border-radius:12px;}
@@ -1842,7 +1846,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.22</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.23</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1887,7 +1891,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="screen hidden" id="screen-clima" style="padding-bottom:40px;">
     <div class="section mp-sec" id="mpClimaSec">
       <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;"><span>Pluviometria e nebulosidade <button type="button" class="mp-q" data-q="mpClimaAjuda" title="Como é calculado">?</button></span></div>
-      <p class="mp-small mp-ajuda" id="mpClimaAjuda">Duas fontes que se completam. <b>Satélite</b>: em cada passagem (mais ou menos a cada 5 dias), mede quanto <b>do talhão</b> estava coberto de nuvem ou sombra — é exato para o talhão, mas só nos dias em que o satélite passou. <b>Passagem limpa</b> (bolinha verde) = o satélite passou e no máximo 20% do talhão estava com nuvem ou sombra: imagem boa para usar. Laranja = parcial (21 a 69%), cinza = encoberta (70% ou mais). <b>Clima (Open-Meteo)</b>: todos os dias, a nuvem média entre 8h e 17h e a chuva do dia no ponto do talhão — é estimativa de modelo para a região. Nublado = 70% ou mais do céu coberto; parcial = 40 a 70%; aberto = menos de 40%. O levantamento fica guardado para ver offline.</p>
+      <div class="mp-small mp-ajuda cl-ajuda" id="mpClimaAjuda">
+        <p><b>De onde vêm estes dados</b> — duas fontes que se completam:</p>
+        <p><b>1. Satélite (coluna "Sat.", bolinhas)</b> — imagem real tirada por cima do talhão, a cada 2 a 5 dias, por volta das 10h. Mede quanto <b>do próprio talhão</b> estava com nuvem ou sombra. Só aparece nos dias em que o satélite passou. <span class="cl-conf ok">Confiável</span><br>
+        <i class="b" style="background:#00b140"></i> limpa (até 20%: imagem boa para usar) · <i class="b" style="background:#ff8a00"></i> parcial (21 a 69%) · <i class="b" style="background:#e3262b"></i> encoberta (70% ou mais). Nuvem muito fina às vezes escapa: confira no True Color.</p>
+        <p><b>2. Clima (coluna "Céu" e chuva)</b> — estimativa diária do serviço Open-Meteo, feita por modelos de previsão do tempo (alimentados por estações, radares e satélites meteorológicos) para o ponto central do talhão, numa grade de alguns quilômetros.<br>
+        • <b>Céu</b>: nuvem média das 8h às 17h — aberto (menos de 40%), parcial (40 a 70%), nublado (70% ou mais). <span class="cl-conf medio">Bom para períodos</span><br>
+        • <b>Chuva (mm)</b>: soma do dia. Pancadas de chuva variam muito de uma fazenda para outra. <span class="cl-conf baixo">Estimativa — o pluviômetro da fazenda vale mais</span></p>
+        <p>O levantamento fica guardado no celular para ver sem internet.</p>
+      </div>
       <div class="cl-sel-top"><span>Talhões</span><button type="button" id="clTodos" class="cl-todos">Marcar todos</button></div>
       <div class="cl-chips" id="clChips"></div>
       <div class="cl-sel-top" style="margin-top:4px"><span>Período</span></div>
@@ -3552,7 +3564,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.22</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.23</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4006,7 +4018,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.22', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.23', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4214,7 +4226,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.22',
+    versao: 'V2.23',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
