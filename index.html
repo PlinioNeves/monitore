@@ -1846,7 +1846,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.25</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.26</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3564,7 +3564,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.25</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.26</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4018,7 +4018,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.25', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.26', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4226,7 +4226,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.25',
+    versao: 'V2.26',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6262,14 +6262,15 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     try{ pintarNdvi(ctx, (la, lo) => map.latLngToContainerPoint([la, lo]), pxPorM, true, true); } finally { S.ndvi = salvoN; }
   }
 
+  const SELO_OK = '<i class="mp-pin-ok"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 10 18 20 6"/></svg></i>';
   function iconePonto(p){
     const cor = p.tipo === 'ref' ? '#2471a3' : '#c0392b';
     const borda = p.status === 'confirmado' ? '#acc050' : (p.status === 'descartado' ? '#888' : '#fff');
     if(p.id === S.alvo)   // ponto selecionado: maior, borda amarela e pulsando
       return L.divIcon({className:'', iconSize:[36,36], iconAnchor:[18,36],
-        html:`<div class="mp-pin alvo" style="background:${cor}"><span>${p.num}</span></div>`});
+        html:`<div class="mp-pin alvo" style="background:${cor}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK.replace('mp-pin-ok', 'mp-pin-ok g') : ''}`});
     return L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,26],
-      html:`<div class="mp-pin" style="background:${cor}; border-color:${borda}"><span>${p.num}</span></div>`});
+      html:`<div class="mp-pin" style="background:${cor}; border-color:${borda}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK : ''}`});
   }
   function redesenharTudo(enquadrar){ redesenharTudo0(enquadrar); rotaGuia(); }
   function redesenharTudo0(enquadrar){
@@ -6853,8 +6854,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     $('mpPontos').innerHTML = lista.sort((a, b) => a.num - b.num).map(p => {
       const d = gpsPos ? fmtDist(distM(gpsPos, [p.lat, p.lng])) + ' a ' + rumo(gpsPos, [p.lat, p.lng]) : '';
-      return `<div class="mp-ponto${p.tipo === 'ref' ? ' ref' : ''}${S.alvo === p.id ? ' alvo' : ''}" data-p="${p.id}">
-        <div class="mp-ponto-top"><span class="nome">Ponto ${p.num}${S.sel ? '' : ' · ' + esc(p.talhao || 'sem talhão')}</span><span class="dist">${d}</span>
+      return `<div class="mp-ponto${p.tipo === 'ref' ? ' ref' : ''}${S.alvo === p.id ? ' alvo' : ''}${pontoFeito(p) ? ' feito' : ''}" data-p="${p.id}">
+        <div class="mp-ponto-top"><span class="nome">Ponto ${p.num}${S.sel ? '' : ' · ' + esc(p.talhao || 'sem talhão')}<span class="mp-feito-tag">✓ Feito</span></span><span class="dist">${d}</span>
           <button type="button" class="mp-ic" data-a="foto" title="Tirar foto do ponto" aria-label="Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
           <button type="button" class="mp-ic" data-a="del" title="Excluir ponto" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
         </div>
@@ -6866,6 +6867,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       card.querySelectorAll('[data-campo]').forEach(el => el.addEventListener(el.tagName === 'TEXTAREA' ? 'input' : 'change', () => {
         p[el.dataset.campo] = el.value;
         if(el.dataset.campo === 'nota' && app()) app().getTalhoes().forEach(t => (t.items || []).forEach(it => { if(it.pontoId === p.id) it.caption = el.value; }));
+        if(el.dataset.campo === 'nota') atualizarFeito(p, card);
         if(el.tagName !== 'TEXTAREA'){ redesenharTudo(false); card.classList.toggle('ref', p.tipo === 'ref'); }
         mudou();
       }));
@@ -7306,8 +7308,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
 
   // ---------- visita guiada ----------
   function pontoFeito(p){
-    if(String(p.nota || '').trim()) return true;
-    try{ return app().getTalhoes().some(t => (t.items || []).some(it => it.pontoId === p.id)); }catch(_){ return false; }
+    return !!String(p.nota || '').trim();
   }
   function guiaHtml(p){
     const g = p.guia; if(!g) return '';
@@ -7315,6 +7316,16 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     return `<div class="mp-gp"><div class="mp-gp-top"><span class="mp-gp-tag">Visita guiada${g.tipoTxt ? ' · ' + esc(g.tipoTxt) : ''}</span><span class="mp-gp-st${ok ? ' ok' : ''}">${ok ? '✓ feito' : 'pendente'}</span></div>`
       + (g.prioridade ? `<div><b>Prioridade:</b> ${esc(g.prioridade)}</div>` : '') + (g.por ? `<div><b>Por que está lá:</b> ${esc(g.por)}</div>` : '') + (g.ver ? `<div><b>O que ver:</b> ${esc(g.ver)}</div>` : '')
       + `<button type="button" class="mp-gp-ir" data-a="ir">➤ Ir até o ponto</button></div>`;
+  }
+  // troca o destaque do cartão, o selo do alfinete e a contagem sem redesenhar a lista (não perde o teclado)
+  function atualizarFeito(p, card){
+    const ok = pontoFeito(p);
+    if(card.classList.contains('feito') === ok) return;
+    card.classList.toggle('feito', ok);
+    const st = card.querySelector('.mp-gp-st'); if(st){ st.classList.toggle('ok', ok); st.textContent = ok ? '✓ feito' : 'pendente'; }
+    if(marcadores[p.id]) marcadores[p.id].setIcon(iconePonto(p));
+    const lista = S.pontos.filter(x => !S.sel || x.talhao === S.sel), lg = lista.filter(x => x.guia);
+    if(lg.length) $('mpPontosCount').textContent = lg.filter(pontoFeito).length + ' de ' + lg.length + ' feitos';
   }
   function rotaGuia(){
     if(!map || !polyLayer) return;
@@ -7350,6 +7361,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     .mp-gp-tag{flex:1;font-size:11.5px;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;color:#1f5a5a}
     .mp-gp-st{font-size:12px;font-weight:bold;border-radius:8px;padding:2px 8px;background:#fbedc4;color:#8a6200}
     .mp-gp-st.ok{background:#eef5df;color:#3d5a10}
+    .mp-ponto.feito{background:#eef7e4;border-top-color:#7fbf4d;border-right-color:#7fbf4d;border-bottom-color:#7fbf4d;box-shadow:0 0 0 1px #7fbf4d}
+    .mp-ponto.feito .mp-gp-st{display:none}
+    .mp-ponto.feito textarea{border-color:#5c9e2e;background:#fff}
+    .mp-feito-tag{display:none;font-size:12px;font-weight:bold;color:#fff;background:#1e9e3e;border-radius:10px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+    .mp-ponto.feito .mp-feito-tag{display:inline-block}
+    .mp-pin-ok{position:absolute;left:16px;top:-9px;width:17px;height:17px;border-radius:50%;background:#1e9e3e;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+    .mp-pin-ok.g{left:24px;top:-8px}
     .mp-gp-ir{margin-top:8px;border:1px solid #9aa79c;background:#fff;border-radius:14px;padding:5px 12px;font-size:13px;font-weight:bold;color:#1f3d2b;font-family:inherit;cursor:pointer}
   </style>`);
 
@@ -7385,7 +7403,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     onShowClima(){ if(S.sel) climaNome = S.sel; renderClima(); },
     paginasClima: (c, nome) => paginasClima(c, nome),
     talhoesComPontos(){ return [...new Set(S.pontos.map(p => p.talhao).filter(Boolean))]; },
-    notaPonto(id, txt){ const p = S.pontos.find(x => x.id === id); if(!p || p.nota === txt) return; p.nota = txt; renderPontos(); mudou(); },
+    notaPonto(id, txt){ const p = S.pontos.find(x => x.id === id); if(!p || p.nota === txt) return; p.nota = txt; renderPontos(); if(marcadores[id]) marcadores[id].setIcon(iconePonto(p)); mudou(); },
     // pontos do talhão que ainda não têm foto: entram no relatório com o recorte do mapa e a anotação como legenda
     itensPontos(nomeTalhao, items){
       const comFoto = new Set((items || []).filter(it => it.pontoId).map(it => it.pontoId));
