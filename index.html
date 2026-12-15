@@ -1846,7 +1846,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.27</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.28</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3564,7 +3564,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.27</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.28</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4018,7 +4018,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.27', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.28', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4226,7 +4226,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.27',
+    versao: 'V2.28',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5181,6 +5181,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   };
   CAMADAS.rad = {curto: 'RVI', titulo: 'RVI (radar)', dica: 'vigor pelo radar, enxerga através das nuvens; verde = mais biomassa'};
   CAMADAS.rad30 = {curto: 'RVI 30m', titulo: 'RVI suavizado 30 m (radar)', dica: 'média de 3×3 pixels do radar, sem o granulado; verde = mais biomassa'};
+  CAMADAS.ndvi.titulo = 'NDVI contrastado';
   CAMADAS.ndvif = {curto: 'NDVI 0–1', titulo: 'NDVI escala fixa (0 a 1)', dica: 'mesmas cores para todas as datas e talhões — bom para comparar'};
   CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
   CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
@@ -5202,7 +5203,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // botão RVI: mostra a versão em uso (RVI ou RVI 30m); tocar de novo alterna
   function botaoCamada(k, atual, tem){
     const on = k === atual || (k === 'rad' && atual === 'rad30') || (k === 'ndvi' && atual === 'ndvif');
-    const rot = k === 'rad' && atual === 'rad30' ? CAMADAS.rad30.curto : k === 'ndvi' && atual === 'ndvif' ? CAMADAS.ndvif.curto : CAMADAS[k].curto;
+    const rot = k === 'rad' && atual === 'rad30' ? CAMADAS.rad30.curto : k === 'ndvi' && atual === 'ndvif' ? CAMADAS.ndvif.curto : k === 'ndvi' && atual === 'ndvi' ? 'NDVI Contr.' : CAMADAS[k].curto;
     return `<button type="button" data-cam="${k}" class="${on ? 'on' : ''}"${tem ? '' : ' disabled title="faltou banda no download"'}${k === 'rad' ? ' title="Toque de novo para alternar entre RVI e RVI 30m"' : k === 'ndvi' ? ' title="Toque de novo para alternar entre contrastado e escala fixa"' : ''}>${rot}</button>`;
   }
   let ndviPref = 'ndvi'; try{ if(localStorage.getItem('monitore2_ndvi') === 'ndvif') ndviPref = 'ndvif'; }catch(_){}
@@ -6714,7 +6715,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(o && o.fonte === 'sentinel'){
       const cam = CAMADAS[o.camada || 'ndvi'];
       curto = (ehZona(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].zonas) ? 'safras ' + o.camadas[o.camada].zonas.safras : (ehRadar(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].data) ? o.camadas[o.camada].data : (o.data || 'Satélite');
-      txt = '🛰 ' + curto + ' <small>· ' + (cam ? cam.curto : 'NDVI') + '</small>';
+      txt = '🛰 ' + curto + ' <small>· ' + (cam ? (cam === CAMADAS.ndvi ? 'NDVI contr.' : cam.curto) : 'NDVI') + '</small>';
     } else if(o){
       curto = o.fonte === 'kmz' ? 'KMZ' : 'print';
       txt = 'Imagem: ' + curto;
