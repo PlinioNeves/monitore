@@ -1846,7 +1846,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.26</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.27</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3564,7 +3564,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.26</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.27</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4018,7 +4018,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.26', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.27', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4226,7 +4226,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.26',
+    versao: 'V2.27',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5181,6 +5181,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   };
   CAMADAS.rad = {curto: 'RVI', titulo: 'RVI (radar)', dica: 'vigor pelo radar, enxerga através das nuvens; verde = mais biomassa'};
   CAMADAS.rad30 = {curto: 'RVI 30m', titulo: 'RVI suavizado 30 m (radar)', dica: 'média de 3×3 pixels do radar, sem o granulado; verde = mais biomassa'};
+  CAMADAS.ndvif = {curto: 'NDVI 0–1', titulo: 'NDVI escala fixa (0 a 1)', dica: 'mesmas cores para todas as datas e talhões — bom para comparar'};
   CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
   CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
   CAMADAS.zr  = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (5 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
@@ -5200,9 +5201,18 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   const ehRadar = k => k === 'rad' || k === 'rad30';
   // botão RVI: mostra a versão em uso (RVI ou RVI 30m); tocar de novo alterna
   function botaoCamada(k, atual, tem){
-    const on = k === atual || (k === 'rad' && atual === 'rad30');
-    const rot = k === 'rad' && atual === 'rad30' ? CAMADAS.rad30.curto : CAMADAS[k].curto;
-    return `<button type="button" data-cam="${k}" class="${on ? 'on' : ''}"${tem ? '' : ' disabled title="faltou banda no download"'}${k === 'rad' ? ' title="Toque de novo para alternar entre RVI e RVI 30m"' : ''}>${rot}</button>`;
+    const on = k === atual || (k === 'rad' && atual === 'rad30') || (k === 'ndvi' && atual === 'ndvif');
+    const rot = k === 'rad' && atual === 'rad30' ? CAMADAS.rad30.curto : k === 'ndvi' && atual === 'ndvif' ? CAMADAS.ndvif.curto : CAMADAS[k].curto;
+    return `<button type="button" data-cam="${k}" class="${on ? 'on' : ''}"${tem ? '' : ' disabled title="faltou banda no download"'}${k === 'rad' ? ' title="Toque de novo para alternar entre RVI e RVI 30m"' : k === 'ndvi' ? ' title="Toque de novo para alternar entre contrastado e escala fixa"' : ''}>${rot}</button>`;
+  }
+  let ndviPref = 'ndvi'; try{ if(localStorage.getItem('monitore2_ndvi') === 'ndvif') ndviPref = 'ndvif'; }catch(_){}
+  // NDVI em escala fixa, feito da grade guardada (serve também para imagens já baixadas)
+  function garantirNdviFixo(x){
+    if(!x || !x.camadas) return false;
+    if(x.camadas.ndvif) return true;
+    const L = x.camadas.ndvi, v = gradeDe(L); if(!v || !L.grade.W) return false;
+    x.camadas.ndvif = Object.assign({}, L, {img: pngDe(L.grade.W, L.grade.H, i => isFinite(v[i]) ? corNdvi(Math.max(0, Math.min(1, v[i]))) : null), vmin: 0, vmax: 1, fixa: true});
+    return true;
   }
   let rviPref = 'rad'; try{ if(localStorage.getItem('monitore2_rvi') === 'rad30') rviPref = 'rad30'; }catch(_){}
   const camadaRgb = k => k === 'fc' || k === 'tc';
@@ -5384,6 +5394,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const cLat = (g.n + g.s) / 2, cLng = (g.e + g.w) / 2;
       const o = {fonte: 'sentinel', data: cena.data, nuvem, cLat, cLng, wM: (g.e - g.w) * mLng(cLat), hM: (g.n - g.s) * mLat, rot: 0,
         op: ant && ant.op != null ? ant.op : 0.85, clip: true, camada: ant && ant.camada && camadas[ant.camada] ? ant.camada : 'ndvi', camadas};
+      if(ant && ant.camada === 'ndvif' && garantirNdviFixo(o)) o.camada = 'ndvif';
       usarCamada(o, o.camada);
       guardarAnterior(t.nome, ant, o);
       S.ndvi[t.nome] = o;
@@ -6613,12 +6624,21 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       k = atual === 'rad' ? 'rad30' : atual === 'rad30' ? 'rad' : rviPref;
       rviPref = k; try{ localStorage.setItem('monitore2_rvi', k); }catch(_){}
     }
+
+    if(k === 'ndvi'){
+      const ref = o || S.ndvi[marcados()[0]];
+      const atual = ref && ref.camada;
+      k = atual === 'ndvi' ? 'ndvif' : atual === 'ndvif' ? 'ndvi' : ndviPref;
+      ndviPref = k; try{ localStorage.setItem('monitore2_ndvi', k); }catch(_){}
+      if(k === 'ndvif') [...new Set((S.sel ? [S.sel] : []).concat(marcados()))].forEach(nome => garantirNdviFixo(S.ndvi[nome]));
+    }
     // muda o selecionado e todos os talhões marcados juntos
     const alvos = [...new Set((S.sel ? [S.sel] : []).concat(marcados()))];
     let n = 0;
     alvos.forEach(nome => { const x = S.ndvi[nome]; if(!x || !x.camadas) return; const kk = x.camadas[k] ? k : (k === 'rad30' && x.camadas.rad ? 'rad' : null); if(kk){ usarCamada(x, kk); n++; } });
     renderAjuste(); desenharNdvi(); mudou();
     if(n > 1) toast(CAMADAS[k].curto + ' em ' + n + ' talhões.', 1800);
+    else if(k === 'ndvif' || (k === 'ndvi' && n)) toast(k === 'ndvif' ? 'NDVI escala fixa (0 a 1) · toque de novo para o contrastado' : 'NDVI contrastado no talhão · toque de novo para a escala fixa', 2200);
     else if(ehRadar(k)) toast(k === 'rad30' ? 'RVI suavizado 30 m · toque de novo para o RVI normal' : 'RVI normal (10 m) · toque de novo para o suavizado 30 m', 2200);
   });
   $('mpBtnSugerir').addEventListener('click', () => {
@@ -6730,10 +6750,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       $('mpCamadas').innerHTML = o.camadas ? ORDEM_CAMADAS.map(k => botaoCamada(k, cam, !!o.camadas[k])).join('') + botoesZonas(cam) : '';
       $('mpCamadas').classList.add('com-zonas');
       $('mpLegBarra').classList.toggle('hidden', fc);
-      $('mpLegMeio').textContent = fc ? '' : 'contraste dentro do talhão';
+      $('mpLegMeio').textContent = fc ? '' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão';
       $('mpLegMin').textContent = fc ? '' : fmtN(o.vmin); $('mpLegMax').textContent = fc ? '' : fmtN(o.vmax);
       $('mpAjusteInfo').textContent = 'Imagem' + (o.data ? ' de ' + o.data : '') + ' · ' + C.titulo + ': ' + C.dica + '.'
         + (cam === 'tc' ? ' A nuvem aparece de verdade (branca), sem o cinza das outras camadas.' : fc ? ' Cores reforçadas dentro do talhão.' : ' Mediana do talhão: ' + fmtN(o.med) + '. Vermelho = mais baixo, verde = mais alto, dentro deste talhão.');
+      if(cam === 'ndvif') $('mpAjusteInfo').textContent = 'Imagem' + (o.data ? ' de ' + o.data : '') + ' · NDVI em escala fixa (0 a 1): mesmas cores para todas as datas e talhões, bom para comparar. Mediana do talhão: ' + fmtN(o.med) + '. Toque em NDVI de novo para o contrastado.';
       $('mpGuiaAtual').textContent = 'Agora: ' + $('mpAjusteInfo').textContent;
       $('mpNuvem').textContent = nuvemTxt(o); $('mpNuvemAjuda').textContent = nuvemAjuda(o);
       $('mpNuvem').className = 'mp-nuvem' + (o.nuvem == null ? ' aviso' : (o.nuvem > LIMITE_NUVEM ? ' ruim' : (o.nuvem > 0 ? ' aviso' : ' ok')));
@@ -6970,7 +6991,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
     ctx.font = '24px Arial'; ctx.fillText(tit, ox, 38);
-    if(s2){ ctx.font = '20px Arial'; ctx.fillText((ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''), ox, 68); }
+    if(s2){ ctx.font = '20px Arial'; ctx.fillText((ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''), ox, 68); }
     // legenda das zonas (caixinhas com o nome e os hectares)
     if(s2 && ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas){
       const Z = s2.camadas[cam].zonas, bx = W - cbW + 6;
