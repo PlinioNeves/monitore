@@ -1848,7 +1848,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.34</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.35</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3566,7 +3566,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.34</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.35</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4020,7 +4020,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.34', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.35', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4228,7 +4228,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.34',
+    versao: 'V2.35',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -4886,7 +4886,51 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // quantos talhões já têm esta data guardada no celular (dd/mm/aaaa)
   function talhoesComData(br){
     const nomes = S.sel ? [S.sel] : (marcados().length ? marcados() : S.talhoes.map(t => t.nome));
-    return nomes.filter(n => datasDe(n).some(x => x.data === br)).length;
+    return nomes.filter(n => datasDe(n).some(x => x.data === br) || cacheTem(n, br)).length;
+  }
+  // ---------- imagens guardadas entre visitas ----------
+  const CACHE_DB = 'monitore2_imagens', CACHE_MAX = 10;
+  let cacheIdx = {};   // talhão (chave do contorno) -> datas guardadas
+  function chaveT(nome){
+    const t = S.talhoes.find(x => x.nome === nome); if(!t || !t.rings || !t.rings.length || !t.rings[0].length) return null;
+    let s = 0, n = 0; t.rings.forEach(r => r.forEach(p => { s += p[0] * 7.13 + p[1] * 3.71; n++; }));
+    const p0 = t.rings[0][0]; return n + '|' + s.toFixed(5) + '|' + p0[0].toFixed(5) + ',' + p0[1].toFixed(5);
+  }
+  function cacheDb(){ return new Promise((ok, er) => { const q = indexedDB.open(CACHE_DB, 1); q.onupgradeneeded = () => q.result.createObjectStore('img'); q.onsuccess = () => ok(q.result); q.onerror = () => er(q.error); }); }
+  async function cacheCarregarIdx(){
+    try{
+      const db = await cacheDb();
+      const ks = await new Promise((ok, er) => { const r = db.transaction('img').objectStore('img').getAllKeys(); r.onsuccess = () => ok(r.result || []); r.onerror = () => er(r.error); });
+      const idx = {}; ks.forEach(k => { const i = String(k).lastIndexOf('#'); if(i < 0) return; const c = k.slice(0, i), d = k.slice(i + 1); if(d[0] === 'Z') return; (idx[c] = idx[c] || []).push(d); });
+      cacheIdx = idx;
+    }catch(_){}
+  }
+  function cacheDatas(nome){ const k = chaveT(nome); return (k && cacheIdx[k]) || []; }
+  function cacheTem(nome, br){ return cacheDatas(nome).includes(br); }
+  async function cachePegar(nome, br){
+    const k = chaveT(nome); if(!k) return null;
+    try{ const db = await cacheDb(); return await new Promise(ok => { const r = db.transaction('img').objectStore('img').get(k + '#' + br); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); }); }catch(_){ return null; }
+  }
+  async function cacheGuardar(nomes){
+    try{
+      const db = await cacheDb(), tx = db.transaction('img', 'readwrite'), st = tx.objectStore('img');
+      (nomes || S.talhoes.map(t => t.nome)).forEach(n => {
+        const k = chaveT(n); if(!k) return;
+        const l = cacheIdx[k] || (cacheIdx[k] = []);
+        datasDe(n).forEach(x => { if(!/^\d{2}\/\d{2}\/\d{4}$/.test(x.data) || !x.o || x.o.fonte !== 'sentinel') return; st.put(x.o, k + '#' + x.data); if(!l.includes(x.data)) l.push(x.data); });
+        if(l.length > CACHE_MAX){ l.sort((a, b) => dataNum(b) - dataNum(a)); l.splice(CACHE_MAX).forEach(d => st.delete(k + '#' + d)); }
+      });
+      await new Promise(ok => { tx.oncomplete = ok; tx.onerror = ok; tx.onabort = ok; });
+    }catch(_){}
+  }
+  cacheCarregarIdx();
+  async function cachePegarZ(nome, base){
+    const k = chaveT(nome); if(!k) return null;
+    try{ const db = await cacheDb(); return await new Promise(ok => { const r = db.transaction('img').objectStore('img').get(k + '#Z' + base); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); }); }catch(_){ return null; }
+  }
+  async function cacheGuardarZ(nome, base, rec){
+    const k = chaveT(nome); if(!k) return;
+    try{ const db = await cacheDb(), tx = db.transaction('img', 'readwrite'); tx.objectStore('img').put(rec, k + '#Z' + base); await new Promise(ok => { tx.oncomplete = ok; tx.onerror = ok; }); }catch(_){}
   }
   function datasDe(nome){
     const atual = S.ndvi[nome], h = (S.hist && S.hist[nome]) || {};
@@ -6540,7 +6584,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       apiStatus('Escolha a data. A nuvem mostrada é da cena inteira do satélite; depois de baixar, o app mostra a nuvem em cada talhão.' + (radar ? ' A etiqueta azul é a passagem do radar (RVI) que vem junto.' : ''), '');
     }catch(err){
       const guard = {};
-      S.talhoes.forEach(t => datasDe(t.nome).forEach(x => { if(/\d{2}\/\d{2}\/\d{4}/.test(x.data)) guard[x.data] = (guard[x.data] || 0) + 1; }));
+      S.talhoes.forEach(t => [...new Set(datasDe(t.nome).map(x => x.data).concat(cacheDatas(t.nome)))].forEach(dt => { if(/\d{2}\/\d{2}\/\d{4}/.test(dt)) guard[dt] = (guard[dt] || 0) + 1; }));
       const ds = Object.keys(guard).sort((a, b) => dataNum(b) - dataNum(a));
       if(ds.length){
         $('mpAutoLista').innerHTML = ds.map(br => { const [d, m, a] = br.split('/'); return `<button type="button" class="mp-data baixada" data-dia="${a}-${m}-${d}"><span class="mp-baixada">✓ no celular</span>${br}<small>${guard[br]} talhão(ões)</small></button>`; }).join('');
@@ -6557,9 +6601,15 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     {
       const [a0, m0, d0] = dia.split('-'), br0 = d0 + '/' + m0 + '/' + a0;
       const todos0 = marcados().length ? marcados() : S.talhoes.map(t => t.nome);
-      const tem0 = todos0.filter(n => datasDe(n).some(x => x.data === br0)), faltam0 = todos0.filter(n => !tem0.includes(n));
+      const tem0 = todos0.filter(n => datasDe(n).some(x => x.data === br0) || cacheTem(n, br0)), faltam0 = todos0.filter(n => !tem0.includes(n));
       if(tem0.length){
-        tem0.forEach(n => { const atual = S.ndvi[n]; if(atual && atual.data === br0) return; const h = S.hist && S.hist[n]; const o = h && h[br0]; if(!o) return; guardarAnterior(n, atual, o); S.ndvi[n] = o; });
+        for(const n of tem0){
+          const atual = S.ndvi[n]; if(atual && atual.data === br0) continue;
+          const h = S.hist && S.hist[n]; let o = h && h[br0];
+          if(!o) o = await cachePegar(n, br0);
+          if(!o){ faltam0.push(n); continue; }
+          guardarAnterior(n, atual, o); S.ndvi[n] = o;
+        }
         renderAjuste(); desenharNdvi(); mudou(); try{ renderSelect(); }catch(_){}
         if(!faltam0.length){
           apiStatus('Imagem de ' + br0 + ' aplicada a partir do celular (sem baixar de novo) ✓', 'ok');
@@ -6601,7 +6651,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
           }
         }catch(errR){ radarTxt = /caminho n/i.test(errR.message) ? ' (Radar ainda não ativado no intermediário.)' : /sem passagem/i.test(errR.message) ? ' (Sem radar perto desta data.)' : ' (Radar não baixou: ' + errR.message + ')'; }
       }
-      apiStatus(n ? 'Imagem de ' + d + '/' + m + '/' + a + ' aplicada ✓' + radarTxt + ' Ela fica guardada no celular para usar offline.' : 'A imagem baixou, mas não serviu para os talhões (veja o aviso).', n ? 'ok' : 'ruim');
+      apiStatus(n ? 'Imagem de ' + d + '/' + m + '/' + a + ' aplicada ✓' + radarTxt + ' Ela fica guardada no celular para usar offline, também nas próximas visitas.' : 'A imagem baixou, mas não serviu para os talhões (veja o aviso).', n ? 'ok' : 'ruim');
+      if(n) cacheGuardar(S.talhoes.map(x => x.nome).filter(nm => S.ndvi[nm] && S.ndvi[nm].data === d + '/' + m + '/' + a));
       if(n) $('mpAutoLista').innerHTML = '';
     }catch(err){ apiStatus('Erro ao baixar a imagem: ' + err.message, 'ruim'); }
     soEstes = null;
@@ -6624,7 +6675,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       if(!alvos.length){ toast('Baixe primeiro uma imagem do satélite deste talhão (Buscar imagens).', 3000); return; }
       const ref = S.ndvi[alvos[0]];
       const faltam = alvos.filter(n => { const c = S.ndvi[n].camadas[base]; return !c || !c.zonas || c.zonas.jan !== JAN_Z[ind]; });
-      if(faltam.length){ const ok = await calcularZonas(ind, faltam); if(!ok) return; }
+      if(faltam.length){
+        const ult = (janelasZonas(ind).slice(-1)[0] || {}).safra;
+        for(const n of faltam.slice()){
+          const rec = await cachePegarZ(n, base), x = S.ndvi[n];
+          if(rec && rec.ult === ult && rec.jan === JAN_Z[ind] && rec.c5 && Math.abs(rec.wM - x.wM) < 2 && Math.abs(rec.hM - x.hM) < 2){ x.camadas[base] = rec.c5; x.camadas[base + '3'] = rec.c3; faltam.splice(faltam.indexOf(n), 1); }
+        }
+        if(faltam.length){
+          const ok = await calcularZonas(ind, faltam); if(!ok) return;
+          faltam.forEach(n => { const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas) cacheGuardarZ(n, base, {c5: x.camadas[base], c3: x.camadas[base + '3'], ult, jan: JAN_Z[ind], wM: x.wM, hM: x.hM}); });
+        }
+      }
       const atual = ref.camada;
       const k = atual === base ? base + '3' : atual === base + '3' ? base : base;
       alvos.forEach(n => { const x = S.ndvi[n]; if(x.camadas[k]) usarCamada(x, k); });
@@ -7448,6 +7509,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     getState(){ return JSON.parse(JSON.stringify(S)); },
     setState(st){
       S = Object.assign(vazio(), st || {});
+      setTimeout(() => cacheGuardar(), 1500);
       setMarcando(false);
       renderSelect(); renderAjuste(); renderPontos(); atualizarStatus();
       if(map) redesenharTudo(true);
