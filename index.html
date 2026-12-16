@@ -1752,10 +1752,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-datas .mp-data .mp-baixada{grid-column:4; grid-row:1; justify-self:end; margin:0; width:24px; height:24px; padding:0; border-radius:50%; font-size:0; display:flex; align-items:center; justify-content:center;}
   .mp-datas .mp-data .mp-baixada::before{content:'✓'; font-size:14px; font-weight:900; color:#fff;}
   .mp-datas .mp-data{border-left-width:14px; opacity:1 !important;}
-  .mp-datas .mp-data.ok{border-color:#00b140 !important; background:#eafbe9;}
-  .mp-datas .mp-data.aviso{border-color:#ffb300 !important; background:#fff7dc;}
-  .mp-datas .mp-data.ruim{border-color:#e3262b !important; background:#fdeceb;}
-  .mp-datas .mp-data.baixada{box-shadow:0 0 0 2px #1f7a3d;}
+  .mp-datas .mp-data, .mp-datas .mp-data.melhor{background:#fff;}
+  .mp-datas .mp-data.ok{border-color:#00b140 !important;}
+  .mp-datas .mp-data.aviso{border-color:#ffb300 !important;}
+  .mp-datas .mp-data.ruim{border-color:#e3262b !important;}
+  .mp-datas .mp-data.baixada{box-shadow:none; background:#eef0ec;}
+  .mp-datas .mp-data.baixada.ok{background:#d9f5d6;}
+  .mp-datas .mp-data.baixada.aviso{background:#ffefb8;}
+  .mp-datas .mp-data.baixada.ruim{background:#fbd5d3;}
   .mp-data{border:2px solid var(--border); border-radius:8px; background:#fff; padding:6px 2px; font-size:13px; font-weight:800; color:var(--dark); cursor:pointer; line-height:1.2;}
   .mp-data small{display:block; font-size:10px; font-weight:700; color:#666;}
   .mp-data.ok{border-color:#acc050;} .mp-data.aviso{border-color:#e0b64a;} .mp-data.ruim{border-color:#e6b0aa; opacity:.7;}
@@ -1859,7 +1863,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.37</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.38</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3577,7 +3581,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.37</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.38</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4031,7 +4035,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.37', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.38', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4239,7 +4243,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.37',
+    versao: 'V2.38',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
