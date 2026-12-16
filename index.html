@@ -1848,7 +1848,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.33</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.34</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3566,7 +3566,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.33</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.34</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4020,7 +4020,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.33', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.34', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4228,7 +4228,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.33',
+    versao: 'V2.34',
     mostrar(){ cad2.el.classList.remove('hidden'); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6549,19 +6549,25 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     finally{ fimProcessando(); }
   });
+  let soFaltam = null;   // talhões que ainda precisam baixar a data escolhida
   $('mpAutoLista').addEventListener('click', async e => {
     const b = e.target.closest('[data-dia]'); if(!b) return;
-    const dia = b.dataset.dia;
+    const dia = b.dataset.dia; soFaltam = null;
     // já está no celular para todos os talhões que vão receber a imagem: usa a cópia guardada (funciona sem internet)
     {
       const [a0, m0, d0] = dia.split('-'), br0 = d0 + '/' + m0 + '/' + a0;
-      const alvos0 = (marcados().length ? marcados() : S.talhoes.map(t => t.nome)).filter(n => datasDe(n).length);
-      if(alvos0.length && alvos0.every(n => datasDe(n).some(x => x.data === br0))){
-        alvos0.forEach(n => { const atual = S.ndvi[n]; if(atual && atual.data === br0) return; const h = S.hist && S.hist[n]; const o = h && h[br0]; if(!o) return; guardarAnterior(n, atual, o); S.ndvi[n] = o; });
+      const todos0 = marcados().length ? marcados() : S.talhoes.map(t => t.nome);
+      const tem0 = todos0.filter(n => datasDe(n).some(x => x.data === br0)), faltam0 = todos0.filter(n => !tem0.includes(n));
+      if(tem0.length){
+        tem0.forEach(n => { const atual = S.ndvi[n]; if(atual && atual.data === br0) return; const h = S.hist && S.hist[n]; const o = h && h[br0]; if(!o) return; guardarAnterior(n, atual, o); S.ndvi[n] = o; });
         renderAjuste(); desenharNdvi(); mudou(); try{ renderSelect(); }catch(_){}
-        apiStatus('Imagem de ' + br0 + ' aplicada a partir do celular (sem baixar de novo) ✓', 'ok');
-        $('mpAutoLista').innerHTML = '';
-        return;
+        if(!faltam0.length){
+          apiStatus('Imagem de ' + br0 + ' aplicada a partir do celular (sem baixar de novo) ✓', 'ok');
+          $('mpAutoLista').innerHTML = '';
+          return;
+        }
+        // só os talhões que ainda não têm esta data vão baixar
+        soFaltam = faltam0;
       }
     }
     $('mpAutoLista').querySelectorAll('[data-dia]').forEach(x => x.disabled = true);
@@ -6577,7 +6583,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       nomes.forEach((n, k) => { const v = t.bandas[k >= 7 ? 8 : k]; for(let i = 0; i < v.length; i++) if(!(mascara[i] > 0)) v[i] = NaN; bandas[n] = v; });
       const [a, m, d] = dia.split('-');
       $('lagartaTxt').textContent = 'Processando os talhões...'; await umQuadro();
-      soEstes = marcados().length ? marcados() : null;
+      soEstes = soFaltam || (marcados().length ? marcados() : null); soFaltam = null;
       const n = aplicarCenas([{W: t.W, H: t.H, geo: t.geo, bandas, data: d + '/' + m + '/' + a}]);
       // radar Sentinel-1 da passagem mais próxima (camada a mais; se falhar, segue sem ele)
       let radarTxt = '';
