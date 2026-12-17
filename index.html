@@ -1866,7 +1866,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.41</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.42</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3584,7 +3584,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.41</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.42</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4038,7 +4038,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.41', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.42', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4246,7 +4246,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.41',
+    versao: 'V2.42',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -4915,6 +4915,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function vazio(){ return {talhoes:[], sel:'', ndvi:{}, hist:{}, pontos:[], alvo:null, marcados:[]}; }
   // talhões marcados (seleção múltipla): download e troca de camada valem para eles
   const marcados = () => (S.marcados || []).filter(n => S.talhoes.some(t => t.nome === n));
+  // talhões que recebem a troca de camada: o selecionado + marcados; sem seleção, todos com imagem
+  function alvosVG(){
+    const m = marcados();
+    if(S.sel) return [...new Set([S.sel].concat(m))];
+    return m.length ? m : S.talhoes.map(t => t.nome).filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
+  }
   let soEstes = null;   // durante um download: aplica a imagem só nestes talhões
   // datas anteriores de cada talhão (para comparar): hist[nome][data] = imagem; guarda até 4 além da atual
   const MAX_HIST = 4;
@@ -6431,7 +6437,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // ---------- seletor de talhão ----------
   // sem talhão selecionado e com talhões marcados: botões de camada valem para todos os marcados
   function renderVisaoGeral(){
-    const ims = marcados().map(n => S.ndvi[n]).filter(x => x && x.fonte === 'sentinel' && x.camadas);
+    const ims = alvosVG().map(n => S.ndvi[n]).filter(x => x && x.fonte === 'sentinel' && x.camadas);
     if(!ims.length) return;
     const cams = ORDEM_CAMADAS.filter(k => ims.some(x => x.camadas[k]));
     const atual = ims.every(x => (x.camada || 'ndvi') === (ims[0].camada || 'ndvi')) ? (ims[0].camada || 'ndvi') : '';
@@ -6441,7 +6447,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpLegBarra').classList.toggle('hidden', rgb || !atual);
     $('mpLegMeio').textContent = rgb || !atual ? '' : 'cada talhão com o seu próprio contraste';
     $('mpLegMin').textContent = ''; $('mpLegMax').textContent = '';
-    $('mpGuiaAtual').textContent = 'Visão geral: ' + ims.length + ' talhões marcados' + (atual ? ' · ' + CAMADAS[atual].curto : '') + '.';
+    $('mpGuiaAtual').textContent = 'Visão geral: ' + ims.length + (marcados().length ? ' talhões marcados' : ' talhões') + (atual ? ' · ' + CAMADAS[atual].curto : '') + '.';
     $('mpLegMapa').classList.remove('hidden');
   }
   function renderVarios(){
@@ -6644,7 +6650,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     {
       const [a0, m0, d0] = dia.split('-'), br0 = d0 + '/' + m0 + '/' + a0;
       const todos0 = marcados().length ? marcados() : S.talhoes.map(t => t.nome);
-      const tem0 = todos0.filter(n => datasDe(n).some(x => x.data === br0) || cacheTem(n, br0)), faltam0 = todos0.filter(n => !tem0.includes(n));
+      const tem0 = todos0.filter(n => datasDe(n).some(x => x.data === br0) || cacheTem(n, br0)), faltam0 = todos0.filter(n => !tem0.includes(n) && !((S.semData || {})[br0] || []).includes(n));
+      if(!tem0.length && !faltam0.length){ apiStatus('Essa data não tem imagem boa para esses talhões (já foi tentada). Escolha outra data.', 'aviso'); $('mpAutoLista').innerHTML = ''; return; }
       if(tem0.length){
         for(const n of tem0){
           const atual = S.ndvi[n]; if(atual && atual.data === br0) continue;
@@ -6661,6 +6668,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         }
         // só os talhões que ainda não têm esta data vão baixar
         soFaltam = faltam0;
+        apiStatus(tem0.length + (tem0.length === 1 ? ' talhão usou' : ' talhões usaram') + ' a imagem guardada no celular; baixando só ' + (faltam0.length === 1 ? 'o que falta' : 'os ' + faltam0.length + ' que faltam') + '…', '');
       }
     }
     $('mpAutoLista').querySelectorAll('[data-dia]').forEach(x => x.disabled = true);
@@ -6677,7 +6685,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const [a, m, d] = dia.split('-');
       $('lagartaTxt').textContent = 'Processando os talhões...'; await umQuadro();
       soEstes = soFaltam || (marcados().length ? marcados() : null); soFaltam = null;
+      const pediu = soEstes ? soEstes.slice() : S.talhoes.map(x => x.nome);
       const n = aplicarCenas([{W: t.W, H: t.H, geo: t.geo, bandas, data: d + '/' + m + '/' + a}]);
+      { const br = d + '/' + m + '/' + a, sem = pediu.filter(nm => !(S.ndvi[nm] && S.ndvi[nm].data === br));
+        if(sem.length){ S.semData = S.semData || {}; S.semData[br] = [...new Set((S.semData[br] || []).concat(sem))]; } }
       // radar Sentinel-1 da passagem mais próxima (camada a mais; se falhar, segue sem ele)
       let radarTxt = '';
       if(n){
@@ -6714,7 +6725,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const bz = e.target.closest('[data-zona]');
     if(bz){
       const base = bz.dataset.zona, ind = base === 'zr' ? 'ndre' : 'ndvi';
-      const alvos = [...new Set((S.sel ? [S.sel] : []).concat(marcados()))].filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
+      const alvos = alvosVG().filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
       if(!alvos.length){ toast('Baixe primeiro uma imagem do satélite deste talhão (Buscar imagens).', 3000); return; }
       const ref = S.ndvi[alvos[0]];
       const faltam = alvos.filter(n => { const c = S.ndvi[n].camadas[base]; return !c || !c.zonas || c.zonas.jan !== JAN_Z[ind]; });
@@ -6739,24 +6750,24 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const b = e.target.closest('[data-cam]'); const o = S.ndvi[S.sel];
     if(!b || b.disabled) return;
     if(o && (!o.camadas || !o.camadas[b.dataset.cam])) return;
-    if(!o && !marcados().length) return;
+    if(!o && !alvosVG().length) return;
     let k = b.dataset.cam;
     if(k === 'rad'){
-      const ref = o || S.ndvi[marcados()[0]];
+      const ref = o || S.ndvi[alvosVG()[0]];
       const atual = ref && ref.camada;
       k = atual === 'rad' ? 'rad30' : atual === 'rad30' ? 'rad' : rviPref;
       rviPref = k; try{ localStorage.setItem('monitore2_rvi', k); }catch(_){}
     }
 
     if(k === 'ndvi'){
-      const ref = o || S.ndvi[marcados()[0]];
+      const ref = o || S.ndvi[alvosVG()[0]];
       const atual = ref && ref.camada;
       k = atual === 'ndvi' ? 'ndvif' : atual === 'ndvif' ? 'ndvi' : ndviPref;
       ndviPref = k; try{ localStorage.setItem('monitore2_ndvi', k); }catch(_){}
-      if(k === 'ndvif') [...new Set((S.sel ? [S.sel] : []).concat(marcados()))].forEach(nome => garantirNdviFixo(S.ndvi[nome]));
+      if(k === 'ndvif') alvosVG().forEach(nome => garantirNdviFixo(S.ndvi[nome]));
     }
     // muda o selecionado e todos os talhões marcados juntos
-    const alvos = [...new Set((S.sel ? [S.sel] : []).concat(marcados()))];
+    const alvos = alvosVG();
     let n = 0;
     alvos.forEach(nome => { const x = S.ndvi[nome]; if(!x || !x.camadas) return; const kk = x.camadas[k] ? k : (k === 'rad30' && x.camadas.rad ? 'rad' : null); if(kk){ usarCamada(x, kk); n++; } });
     renderAjuste(); desenharNdvi(); mudou();
