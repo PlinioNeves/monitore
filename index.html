@@ -1870,7 +1870,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.49</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.50</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3589,7 +3589,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.49</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.50</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4044,7 +4044,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.49', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.50', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4253,7 +4253,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.49',
+    versao: 'V2.50',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6287,8 +6287,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // preenche as camadas que a data escolhida tem, mantendo a escolhida se existir
   function cmpCamadas(P, quer){
     const o = cmpImagem(P);
+    if(o && o.camadas && o.camadas.ndvi && !o.camadas.ndvif) garantirNdviFixo(o);
     const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k]) : [];
-    P.sel.innerHTML = disp.map(k => `<option value="${k}">${ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto}</option>`).join('');
+    const ndv = disp.indexOf('ndvi'); if(ndv >= 0 && o.camadas.ndvif && !disp.includes('ndvif')) disp.splice(ndv + 1, 0, 'ndvif');
+    const rotC = k => k === 'ndvi' ? 'NDVI contrastado' : k === 'ndvif' ? 'NDVI escala fixa (0–1)' : ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto;
+    P.sel.innerHTML = disp.map(k => `<option value="${k}">${rotC(k)}</option>`).join('');
     P.sel.value = disp.includes(quer) ? quer : (disp.includes('ndvi') ? 'ndvi' : disp[0] || '');
   }
   function cmpLayout(pilha){
@@ -6349,7 +6352,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function cmpRotulo(P){
     if(ehZona(P.sel.value)){ const o = cmpImagem(P), L = o && o.camadas && o.camadas[P.sel.value]; return CAMADAS[P.sel.value].titulo + (L && L.zonas ? ' (safras ' + L.zonas.safras + ')' : ''); }
-    return CAMADAS[P.sel.value].curto + ' ' + P.dt.value; }
+    return (P.sel.value === 'ndvi' ? 'NDVI contr.' : CAMADAS[P.sel.value].curto) + ' ' + P.dt.value; }
   // junta os dois lados numa imagem só, na disposição que está na tela
   async function cmpMontar(){
     const urls = [cmpImagemPainel(cmp.A), cmpImagemPainel(cmp.B)];
