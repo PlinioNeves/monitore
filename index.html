@@ -1839,6 +1839,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .item-gps{font-size:11px; color:var(--teal); font-weight:700; margin:4px 0 2px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
   .item-gps button{background:#eef5f4; border:1px solid #b9d3d0; color:var(--teal); border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;}
   .report-item .coord{font-size:11px; color:#185f64; margin-top:3px;}
+  .mp-mapwrap{isolation:isolate;}
+  .tabs{gap:1px; padding:6px 2px 8px;}
+  .tabs .tab{color:#fff; font-size:11px; font-weight:800; padding:7px 6px; border-radius:16px; border-bottom:0; letter-spacing:.02em;}
+  .tabs .tab.active{background:#fff; color:#111;}
   .tab-add-linha, .tab-add-linha:has(.tab-add:not(.hidden)){justify-content:space-between; align-items:center; padding:2px 10px 8px;}
   .bt-clientes{display:inline-flex; align-items:center; gap:4px; background:#a8c256; color:#1f2b29; border:0; border-radius:16px; padding:5px 12px 5px 9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit;}
   .bt-clientes b{font-size:16px; line-height:1;}
@@ -1870,7 +1874,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.51</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.52</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3589,7 +3593,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.51</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.52</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4044,7 +4048,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.51', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.52', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4253,7 +4257,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.51',
+    versao: 'V2.52',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -7308,7 +7312,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const tid = app().ensureTalhao('VISÃO GERAL');
     const tt = app().getTalhoes().find(x => x.id === tid);
     if(tt){ tt.geral = true; tt.seq = 1e9; tt.area = ''; }
-    app().addItem(tid, {type:'foto', dataUrl: img, caption: 'Talhões ' + nomes.join(', '), mapaTalhao:true}, {aposMapas:true});
+    app().addItem(tid, {type:'foto', dataUrl: img, caption: nomes.map((n, i) => (i + 1) + ' – ' + n).join(' · '), mapaTalhao:true}, {aposMapas:true});
   }
   function escolherRelVarios(){
     const nomes = marcados();
@@ -7342,6 +7346,34 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('rvSub').textContent = nomes.length + ' talhões escolhidos: ' + nomes.join(', ');
     ov.classList.remove('hidden');
   }
+  function seloTalhao(ctx, x, y, num){
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, 2*Math.PI); ctx.fillStyle = '#263634'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(num), x, y + 1);
+  }
+  function larguraListaTalhoes(nomes){
+    const cv = document.createElement('canvas').getContext('2d'); cv.font = 'bold 17px Arial';
+    return 40 + Math.max(80, ...nomes.map(n => cv.measureText(n).width));
+  }
+  function cortarTexto(ctx, t, larg){
+    if(ctx.measureText(t).width <= larg) return t;
+    while(t.length > 1 && ctx.measureText(t + '…').width > larg) t = t.slice(0, -1);
+    return t + '…';
+  }
+  // centro de área do contorno (se cair fora, usa o meio da caixa)
+  function centroTalhao(t, proj){
+    let best = null, A = 0;
+    t.rings.forEach(r => {
+      const pts = r.map(p => proj(p[0], p[1])); let a = 0, cx = 0, cy = 0;
+      for(let i = 0; i < pts.length; i++){ const p1 = pts[i], p2 = pts[(i + 1) % pts.length], f = p1.x * p2.y - p2.x * p1.y; a += f; cx += (p1.x + p2.x) * f; cy += (p1.y + p2.y) * f; }
+      if(Math.abs(a) > Math.abs(A)){ A = a; best = {x: cx / (3 * a), y: cy / (3 * a), pts}; }
+    });
+    if(best){
+      const c2 = document.createElement('canvas').getContext('2d'); c2.beginPath(); best.pts.forEach((q, i) => i ? c2.lineTo(q.x, q.y) : c2.moveTo(q.x, q.y)); c2.closePath();
+      if(c2.isPointInPath(best.x, best.y)) return {x: best.x, y: best.y};
+    }
+    const bt = bboxDe(t.rings); return proj((bt.n + bt.s)/2, (bt.e + bt.w)/2);
+  }
   // um mapa só com vários talhões (cada um com o seu contraste; escala fixa e zonas valem para todos)
   function renderImagemVarios(nomes){
     const ts = S.talhoes.filter(t => nomes.includes(t.nome));
@@ -7351,7 +7383,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const ims = nomes.map(n => S.ndvi[n]).filter(x => x && x.fonte === 'sentinel');
     const cams = [...new Set(ims.map(x => x.camada || 'ndvi'))], cam = cams.length === 1 ? cams[0] : null;
     const fc = cam ? camadaRgb(cam) : false, zona = cam && ehZona(cam), fixa = cam === 'ndvif';
-    const W = 1000, pad = 40, topo = 92, base = 64, cbW = cam && !fc ? (zona ? 190 : 130) : 0;
+    const W = 1000, pad = 40, topo = 92, base = 64, cbW = Math.min(300, Math.max(cam && !fc ? (zona ? 190 : 130) : 0, larguraListaTalhoes(nomes) + 34));
     const largMapa = W - 2*pad - cbW;
     const k = Math.min(largMapa / wM, 1100 / hM);
     const altMapa = Math.round(hM * k);
@@ -7374,19 +7406,26 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       ctx.fillStyle = p.tipo === 'ref' ? '#2471a3' : '#c0392b'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#fff'; ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.num), q.x, q.y + 1);
     });
-    // nome de cada talhão no meio dele
-    ts.forEach(t => {
-      const bt = bboxDe(t.rings), q = proj((bt.n + bt.s)/2, (bt.e + bt.w)/2);
-      ctx.font = 'bold 22px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(t.nome, q.x, q.y); ctx.fillStyle = '#111'; ctx.fillText(t.nome, q.x, q.y);
+    // número de cada talhão no centro dele; o nome fica na legenda
+    nomes.forEach((n, i) => {
+      const t = ts.find(x => x.nome === n); if(!t) return;
+      const q = centroTalhao(t, proj);
+      q.x = Math.min(pad + largMapa - 20, Math.max(pad + 20, q.x)); q.y = Math.min(topo + altMapa - 20, Math.max(topo + 20, q.y));
+      seloTalhao(ctx, q.x, q.y, i + 1);
     });
     ctx.restore();
     ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(pad + .5, topo + .5, largMapa - 1, altMapa - 1);
     const rotCam = cam ? CAMADAS[cam].titulo : 'Imagem';
-    const datas = [...new Set(ims.map(x => x.data).filter(Boolean))];
+    const quando = o => { if(!o) return ''; const L = o.camadas && o.camadas[o.camada || 'ndvi'];
+      if(ehZona(o.camada) && L && L.zonas) return 'safras ' + L.zonas.safras;
+      if(ehRadar(o.camada) && L && L.data) return 'imagem de ' + L.data;
+      return o.data ? 'imagem de ' + o.data : ''; };
+    const quandoT = {}; nomes.forEach(n => { quandoT[n] = quando(S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' ? S.ndvi[n] : null); });
+    const qs = [...new Set(Object.values(quandoT).filter(Boolean))], umQuando = qs.length === 1 ? qs[0] : '';
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '24px Arial'; ctx.fillText('Visão geral – ' + nomes.length + ' talhões' + (cam ? ' – ' + rotCam : ''), ox, 38);
-    ctx.font = '20px Arial'; ctx.fillText(zona ? 'zonas em relação à média de cada talhão' : fixa ? 'escala fixa (0 a 1), igual para todos' : fc ? 'cores de composição (sem escala)' : cam ? 'cada talhão com o seu próprio contraste' + (datas.length === 1 ? ' · ' + datas[0] : '') : '', ox, 70);
+    const caber = (t, px, y, neg) => { let f = px; do { ctx.font = (neg ? 'bold ' : '') + f + 'px Arial'; f--; } while(ctx.measureText(t).width > W - 2*pad && f > 12); ctx.fillText(t, W/2, y); };
+    caber('Visão geral – ' + nomes.length + ' talhões' + (cam ? ' – ' + rotCam : '') + (umQuando ? ' · ' + umQuando : ''), 24, 38);
+    caber(zona ? 'zonas em relação à média de cada talhão' : fixa ? 'escala fixa (0 a 1), igual para todos' : fc ? 'cores de composição (sem escala)' : cam ? 'cada talhão com o seu próprio contraste' : '', 20, 70);
     if(cam && zona){
       const Z = (ims.find(x => x.camadas && x.camadas[cam] && x.camadas[cam].zonas) || {camadas: {}}).camadas[cam];
       const nv = Z && Z.zonas ? Z.zonas.niveis : (cam.endsWith('3') ? 3 : 5), bx = W - cbW + 6;
@@ -7397,7 +7436,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         ctx.fillStyle = '#222'; ctx.font = 'bold 21px Arial'; ctx.fillText(NOME_Z[nv][j], bx + 46, y + 18);
       }
     } else if(cam && !fc){
-      const bx = W - cbW + 10, bw = 30, by = topo, bh = altMapa;
+      const bx = W - cbW + 10, bw = 30, by = topo, bh = Math.min(altMapa, 300);
       for(let i = 0; i < bh; i++){ const [r, g, bl] = corNdvi(1 - i / (bh - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx, by + i, bw, 1); }
       ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
       ctx.fillStyle = '#222'; ctx.font = '17px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -7411,6 +7450,18 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const ey = topo + altMapa + 38;
     ctx.fillStyle = '#263634'; ctx.fillRect(pad, ey, escalaM * k, 6);
     ctx.font = '15px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM >= 1000 ? escalaM / 1000 + ' km' : escalaM + ' m', pad, ey - 12);
+    // lista dos talhões embaixo da legenda de cores
+    let ly = topo + (cam && zona ? (((ims.find(x => x.camadas && x.camadas[cam] && x.camadas[cam].zonas) || {camadas: {}}).camadas[cam] || {}).zonas ? ((ims.find(x => x.camadas && x.camadas[cam] && x.camadas[cam].zonas)).camadas[cam].zonas.niveis) : (cam.endsWith('3') ? 3 : 5)) * 60 + 30 : cam && !fc ? Math.min(altMapa, 300) + 30 : 10);
+    const lx = W - cbW + 6;
+    ctx.fillStyle = '#222'; ctx.font = 'bold 18px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('Talhões', lx, ly + 10); ly += 44;
+    nomes.forEach((n, i) => {
+      seloTalhao(ctx, lx + 16, ly, i + 1);
+      ctx.fillStyle = '#222'; ctx.font = 'bold 17px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(cortarTexto(ctx, n, cbW - 52), lx + 40, ly + 1);
+      if(!umQuando && quandoT[n]){ ctx.fillStyle = '#5f6d64'; ctx.font = '15px Arial'; ctx.fillText(cortarTexto(ctx, quandoT[n], cbW - 52), lx + 40, ly + 21); ly += 18; }
+      ly += 40;
+    });
     return c.toDataURL('image/jpeg', 0.9);
   }
   // ---------- imagem para compartilhar (fundo branco, alta resolução) ----------
