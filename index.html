@@ -1874,7 +1874,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.53</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.54</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3593,7 +3593,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.53</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.54</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4065,7 +4065,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.53', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.54', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4274,7 +4274,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.53',
+    versao: 'V2.54',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -7224,13 +7224,18 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       // talhão inteiro centralizado (o ponto aparece com destaque); formato em pé, 3:4
       const s2x = S.ndvi[nomeTalhao] && S.ndvi[nomeTalhao].fonte === 'sentinel' ? S.ndvi[nomeTalhao] : null;
       const lm = 920;   // largura útil do mapa (legenda fica embaixo)
-      const prop = 1177 / lm;   // altura / largura da área do mapa
+      const prop = 1100 / lm;   // altura / largura da área do mapa (igual ao mapa do talhão)
       const bt = t ? bboxDe(t.rings) : {s: foco.lat, n: foco.lat, w: foco.lng, e: foco.lng};
       const la = (bt.n + bt.s) / 2, lo = (bt.e + bt.w) / 2;
       let meiaL = Math.max(100, (bt.e - bt.w) * mLng(la) / 2 * 1.1), meiaA = Math.max(100, (bt.n - bt.s) * mLat / 2 * 1.1);
       if(meiaA / meiaL > prop) meiaL = meiaA / prop; else meiaA = meiaL * prop;
       b = {s: la - meiaA/mLat, n: la + meiaA/mLat, w: lo - meiaL/mLng(la), e: lo + meiaL/mLng(la)};
-    } else if(t) b = bboxDe(t.rings);
+    } else if(t){
+      const bt = bboxDe(t.rings), la = (bt.n + bt.s) / 2, lo = (bt.e + bt.w) / 2, prop = 1100 / 920;
+      let meiaL = Math.max(60, (bt.e - bt.w) * mLng(la) / 2 * 1.06), meiaA = Math.max(60, (bt.n - bt.s) * mLat / 2 * 1.06);
+      if(meiaA / meiaL > prop) meiaL = meiaA / prop; else meiaA = meiaL * prop;
+      b = {s: la - meiaA/mLat, n: la + meiaA/mLat, w: lo - meiaL/mLng(la), e: lo + meiaL/mLng(la)};
+    }
     else { const ps = S.pontos.filter(p => p.talhao === nomeTalhao); b = bboxDe([ps.map(p => [p.lat, p.lng])]); }
     const lat0 = (b.n + b.s)/2, lng0 = (b.e + b.w)/2;
     const wM = Math.max(30, (b.e - b.w) * mLng(lat0)), hM = Math.max(30, (b.n - b.s) * mLat);
@@ -7239,7 +7244,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const cam = s2 ? (s2.camada || 'ndvi') : null, fc = camadaRgb(cam), rotCam = cam ? CAMADAS[cam].titulo : 'NDVI';
     const W = 1000, pad = 40, topo = 92, cbW = 0;
     const largMapa = W - 2*pad - cbW;
-    const k = foco ? largMapa / wM : Math.min(largMapa / wM, 1150 / hM);
+    const k = (foco || t) ? largMapa / wM : Math.min(largMapa / wM, 1150 / hM);
     const altMapa = foco ? Math.round(hM * k) : Math.round(hM * k);
     const c = document.createElement('canvas'); c.width = W; c.height = topo + altMapa + 400;
     const ctx = c.getContext('2d');
@@ -7323,8 +7328,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 15px Arial'; ctx.fillText(rotCam, bx + bw + 16, by + bh / 2);
       ly += 44;
     }
-    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(ly);
-    out.getContext('2d').drawImage(c, 0, 0);
+    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(Math.max(ly, ey + 86));
+    const oc = out.getContext('2d'); oc.fillStyle = '#fff'; oc.fillRect(0, 0, W, out.height); oc.drawImage(c, 0, 0);
     return out.toDataURL('image/jpeg', 0.9);
   }
   // ---------- relatório com vários talhões ----------
