@@ -1998,7 +1998,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.75</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.76</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3795,7 +3795,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.75</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.76</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4299,7 +4299,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.75', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.76', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4504,7 +4504,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.75',
+    versao: 'V2.76',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6778,7 +6778,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('clTodos').textContent = marc.length === S.talhoes.length ? 'Desmarcar todos' : 'Marcar todos';
     $('mpBtnClima').textContent = 'Levantar pluviometria e nebulosidade' + (marc.length > 1 ? ' (' + marc.length + ' talhões)' : '');
     const nRel = marc.filter(n => S.clima && S.clima[n]).length;
-    $('clBtnRel').textContent = 'Enviar para o relatório';
+    $('clBtnRel').textContent = 'Enviar para o relatório' + (nRel > 1 ? ' (' + nRel + ' talhões)' : '');
     const c = S.clima && S.clima[t.nome];
     renderCmpChuvaV258(c);
     document.querySelectorAll('#mpClimaPer [data-dias]').forEach(b => b.classList.toggle('on', +b.dataset.dias === climaDias));
@@ -6926,8 +6926,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       await cmpChuvaNoTalhaoV258(tid, c, t.nome);
   }
   $('clBtnRel').addEventListener('click', async () => {
-    // V2.75: vai direto para o talhão que está na tela (sem perguntar visão geral)
-    const tv = talhaoClima(); let alvos = tv && S.clima && S.clima[tv.nome] ? [tv] : [];
+    // V2.76: manda todos os talhões marcados que têm levantamento, cada um para o seu lugar (sem perguntar visão geral)
+    const tv = talhaoClima(), mc = marcadosClima();
+    let alvos = S.talhoes.filter(x => mc.includes(x.nome) && S.clima && S.clima[x.nome]);
+    if(!alvos.length && tv && S.clima && S.clima[tv.nome]) alvos = [tv];
     if(!alvos.length) return;
     const modo = 'cada';
     if(!modo) return;
