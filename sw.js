@@ -1,8 +1,8 @@
 // monitore. — service worker (funcionamento offline e atualização automática)
 // Ao publicar uma versão nova, mude o número abaixo.
-const VERSAO = 'V2.60';
+const VERSAO = 'V2.61';
 const CACHE = 'monitore2-' + VERSAO;
-const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './splash-icone.png',
                   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
