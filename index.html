@@ -1999,7 +1999,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.77</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.78</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3772,7 +3772,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const html = `
       <div id="reportTop">
       <div class="report-head">
-        <div style="width:60px; flex-shrink:0;"></div>
+        <img class="logo-img" src="${(document.querySelector('.topbar .app-logo') || {}).src || ''}" alt="monitore." style="height:60px; width:auto; max-width:72px; object-fit:contain; border-radius:0; flex-shrink:0;">
         <div style="flex:1; min-width:0; text-align:center;">
           <h2 class="rh-title">Relatório de Campo</h2>
           <div class="rh-info">
@@ -3796,7 +3796,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.77</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.78</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4300,7 +4300,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.77', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.78', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4517,7 +4517,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.77',
+    versao: 'V2.78',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6556,7 +6556,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function nuvResumo(N){
     const D = N.dados; if(!D) return null;
-    const dias = D.serie.filter(o => o.d >= N.ini && o.d <= N.fim && o.rg != null && o.nuv != null).map(o => ({d: o.d, nuv: o.nuv, par: o.rg * 0.48}));
+    const H = D.hist || null;   // V2.78: média histórica (2020+) de luz e nuvem por dia do ano
+    const dias = D.serie.filter(o => o.d >= N.ini && o.d <= N.fim && o.rg != null && o.nuv != null).map(o => ({d: o.d, nuv: o.nuv, par: o.rg * 0.48,
+      hp: H && H.rg[o.d.slice(5)] != null ? H.rg[o.d.slice(5)] * 0.48 : null, hn: H && H.nuv[o.d.slice(5)] != null ? H.nuv[o.d.slice(5)] : null}));
     if(!dias.length) return {n: 0};
     let seq = 0, best = 0, bi = 0, bf = 0, si = 0; dias.forEach((o, i) => { if(o.nuv >= 70){ if(!seq) si = i; seq++; if(seq > best){ best = seq; bi = si; bf = i; } } else seq = 0; });
     const med = a => a.length ? a.reduce((s, o) => s + o.par, 0) / a.length : null;
@@ -6572,15 +6574,19 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(r.n < r.total) t += ' ' + faltaTxtV275(r.ate, N.fim, r.total - r.n);
     return t;
   }
-  function graficoNuv(r, pl){
+  function graficoNuv(r, pl, N){
     const W = 340, H = 170, x0 = 24, x1 = W - 26, y0 = 8, hG = H - 30, P = r.dias, cw = (x1 - x0) / P.length;
-    const vmx = Math.max(...P.map(o => o.par)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    const mL = !!(N && N.medLuz), mN = !!(N && N.medNuv);
+    const vmx = Math.max(...P.map(o => Math.max(o.par, mL && o.hp != null ? o.hp : 0))), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
     let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
     for(let v = 0; v <= mx + 1e-9; v += pm){ const y = y0 + hG - hG * v / mx; g += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#eef0ec"/><text x="${x0 - 3}" y="${y + 2.5}" font-size="6.5" fill="#c25e05" text-anchor="end">${v}</text>`; }
     [0, 50, 100].forEach(v => { const y = y0 + hG - hG * v / 100; g += `<text x="${x1 + 3}" y="${y + 2.5}" font-size="6.5" fill="#6b7a86">${v}%</text>`; });
     P.forEach((o, i) => { const h = hG * o.nuv / 100; g += `<rect x="${(x0 + i * cw + 0.2).toFixed(2)}" y="${(y0 + hG - h).toFixed(2)}" width="${Math.max(0.4, cw - 0.4).toFixed(2)}" height="${h.toFixed(2)}" fill="${corNuv(o.nuv)}"/>`; });
     let p = ''; P.forEach((o, i) => { const x = x0 + (i + 0.5) * cw, y = y0 + hG - hG * o.par / mx; p += (p ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); });
     g += `<path d="${p}" fill="none" stroke="#f2a900" stroke-width="2"/>`;
+    const linhaH = (k, esc, cor) => { let q = ''; P.forEach((o, i) => { if(o[k] == null) return; const x = x0 + (i + 0.5) * cw, y = y0 + hG - hG * o[k] / esc; q += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }); return q ? `<path d="${q}" fill="none" stroke="${cor}" stroke-width="1.4" stroke-dasharray="4 3"/>` : ''; };
+    if(mN) g += linhaH('hn', 100, '#4b5560');
+    if(mL) g += linhaH('hp', mx, '#1f3d2b');
     idxDatas(P.length, passoDatas(P.length, 8)).forEach(i => g += `<text x="${(x0 + (i + 0.5) * cw).toFixed(1)}" y="${H - 8}" font-size="6.5" fill="#4a5a4f" text-anchor="middle">${curtoDia(P[i].d)}</text>`);
     g += plantioSvgV260(P.map(o => o.d), pl, x0, cw, y0, y0 + hG);
     return g + '</svg>';
@@ -6614,7 +6620,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${Math.round(r.nm)}%</b>de nuvem, em média</div>
         <div class="${r.nub >= 10 ? 'ruim' : ''}"><b>${r.nub} dias</b>nublados (70% ou mais)</div>
         <div><b>${r.mN != null && r.mA != null ? fmt1(r.mN) + ' x ' + fmt1(r.mA) : '—'}</b>PAR: dia nublado x dia aberto</div></div>
-      <div class="lz-graf">${graficoNuv(r, plantioIsoV259(t.nome))}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px"><span><i style="background:#f2a900;height:3px;vertical-align:3px"></i>Luz (PAR, à esquerda)</span><span><i style="background:rgba(96,110,124,.8)"></i>Nuvem do dia (%, à direita)</span>${legPlHtmlV260(plantioIsoV259(t.nome), r.dias[0].d, r.dias[r.dias.length - 1].d)}</div></div>
+      <div class="lz-graf">${graficoNuv(r, plantioIsoV259(t.nome), N)}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px"><span><i style="background:#f2a900;height:3px;vertical-align:3px"></i>Luz (PAR, à esquerda)</span><span><i style="background:rgba(96,110,124,.8)"></i>Nuvem do dia (%, à direita)</span>${N.medLuz && N.dados.hist ? '<span><i style="background:repeating-linear-gradient(90deg,#1f3d2b 0 4px,transparent 4px 7px);height:2px;vertical-align:3px"></i>Média de luz (' + N.dados.hist.de + ' a ' + N.dados.hist.ate + ')</span>' : ''}${N.medNuv && N.dados.hist ? '<span><i style="background:repeating-linear-gradient(90deg,#4b5560 0 4px,transparent 4px 7px);height:2px;vertical-align:3px"></i>Média de nuvem (' + N.dados.hist.de + ' a ' + N.dados.hist.ate + ')</span>' : ''}${legPlHtmlV260(plantioIsoV259(t.nome), r.dias[0].d, r.dias[r.dias.length - 1].d)}</div></div>
+      ${N.dados.hist ? `<label class="lz-chk"><input type="checkbox" data-nmed="medLuz" ${N.medLuz ? 'checked' : ''}> Mostrar média histórica de luz (${N.dados.hist.de} em diante)</label>
+      <label class="lz-chk"><input type="checkbox" data-nmed="medNuv" ${N.medNuv ? 'checked' : ''}> Mostrar média histórica de nuvem (${N.dados.hist.de} em diante)</label>` : '<div class="mp-small" style="margin:4px 0">Para ver a média histórica de luz e de nuvem, toque em Levantar de novo.</div>'}
       <div class="lz-txt">${textoNuv(N, r)}</div>`;
   }
   function renderNuvPaisagem(t, N, r){
@@ -6622,7 +6630,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     cabPaisagem(g, W, mg, 'Luminosidade e nebulosidade – ' + rotT(t), brDia(N.ini) + ' a ' + brDia(N.fim) + ' · nuvem do dia (barras) e luz que chegou na lavoura (linha)',
       [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) no período'], [Math.round(r.nm) + '%', 'de nuvem, em média'], [r.nub + ' dias', 'nublados (70% de nuvem ou mais)'], [r.mN != null && r.mA != null ? fmt1(r.mN) + ' x ' + fmt1(r.mA) : '—', 'MJ/m² de PAR: dia nublado x dia aberto']]);
     const gx = mg + 60, gy = 270, gw = W - gx - mg - 60, gh = 760, cw = gw / dias.length;
-    const vmx = Math.max(...dias.map(o => o.par)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    const mL = !!(N.medLuz && N.dados.hist), mN = !!(N.medNuv && N.dados.hist);
+    const vmx = Math.max(...dias.map(o => Math.max(o.par, mL && o.hp != null ? o.hp : 0))), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
     if(r.best >= 3){ g.fillStyle = 'rgba(120,130,140,.10)'; g.fillRect(gx + r.bi * cw, gy, (r.bf - r.bi + 1) * cw, gh);
       g.fillStyle = '#5f6d64'; g.font = 'bold 16px Arial'; g.textAlign = 'center'; g.fillText(r.best + ' dias nublados seguidos', gx + (r.bi + r.bf + 1) / 2 * cw, gy - 12); }
     g.font = '16px Arial';
@@ -6630,6 +6639,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     for(let v = 0; v <= 100; v += 20){ const y = gy + gh - gh * v / 100; g.fillStyle = '#6b7a86'; g.textAlign = 'left'; g.fillText(v + '%', gx + gw + 10, y + 5); }
     dias.forEach((o, i) => { const h = gh * o.nuv / 100; g.fillStyle = corNuv(o.nuv); g.fillRect(gx + i * cw + 1, gy + gh - h, Math.max(1, cw - 2), h); });
     g.strokeStyle = '#f2a900'; g.lineWidth = 5; g.beginPath(); dias.forEach((o, i) => { const x = gx + (i + .5) * cw, y = gy + gh - gh * o.par / mx; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.lineWidth = 1;
+    const linhaHc = (k, esc, cor) => { g.save(); g.setLineDash([14, 9]); g.strokeStyle = cor; g.lineWidth = 3.5; g.beginPath(); let ini = true; dias.forEach((o, i) => { if(o[k] == null) return; const x = gx + (i + .5) * cw, y = gy + gh - gh * o[k] / esc; ini ? g.moveTo(x, y) : g.lineTo(x, y); ini = false; }); g.stroke(); g.restore(); };
+    if(mN) linhaHc('hn', 100, '#4b5560');
+    if(mL) linhaHc('hp', mx, '#1f3d2b');
     g.strokeStyle = '#9aa5a2'; g.strokeRect(gx + .5, gy + .5, gw - 1, gh - 1);
     plantioCvV260(g, dias.map(o => o.d), plantioIsoV259(t.nome), gx, gy, gh, cw);
     g.save(); g.translate(mg + 4, gy + gh / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#c25e05'; g.fillText('Luz – PAR (MJ/m² por dia)', 0, 0); g.restore();
@@ -6637,12 +6649,16 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     g.textAlign = 'center';
     idxDatas(dias.length, passoDatas(dias.length, 30)).forEach(i => { const x = gx + (i + .5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 7); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(dias[i].d), x, gy + gh + 26); });
     let lx = gx; const ly = gy + gh + 64; g.textAlign = 'left'; g.font = '19px Arial';
-    [['Luz do dia (PAR)', '#f2a900', 'l'], ['Céu aberto (menos de 40%)', 'rgba(200,208,214,.9)', 'b'], ['Parcial (40 a 69%)', 'rgba(150,162,172,.9)', 'b'], ['Nublado (70% ou mais)', 'rgba(96,110,124,.9)', 'b']].forEach(([tx, cor, tp]) => {
-      g.fillStyle = cor; if(tp === 'l') g.fillRect(lx, ly - 3, 28, 6); else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
+    const legN = [['Luz do dia (PAR)', '#f2a900', 'l'], ['Céu aberto (menos de 40%)', 'rgba(200,208,214,.9)', 'b'], ['Parcial (40 a 69%)', 'rgba(150,162,172,.9)', 'b'], ['Nublado (70% ou mais)', 'rgba(96,110,124,.9)', 'b']];
+    if(mL) legN.push(['Média de luz (' + N.dados.hist.de + '–' + N.dados.hist.ate + ')', '#1f3d2b', 'd']);
+    if(mN) legN.push(['Média de nuvem (' + N.dados.hist.de + '–' + N.dados.hist.ate + ')', '#4b5560', 'd']);
+    legN.forEach(([tx, cor, tp]) => {
+      g.fillStyle = cor; if(tp === 'l') g.fillRect(lx, ly - 3, 28, 6); else if(tp === 'd'){ g.fillRect(lx, ly - 2, 11, 4); g.fillRect(lx + 17, ly - 2, 11, 4); } else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
     legPlCvV260(g, lx, ly, plantioIsoV259(t.nome), dias[0].d, dias[dias.length - 1].d);
     textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + textoNuv(N, r) + ' Fonte: ' + (N.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + (N.dados.fonteNuv && N.dados.fonte === 'nasa' ? '; nuvem: Open-Meteo' : '') + ', grade de uns 50 km. Levantado em ' + N.dados.quando + '.');
     return c.toDataURL('image/jpeg', 0.9);
   }
+  $('lzNRes').addEventListener('change', e => { const c = e.target.closest('[data-nmed]'); if(!c) return; const t = talhaoLuz(); if(!t) return; nuvDe(t.nome)[c.dataset.nmed] = c.checked; mudou(); renderLuz(t); });
   function nuvMudou(){ const t = talhaoLuz(); if(!t) return; const N = nuvDe(t.nome); if(N.dados && (N.dados.ini > N.ini || N.dados.fim < N.fim)) N.dados = null; mudou(); renderLuz(t); }
   $('lzNIni').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; nuvDe(t.nome).ini = e.target.value; nuvMudou(); });
   $('lzNFim').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; nuvDe(t.nome).fim = e.target.value; nuvMudou(); });
@@ -6665,7 +6681,18 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
           R1.serie.sort((a, b) => a.d < b.d ? -1 : 1);
         }catch(_){}
       }
-      N.dados = {fonte: R1.fonte, fonteNuv, serie: R1.serie, ini: N.ini, fim: N.fim, quando: String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear()};
+      // V2.78: média histórica de luz e nuvem (2020 até o ano anterior), por dia do ano, suavizada em 7 dias
+      let hist = null;
+      try{
+        const bt = bboxDe(t.rings), lat = ((bt.n + bt.s) / 2).toFixed(4), lng = ((bt.e + bt.w) / 2).toFixed(4), anoF = +N.ini.slice(0, 4) - 1;
+        if(anoF >= 2020){
+          const j = await (await fetch('https://archive-api.open-meteo.com/v1/archive?latitude=' + lat + '&longitude=' + lng + '&start_date=2020-01-01&end_date=' + anoF + '-12-31&daily=shortwave_radiation_sum,cloud_cover_mean&timezone=America%2FSao_Paulo')).json();
+          const suav = (arr) => { const sm = {}, n = {}; (j.daily.time || []).forEach((d, i) => { const v = arr[i]; if(v == null) return; const k = d.slice(5); sm[k] = (sm[k] || 0) + v; n[k] = (n[k] || 0) + 1; });
+            const ks = Object.keys(sm).sort(), out = {}; ks.forEach((k, i) => { let s2 = 0, c = 0; for(let q = -3; q <= 3; q++){ const kk = ks[(i + q + ks.length) % ks.length]; s2 += sm[kk] / n[kk]; c++; } out[k] = Math.round(s2 / c * 100) / 100; }); return out; };
+          if(j.daily && j.daily.time && j.daily.time.length) hist = {de: 2020, ate: anoF, rg: suav(j.daily.shortwave_radiation_sum || []), nuv: suav(j.daily.cloud_cover_mean || [])};
+        }
+      }catch(_){}
+      N.dados = {fonte: R1.fonte, fonteNuv, hist, serie: R1.serie, ini: N.ini, fim: N.fim, quando: String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear()};
       mudou(); fimProcessando(); renderLuz(t); }
     catch(err){ fimProcessando(); toast('Não consegui levantar agora: ' + err.message, 4000); }
   });
