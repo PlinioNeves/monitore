@@ -1790,6 +1790,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-datas{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; max-height:340px; overflow-y:auto; padding-right:2px;}
   .mp-datas:empty{display:none;}
   .mp-guard-t{font-size:13px; font-weight:800; color:#1f5a3a; margin:4px 2px 6px;}
+  .cl-cmp-box{margin-top:14px; padding:12px; border-radius:14px; background:linear-gradient(180deg, #eaf3fb 0%, #f6fafd 100%); border:1.5px solid #c7dcef;}
+  .cl-cmp-tit{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; color:#1f5f99;}
+  .cl-cmp-ico{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:9px; background:#3b82c4;}
+  .cl-cmp-sub{font-size:12.5px; color:#4a6378; margin:4px 0 8px;}
+  .cl-cmp-box .lz-dd{border-color:#9ec2e3;}
+  .cl-cmp-btn{background:#3b82c4 !important; border-color:#3b82c4 !important; color:#fff !important;}
+  .cl-cmp-box .lz-num div{background:#fff; border-color:#d3e3f1;}
+  .cl-cmp-box .lz-graf{background:#fff;}
+  .mp-datas .mp-data .mp-guard-lixo{grid-column:3; grid-row:1; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; color:#9b1c1c; background:rgba(255,255,255,.7); cursor:pointer;}
   .mp-guard-q{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-left:6px; border-radius:50%; border:1.5px solid #5f6d64; color:#33433a; font-size:11px; font-weight:800; vertical-align:1px; cursor:pointer;}
   .nuvg-ov{position:fixed; inset:0; z-index:5000; background:rgba(20,28,27,.45); display:flex; align-items:flex-end; justify-content:center;}
   .nuvg-card{background:#fff; width:100%; max-width:520px; max-height:70vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -4px 20px rgba(0,0,0,.25);}
@@ -2031,11 +2040,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="cl-ver hidden" id="clVer"><span>Ver resultado de</span><select id="clSelTalhao" class="mp-select"></select></div>
       <div class="mp-small mp-auto-status" id="mpClimaStatus"></div>
       <div id="mpClimaRes"></div>
-      <div id="clCmpBox" class="hidden">
-        <div class="cl-sel-top" style="margin-top:14px"><span>Comparar chuva e dias nublados com o mesmo período de</span></div>
+      <div id="clCmpBox" class="hidden cl-cmp-box">
+        <div class="cl-cmp-tit"><span class="cl-cmp-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Comparar com anos anteriores</div>
+        <div class="cl-cmp-sub">Chuva e dias nublados no mesmo período de:</div>
         <button type="button" class="lz-dd" id="clCDd"><span id="clCDdTxt"></span><b>▾</b></button>
         <div class="lz-dd-lista hidden" id="clCLista"></div>
-        <button type="button" class="mp-btn" id="clCBtn" style="width:100%; margin-top:8px">Comparar anos</button>
+        <button type="button" class="mp-btn cl-cmp-btn" id="clCBtn" style="width:100%; margin-top:8px">Comparar anos</button>
         <div class="mp-small mp-auto-status" id="clCStatus"></div>
         <div id="clCRes"></div>
       </div>
@@ -8085,6 +8095,31 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ov.addEventListener('click', ev => { if(ev.target === ov || ev.target.closest('.nuvg-x')) ov.remove(); });
     document.body.appendChild(ov);
   }, true);
+  // V2.62: lixeira nas imagens guardadas no celular
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.mp-guard-lixo'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const br = b.dataset.lixodia;
+    const nomes = (S.sel ? [S.sel] : (marcados().length ? marcados() : S.talhoes.map(t => t.nome))).filter(n => datasDe(n).some(x => x.data === br) || cacheTem(n, br));
+    if(!nomes.length) return;
+    window.__appConfirm('Apagar do celular a imagem de ' + br + (nomes.length > 1 ? ' (' + nomes.length + ' talhões)' : '') + '? Para ter de novo, precisa baixar com internet.', 'Apagar', async () => {
+      try{
+        const db = await cacheDb(), tx = db.transaction('img', 'readwrite'), st = tx.objectStore('img');
+        nomes.forEach(n => { const k = chaveT(n); if(!k) return; st.delete(k + '#' + br); if(cacheIdx[k]) cacheIdx[k] = cacheIdx[k].filter(d => d !== br); });
+        await new Promise(ok => { tx.oncomplete = ok; tx.onerror = ok; tx.onabort = ok; });
+      }catch(_){}
+      nomes.forEach(n => {
+        if(S.hist && S.hist[n]) delete S.hist[n][br];
+        if(S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].data === br){
+          const ant = datasDe(n).filter(x => x.o !== S.ndvi[n] && x.o);
+          delete S.ndvi[n];
+          if(ant.length){ S.ndvi[n] = ant[0].o; if(S.hist[n]) delete S.hist[n][ant[0].data]; }
+        }
+      });
+      try{ renderSelect(); }catch(_){} renderAjuste(); desenharNdvi(); mudou(); mostrarGuardadas();
+      toast('Imagem de ' + br + ' apagada do celular.', 2500);
+    });
+  }, true);
   function mostrarGuardadas(){
     const box = $('mpGuardadasBox'); if(!box) return;
     const nomes = S.sel ? [S.sel] : (marcados().length ? marcados() : S.talhoes.map(t => t.nome));
@@ -8099,7 +8134,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const atual = S.sel && S.ndvi[S.sel] ? S.ndvi[S.sel].data : '';
     $('mpGuardadas').innerHTML = ds.map(br => { const [d, m, a] = br.split('/'), r = g[br];
       const cls = r.nuv == null ? '' : r.nuv <= 10 ? ' ok' : r.nuv <= 40 ? ' aviso' : ' ruim';
-      return `<button type="button" class="mp-data baixada${cls}${br === atual ? ' atual' : ''}" data-dia="${a}-${m}-${d}"><span class="mp-baixada">✓</span>${br}<small>${S.sel ? (r.nuv != null ? 'nuvem ' + r.nuv + '%' : 'guardada') : (r.lst.length > 1 ? 'nuvem' : (r.nuv != null ? 'nuvem ' + r.nuv + '%' : 'guardada'))}${!S.sel && r.lst.length > 1 ? '<span class="mp-guard-q" role="button" data-nuvdia="' + br + '">?</span>' : ''}${br === atual ? ' · na tela' : ''}</small></button>`; }).join('');
+      return `<button type="button" class="mp-data baixada${cls}${br === atual ? ' atual' : ''}" data-dia="${a}-${m}-${d}"><span class="mp-baixada">✓</span>${br}<small>${S.sel ? (r.nuv != null ? 'nuvem ' + r.nuv + '%' : 'guardada') : (r.lst.length > 1 ? 'nuvem' : (r.nuv != null ? 'nuvem ' + r.nuv + '%' : 'guardada'))}${!S.sel && r.lst.length > 1 ? '<span class="mp-guard-q" role="button" data-nuvdia="' + br + '">?</span>' : ''}${br === atual ? ' · na tela' : ''}</small><span class="mp-guard-lixo" role="button" data-lixodia="${br}" title="Apagar do celular"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></span></button>`; }).join('');
   }
   function renderAjuste0(){
     renderClima();
