@@ -1999,7 +1999,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.80</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.81</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2211,6 +2211,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="mp-legbar" id="mpLegBarra"></div>
           <div class="mp-legtxt"><span id="mpLegMin"></span><span id="mpLegMeio">contraste dentro do talhão</span><span id="mpLegMax"></span></div>
     </div>
+    <button type="button" class="btn btn-primary" id="mpBtnRelatorio" style="width:100%; margin-top:12px;">Enviar imagem do satélite para o relatório</button><!-- V2.81: subiu para logo abaixo das camadas -->
 
     <div class="section mp-sec">
       <div class="section-title"><span id="mpTituloTxt">Imagem NDVI do talhão</span> <span class="mp-titulo-data" id="mpDataTitulo"></span></div>
@@ -2265,7 +2266,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="section mp-sec">
       <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;"><span>Pontos de avaliação <button type="button" class="mp-q" data-q="mpPontosAjuda" title="Como usar os pontos">?</button></span><span class="mp-small" id="mpPontosCount"></span></div>
       <p class="mp-small mp-ajuda" id="mpPontosAjuda">Toque no botão do alfinete no mapa e depois no local para marcar um ponto. Tocar no número do ponto no mapa leva até o cartão dele aqui, onde fica a caixa de anotação. Para mudar um ponto de lugar, segure e arraste o marcador. A Foto vai para o talhão na aba Talhões.</p><div id="mpPontos"></div>
-      <button type="button" class="btn btn-primary" id="mpBtnRelatorio" style="width:100%; margin-top:10px;">Enviar imagem do satélite para o relatório</button>
     </div>
 
   </div>
@@ -3796,7 +3796,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.80</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.81</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4300,7 +4300,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.80', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.81', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4517,7 +4517,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.80',
+    versao: 'V2.81',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
