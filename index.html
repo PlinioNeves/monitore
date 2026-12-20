@@ -1689,6 +1689,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-clima-per button.on{background:#a8c256; border-color:#a8c256;}
   .mp-clima-per .cl-per-man{grid-column:1 / -1;}
   #lzNGrade.hidden, #lzCGrade.hidden{display:none;}
+  #lzAcoes.hidden, #lzCAcoes.hidden, #lzNAcoes.hidden, #clAcoes.hidden{display:none !important;}
   #lzNPer, #lzCPer, .cl-sel-top:has(+ #lzNPer), .cl-sel-top:has(+ #lzCPer){display:none !important;}
   .lz-ndias{font-size:12px; color:#5f6d64; margin-top:4px;}
   .cl-datas-man.hidden, #clManInfo.hidden{display:none;}
@@ -2079,8 +2080,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="cl-seg"><button type="button" data-clsub="chuva">Chuva e nuvens</button><button type="button" data-clsub="luz" class="on">Radiação solar</button></div>
     <div class="section mp-sec hidden" id="luzSec">
       <div class="section-title">Radiação solar</div>
-      <div class="cl-sel-top"><span>Talhão</span></div>
-      <select id="lzTalhao" class="mp-select" style="width:100%; margin-bottom:10px;"></select>
+      <div class="mp-small" id="lzFazInfo" style="margin:2px 0 10px; font-weight:700; color:#33433a"></div>
+      <select id="lzTalhao" class="mp-select" style="display:none"></select>
       <div class="lz-cult" id="lzModo"><button type="button" data-modo="fase" class="on">Luminosidade<small>por período</small></button><button type="button" data-modo="cmp">Luminosidade<small>ano a ano</small></button><button type="button" data-modo="nuv">Luminosidade<small>e nebulosidade</small></button></div>
       <div id="lzFase">
       <p class="mp-small" style="margin:0 0 8px">Quanta luz a lavoura recebeu no período que você escolher (por exemplo, da floração ao enchimento de grãos), comparada com a média dos anos anteriores na região.</p>
@@ -6007,7 +6008,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   const COR_DIA = {abe: '#f2c94c', par: '#c3c8ce', nub: '#6f7a85', sem: '#eef0ec'};
   const COR_PASS = {limpa: '#00b140', parcial: '#ff8a00', encoberta: '#e3262b', sem: '#c7ccc4'};
   // V2.74: data de plantio do talhão (cadastro) nos gráficos de chuva e nuvens
-  function plantioIsoV259(nome){ try{ const sf = plantioDoTalhaoV256(nome); return sf && /^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '') ? sf.plantio.slice(0, 10) : ''; }catch(_){ return ''; } }
+  function plantioIsoV259(nome){ if(nome === '__todos__'){ const u = [...new Set(S.talhoes.map(x => plantioIsoV259(x.nome)).filter(Boolean))]; return u.length === 1 ? u[0] : ''; } try{ const sf = plantioDoTalhaoV256(nome); return sf && /^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '') ? sf.plantio.slice(0, 10) : ''; }catch(_){ return ''; } }
   // V2.74: linha do plantio nos demais gráficos (SVG da tela e canvas do PDF)
   function plantioSvgV260(datas, pl, x0, cw, yT, yB, k){
     k = k || 1; const i = pl ? datas.indexOf(pl) : -1; if(i < 0) return '';
@@ -6092,10 +6093,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   const isoMais = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
   const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
   const fmt1 = v => v.toFixed(1).replace('.', ',');
-  let luzNome = '';
+  let luzNome = '__todos__';   // V2.74: radiação solar vale para a fazenda inteira (vai para a visão geral)
   const TODOS = '__todos__';
   const talhaoLuz = () => {
-    if(luzNome === TODOS && S.talhoes.length) return {nome: TODOS, rot: 'Todos os talhões', rings: S.talhoes.flatMap(x => x.rings), nomes: S.talhoes.map(x => x.nome)};
+    const fzN = (($('f_fazenda') && $('f_fazenda').value.trim()) || 'Fazenda');
+    if(S.talhoes.length) return {nome: TODOS, rot: fzN, rings: S.talhoes.flatMap(x => x.rings), nomes: S.talhoes.map(x => x.nome)};
     return S.talhoes.find(x => x.nome === luzNome) || S.talhoes.find(x => x.nome === S.sel) || S.talhoes[0] || null; };
   const rotT = t => t.rot || t.nome;
   // página no relatório: no talhão escolhido, ou na visão geral (fim do relatório) quando são todos
@@ -6111,7 +6113,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     let L = S.luz[nome];
     if(!L){
       const CT = window.__cadTalhoes || {};
-      const cad = nome === TODOS ? Object.values(CT).find(x => x && x.safra && x.safra.plantio) : CT[String(nome).trim().toLowerCase()], sf = cad && cad.safra;
+      const pls = [...new Set(S.talhoes.map(x => plantioIsoV259(x.nome)).filter(Boolean))];
+      const cad = nome === TODOS ? (pls.length === 1 ? {safra: {plantio: pls[0]}} : null) : CT[String(nome).trim().toLowerCase()], sf = cad && cad.safra;
       const cult = sf && /milho/i.test(sf.cultura || '') ? 'milho' : 'soja', pl = sf && sf.plantio ? sf.plantio : '';
       L = S.luz[nome] = {cultura: cult, plantio: pl, ini: '', fim: '', ajustado: true};   // V2.74: período escolhido à mão
     }
@@ -6157,6 +6160,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const sec = $('luzSec'); if(!sec) return;
     sec.classList.toggle('hidden', !t); $('lzVazio').classList.toggle('hidden', !!t); if(!t) return;
     luzNome = t.nome;
+    $('lzFazInfo').textContent = 'Fazenda inteira' + (t.nomes ? ' · ' + t.nomes.length + (t.nomes.length === 1 ? ' talhão' : ' talhões') : '') + ' · vai para a visão geral do relatório';
     document.querySelectorAll('#lzModo [data-modo]').forEach(b => b.classList.toggle('on', b.dataset.modo === luzModo));
     $('lzFase').classList.toggle('hidden', luzModo !== 'fase'); $('lzCmp').classList.toggle('hidden', luzModo !== 'cmp'); $('lzNuv').classList.toggle('hidden', luzModo !== 'nuv');
     if(luzModo === 'cmp'){ renderCmp(t); }
@@ -6165,7 +6169,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const L = luzDe(t.nome);
     document.querySelectorAll('#lzCult [data-cult]').forEach(b => b.classList.toggle('on', b.dataset.cult === L.cultura));
     $('lzPlantio').value = L.plantio || ''; $('lzIni').value = L.ini || ''; $('lzFim').value = L.fim || '';
-    { const pl = (t.nome !== TODOS && plantioIsoV259(t.nome)) || L.plantio; if(pl) L.plantio = pl;
+    { const plsT = [...new Set(S.talhoes.map(x => plantioIsoV259(x.nome)).filter(Boolean))]; const pl = t.nome === TODOS ? (plsT.length === 1 ? plsT[0] : '') : (plantioIsoV259(t.nome) || L.plantio); L.plantio = pl || '';
       const nd = L.ini && L.fim && L.fim >= L.ini ? difDias(L.ini, L.fim) + 1 : 0;
       $('lzEstim').innerHTML = !nd ? 'Escolha o início e o fim do período.' + (pl ? ' Plantio em ' + brDia(pl) + '.' : '')
         : nd + ' dias' + (pl && L.ini >= pl ? ' · do ' + difDias(pl, L.ini) + 'º ao ' + difDias(pl, L.fim) + 'º dia após o plantio (' + brDia(pl) + ')' : ''); }
@@ -9139,7 +9143,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     },
     hasContent(){ return S.talhoes.length > 0 || S.pontos.length > 0; },
     onShowClima(){ if(S.sel) climaNome = S.sel; renderClima(); },
-    onShowLuz(){ if(S.sel) luzNome = S.sel; renderLuz(talhaoLuz()); },
+    onShowLuz(){ renderLuz(talhaoLuz()); },
     paginasClima: (c, nome) => paginasClima(c, nome),
     talhoesComPontos(){ return [...new Set(S.pontos.map(p => p.talhao).filter(Boolean))]; },
     notaPonto(id, txt){ const p = S.pontos.find(x => x.id === id); if(!p || p.nota === txt) return; p.nota = txt; renderPontos(); if(marcadores[id]) marcadores[id].setIcon(iconePonto(p)); mudou(); },
