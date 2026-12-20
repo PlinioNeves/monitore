@@ -1627,6 +1627,42 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cl-ajuda i.b{display:inline-block; width:9px; height:9px; border-radius:50%; vertical-align:0;}
   .cl-conf{display:inline-block; font-size:10.5px; font-weight:800; border-radius:8px; padding:0 6px; margin-left:2px;}
   .cl-conf.ok{background:#d8f1df; color:#14622f;} .cl-conf.medio{background:#fff1cc; color:#7a5a00;} .cl-conf.baixo{background:#fde2e1; color:#9b1c1c;}
+  body.abas-curtas .tabs .tab[data-tab="report"], body.abas-curtas .tabs .tab[data-tab="history"]{display:none;}
+  body.abas-curtas .tabs{justify-content:space-around;}
+  body.abas-curtas .tabs .tab{font-size:12.5px; padding:7px 7px;}
+  .cl-seg{display:flex; background:#e7ece2; border-radius:14px; padding:4px; margin:0 0 12px; gap:4px;}
+  .cl-seg button{flex:1; border:0; background:transparent; border-radius:11px; padding:10px 6px; font-size:14px; font-weight:800; color:#1f3d2b; font-family:inherit; cursor:pointer;}
+  .cl-seg button.on{background:#1f3d2b; color:#fff;}
+  .lz-cult{display:flex; gap:6px; margin-bottom:8px;}
+  .lz-cult button{flex:1; border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:14px; padding:7px 6px; font-size:12px; font-weight:800; font-family:inherit; cursor:pointer;}
+  .lz-cult button.on{background:#a8c256; border-color:#a8c256;}
+  .lz-grade{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;}
+  .lz-grade label{font-size:11px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.03em; display:flex; flex-direction:column; gap:3px; min-width:0;}
+  #lzFase.hidden, #lzCmp.hidden, #lzNuv.hidden, #luzSec.hidden, #lzVazio.hidden, .lz-dd-lista.hidden{display:none;}
+  .lz-dd{width:100%; display:flex; justify-content:space-between; align-items:center; border:2px solid #b8c2b5; background:#fff; border-radius:10px; padding:11px 14px; font-size:15px; font-family:inherit; color:#1f2b29; cursor:pointer; text-align:left;}
+  .lz-dd b{font-size:16px; margin-left:8px;}
+  .lz-dd-lista{border:1px solid #cfd8c4; border-radius:10px; margin-top:6px; background:#fff; overflow:hidden;}
+  .lz-dd-lista label{display:flex; align-items:center; gap:12px; padding:11px 14px; border-bottom:1px solid #eef0ec; font-size:15px; font-weight:700; color:#1f2b29; cursor:pointer;}
+  .lz-dd-lista label:last-child{border-bottom:0;}
+  .lz-dd-lista input{width:22px; height:22px; accent-color:#1f3d2b; margin:0;}
+  .lz-dd-lista .lz-dd-todos{display:flex; justify-content:space-between; padding:8px 14px; background:#f6f9f0; border-bottom:1px solid #e3e8df;}
+  .lz-dd-lista .lz-dd-todos button{border:0; background:none; color:#1f3d2b; font-weight:800; font-size:13px; font-family:inherit; cursor:pointer; padding:4px 0;}
+  .lz-anos{display:flex; flex-wrap:wrap; gap:6px;}
+  .lz-anos button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:16px; padding:6px 11px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer;}
+  .lz-anos button.on{background:#a8c256; border-color:#a8c256;}
+  .lz-anos-t{width:100%; border-collapse:collapse; margin-top:10px; font-size:13px;}
+  .lz-anos-t td{padding:6px 4px; border-bottom:1px solid #e3e8df;} .lz-anos-t td.n{text-align:right; font-weight:700;}
+  .lz-anos-t tr.atual td{background:#fff6dc; font-weight:800;}
+  .lz-grade select{width:100%; box-sizing:border-box; font-size:13px; padding:6px 3px; border:1px solid #b8c2b5; border-radius:8px; font-family:inherit; background:#fff; min-width:0;}
+  .lz-grade input{width:100%; box-sizing:border-box; font-size:12px; padding:6px 3px; border:1px solid #b8c2b5; border-radius:8px; font-family:inherit; min-width:0;}
+  .lz-num{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .lz-num div{background:#f6f9f0; border:1px solid #dfe6d4; border-radius:10px; padding:8px 10px; font-size:12px; color:#4a5a4f;}
+  .lz-num b{display:block; font-size:18px; color:#1f2b29;}
+  .lz-num .ruim b{color:#c0392b;} .lz-num .bom b{color:#1e8e3e;}
+  .lz-graf{margin-top:10px; background:#fff; border:1px solid #e3e8df; border-radius:10px; padding:6px;}
+  .lz-leg{display:flex; gap:12px; font-size:11px; color:#4a5a4f; margin:4px 4px 0;}
+  .lz-leg i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px;}
+  .lz-txt{margin-top:10px; font-size:13px; line-height:1.45; color:#2a3a30;}
   .cl-sel-top{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em;}
   .cl-todos{border:1px solid #9aa79c; background:#fff; border-radius:14px; padding:4px 11px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:none; letter-spacing:0; font-family:inherit; cursor:pointer;}
   .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; padding:10px; background:#f3f5f0; border:1px solid #dde3d8; border-radius:12px;}
@@ -1841,7 +1877,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .report-item .coord{font-size:11px; color:#185f64; margin-top:3px;}
   .mp-mapwrap{isolation:isolate;}
   .tabs{gap:1px; padding:6px 2px 8px;}
-  .tabs .tab{color:#fff; font-size:11px; font-weight:800; padding:7px 6px; border-radius:16px; border-bottom:0; letter-spacing:.02em;}
+  .tabs .tab{color:#fff; font-size:10.5px; font-weight:800; padding:7px 4.5px; border-radius:16px; border-bottom:0; letter-spacing:0;}
   .tabs .tab.active{background:#fff; color:#111;}
   .tab-add-linha, .tab-add-linha:has(.tab-add:not(.hidden)){justify-content:space-between; align-items:center; padding:2px 10px 8px;}
   .bt-clientes{display:inline-flex; align-items:center; gap:4px; background:#a8c256; color:#1f2b29; border:0; border-radius:16px; padding:5px 12px 5px 9px; font-size:13px; font-weight:800; cursor:pointer; font-family:inherit;}
@@ -1868,13 +1904,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="tabs">
       <button class="tab active" data-tab="form" type="button">Visita</button>
       <button class="tab" data-tab="talhoes" type="button">Talhões</button>
-      <button class="tab" data-tab="mapa" type="button">Imagens</button>
+      <button class="tab" data-tab="mapa" type="button">Satélite</button>
       <button class="tab" data-tab="clima" type="button">Clima</button>
       <button class="tab" data-tab="report" type="button">Relatório</button>
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.54</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.55</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -1917,6 +1953,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <!-- CLIMA: nuvem e chuva por talhão -->
   <div class="screen hidden" id="screen-clima" style="padding-bottom:40px;">
+    <div class="cl-seg"><button type="button" data-clsub="chuva" class="on">Chuva e nuvens</button><button type="button" data-clsub="luz">Luminosidade</button></div>
     <div class="section mp-sec" id="mpClimaSec">
       <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;"><span>Pluviometria e nebulosidade <button type="button" class="mp-q" data-q="mpClimaAjuda" title="Como é calculado">?</button></span></div>
       <div class="mp-small mp-ajuda cl-ajuda" id="mpClimaAjuda">
@@ -1936,9 +1973,59 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="cl-ver hidden" id="clVer"><span>Ver resultado de</span><select id="clSelTalhao" class="mp-select"></select></div>
       <div class="mp-small mp-auto-status" id="mpClimaStatus"></div>
       <div id="mpClimaRes"></div>
-      <div class="mp-row hidden" id="clAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="clBtnImg" style="flex:1;">Baixar imagem</button><button type="button" class="mp-btn" id="clBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      <div class="mp-row hidden" id="clAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="clBtnImg" style="flex:1;">Baixar imagem</button><button type="button" class="mp-btn" id="clBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="clBtnRel" style="flex:1;">Enviar para o relatório</button></div>
     </div>
     <div class="section mp-sec hidden" id="clVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a pluviometria e a nebulosidade.</p></div>
+  </div>
+
+  <div class="screen hidden" id="screen-luz" style="padding-bottom:40px;">
+    <div class="cl-seg"><button type="button" data-clsub="chuva">Chuva e nuvens</button><button type="button" data-clsub="luz" class="on">Luminosidade</button></div>
+    <div class="section mp-sec hidden" id="luzSec">
+      <div class="section-title">Luminosidade</div>
+      <div class="cl-sel-top"><span>Talhão</span></div>
+      <select id="lzTalhao" class="mp-select" style="width:100%; margin-bottom:10px;"></select>
+      <div class="lz-cult" id="lzModo"><button type="button" data-modo="fase" class="on">Fase crítica</button><button type="button" data-modo="cmp">Comparar anos</button><button type="button" data-modo="nuv">Nuvem e luz</button></div>
+      <div id="lzFase">
+      <p class="mp-small" style="margin:0 0 8px">Quanta luz a lavoura recebeu na fase em que a falta de luz mais pesa na produtividade, comparada com a média dos anos anteriores na região.</p>
+      <div class="lz-cult" id="lzCult"><button type="button" data-cult="soja">Soja · R1 a R6</button><button type="button" data-cult="milho">Milho · pré-pendoamento ao enchimento</button></div>
+      <div class="lz-grade">
+        <label>Plantio<input type="date" id="lzPlantio"></label>
+        <label>Início da fase<input type="date" id="lzIni"></label>
+        <label>Fim da fase<input type="date" id="lzFim"></label>
+      </div>
+      <div class="mp-small" id="lzEstim" style="margin:2px 0 8px"></div>
+      <button type="button" class="mp-btn" id="lzBtn" style="width:100%">Levantar a luz da fase crítica</button>
+      <div class="mp-small mp-auto-status" id="lzStatus"></div>
+      <div id="lzRes"></div>
+      <div class="mp-row hidden" id="lzAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      </div>
+      <div id="lzNuv" class="hidden">
+        <p class="mp-small" style="margin:0 0 8px">Nuvem de cada dia e a luz que chegou na lavoura, no mesmo gráfico: quando a nuvem sobe, a luz cai.</p>
+        <div class="lz-grade" style="grid-template-columns:repeat(2, minmax(0, 1fr))">
+          <label>De<input type="date" id="lzNIni"></label>
+          <label>Até<input type="date" id="lzNFim"></label>
+        </div>
+        <button type="button" class="mp-btn" id="lzNBtn" style="width:100%; margin-top:10px">Levantar nuvem e luz</button>
+        <div class="mp-small mp-auto-status" id="lzNStatus"></div>
+        <div id="lzNRes"></div>
+        <div class="mp-row hidden" id="lzNAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzNBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzNBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      </div>
+      <div id="lzCmp" class="hidden">
+        <p class="mp-small" style="margin:0 0 8px">Compare a luz de um período com as mesmas datas de outro ano, no mesmo lugar.</p>
+        <div class="lz-grade" style="grid-template-columns:repeat(2, minmax(0, 1fr))">
+          <label>De<input type="date" id="lzCIni"></label>
+          <label>Até<input type="date" id="lzCFim"></label>
+        </div>
+        <div class="cl-sel-top" style="margin-top:8px"><span>Comparar com o mesmo período de</span></div>
+        <button type="button" class="lz-dd" id="lzCDd"><span id="lzCDdTxt"></span><b>▾</b></button>
+        <div class="lz-dd-lista hidden" id="lzCLista"></div>
+        <button type="button" class="mp-btn" id="lzCBtn" style="width:100%; margin-top:10px">Comparar</button>
+        <div class="mp-small mp-auto-status" id="lzCStatus"></div>
+        <div id="lzCRes"></div>
+        <div class="mp-row hidden" id="lzCAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzCBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzCBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      </div>
+    </div>
+    <div class="section mp-sec hidden" id="lzVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a luz da fase crítica.</p></div>
   </div>
 
   <!-- MAPA SCREEN (NDVI + KML + GPS) -->
@@ -2635,12 +2722,13 @@ document.addEventListener('DOMContentLoaded', function(){
     CAMPOS_VISITA.forEach(([id]) => $(id).classList.toggle('campo-falta', faltam.some(f => f[0] === id)));
     return faltam;
   }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-clsub]'); if(!b) return; window.__climaSub = b.dataset.clsub; window.scrollTo(0, 0); document.querySelector('.tab[data-tab="clima"]').click(); });
   document.querySelectorAll('.tab').forEach(tab=>{
     tab.addEventListener('click', ()=>{
       if(tab.dataset.tab === 'mapa' || tab.dataset.tab === 'talhoes' || tab.dataset.tab === 'clima'){
         const faltam = faltamDadosVisita();
         if(faltam.length){
-          showToast('Preencha antes de abrir ' + (tab.dataset.tab === 'mapa' ? 'as Imagens' : tab.dataset.tab === 'clima' ? 'o Clima' : 'os Talhões') + ': ' + faltam.map(f => f[1]).join(', ') + '.', 3500);
+          showToast('Preencha antes de abrir ' + (tab.dataset.tab === 'mapa' ? 'o Satélite' : tab.dataset.tab === 'clima' ? 'o Clima' : 'os Talhões') + ': ' + faltam.map(f => f[1]).join(', ') + '.', 3500);
           const fTab = document.querySelector('.tab[data-tab="form"]');
           if(!fTab.classList.contains('active')) fTab.click();
           const el = $(faltam[0][0]); el.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(() => el.focus(), 300);
@@ -2649,7 +2737,8 @@ document.addEventListener('DOMContentLoaded', function(){
       }
       document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
       tab.classList.add('active');
-      ['form','talhoes','mapa','clima','report','history'].forEach(s=>{
+      document.body.classList.toggle('abas-curtas', ['talhoes', 'mapa', 'clima'].includes(tab.dataset.tab));
+      ['form','talhoes','mapa','clima','luz','report','history'].forEach(s=>{
         $('screen-'+s).classList.toggle('hidden', s !== tab.dataset.tab);
       });
       $('bottombarForm').style.display = (tab.dataset.tab === 'form' || tab.dataset.tab === 'talhoes') ? 'flex' : 'none';
@@ -2660,7 +2749,7 @@ document.addEventListener('DOMContentLoaded', function(){
       $('bottombarReport').style.display = tab.dataset.tab === 'report' ? 'flex' : 'none';
       if(tab.dataset.tab === 'report') renderReport();
       if(tab.dataset.tab === 'mapa' && window.__mapa) window.__mapa.onShow();
-      if(tab.dataset.tab === 'clima' && window.__mapa) window.__mapa.onShowClima();
+      if(tab.dataset.tab === 'clima'){ if(window.__climaSub === 'luz'){ $('screen-clima').classList.add('hidden'); $('screen-luz').classList.remove('hidden'); if(window.__mapa) window.__mapa.onShowLuz(); } else if(window.__mapa) window.__mapa.onShowClima(); }
       if(tab.dataset.tab === 'history') loadHistory();
     });
   });
@@ -3593,7 +3682,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.54</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.55</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3915,7 +4004,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     // legenda
     const coordPdf = (it.gps && !it.mapaTalhao) ? ' — ' + (it.pontoRotulo ? it.pontoRotulo.toUpperCase() + ' · ' : '') + 'COORD.: ' + it.gps.lat.toFixed(6) + ', ' + it.gps.lng.toFixed(6) + (it.gps.acc ? ' (±' + it.gps.acc + ' M)' : '') : '';
-    const legenda = (pdfTexto(it.caption) || (it.mapaTalhao ? '' : '(SEM LEGENDA)')) + coordPdf;
+    const legenda = (pdfTexto(it.caption) || ((it.mapaTalhao || it.luzPagina) ? '' : '(SEM LEGENDA)')) + coordPdf;
     pdf.setFont('helvetica', 'normal'); pdf.setFontSize(captionPt);
     pdf.setTextColor(34, 34, 34);
     pdf.setLineHeightFactor(1.2);
@@ -3997,9 +4086,10 @@ document.addEventListener('DOMContentLoaded', function(){
 
         // ---- Visão geral de vários talhões: uma página inteira para cada imagem ----
         for(const r of inteiras){
-          novaPaginaRetrato();
+          if(r.it.paisagem) pdf.addPage('a4', 'l'); else novaPaginaRetrato();
           // só o selo e a imagem, do maior tamanho que couber (a legenda já está dentro da imagem)
-          const uw = pageWidth - margin * 2, uh = pageHeight - margin * 2 - footerReserve - 9;
+          const pgW = pdf.internal.pageSize.getWidth(), pgH = pdf.internal.pageSize.getHeight();
+          const uw = pgW - margin * 2, uh = pgH - margin * 2 - footerReserve - 9;
           const sz = await tamanhoDaImagem(r.it.dataUrl);
           let w = uw, h = w * sz.h / sz.w; if(h > uh){ h = uh; w = h * sz.w / sz.h; }
           const px = margin + (uw - w) / 2;
@@ -4065,7 +4155,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.54', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.55', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4274,7 +4364,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.54',
+    versao: 'V2.55',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5838,6 +5928,611 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const desde = ult ? Math.round((hoje - new Date(ult + 'T12:00:00')) / 86400000) : null;
     return {cont, chuvaTot, diasChuva, best, bIni, bFim, pc, nPass: P.length, ult, desde, limpas, nDias: T.length, radMed, solTot};
   }
+  // ---------- luz na fase crítica ----------
+  const LZ_JAN = {soja: [50, 100], milho: [45, 95]};   // dias após o plantio: início e fim da fase sensível
+  const LZ_NOME = {soja: 'R1 a R6', milho: 'pré-pendoamento ao enchimento de grãos'};
+  const isoMais = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+  const fmt1 = v => v.toFixed(1).replace('.', ',');
+  let luzNome = '';
+  const TODOS = '__todos__';
+  const talhaoLuz = () => {
+    if(luzNome === TODOS && S.talhoes.length) return {nome: TODOS, rot: 'Todos os talhões', rings: S.talhoes.flatMap(x => x.rings), nomes: S.talhoes.map(x => x.nome)};
+    return S.talhoes.find(x => x.nome === luzNome) || S.talhoes.find(x => x.nome === S.sel) || S.talhoes[0] || null; };
+  const rotT = t => t.rot || t.nome;
+  // página no relatório: no talhão escolhido, ou na visão geral (fim do relatório) quando são todos
+  function talhaoRel(t){
+    if(t.nome !== TODOS) return app().ensureTalhao(t.nome);
+    const tid = app().ensureTalhao('VISÃO GERAL'), tt = app().getTalhoes().find(x => x.id === tid);
+    if(tt){ tt.geral = true; tt.seq = 1e9; tt.area = ''; }
+    return tid;
+  }
+  const subTodos = t => t.nome === TODOS ? 'Talhões: ' + t.nomes.join(', ') : '';
+  function luzDe(nome){
+    if(!S.luz) S.luz = {};
+    let L = S.luz[nome];
+    if(!L){
+      const CT = window.__cadTalhoes || {};
+      const cad = nome === TODOS ? Object.values(CT).find(x => x && x.safra && x.safra.plantio) : CT[String(nome).trim().toLowerCase()], sf = cad && cad.safra;
+      const cult = sf && /milho/i.test(sf.cultura || '') ? 'milho' : 'soja', pl = sf && sf.plantio ? sf.plantio : '';
+      L = S.luz[nome] = {cultura: cult, plantio: pl, ini: pl ? isoMais(pl, LZ_JAN[cult][0]) : '', fim: pl ? isoMais(pl, LZ_JAN[cult][1]) : '', ajustado: false};
+    }
+    return L;
+  }
+  function luzResumo(L){
+    const D = L.dados; if(!D) return null;
+    const dias = D.dias.filter(o => o.d >= L.ini && o.d <= L.fim && o.rg != null);
+    if(!dias.length) return {n: 0};
+    let acc = 0, accH = 0, baixos = 0, nH = 0, seq = 0, maxSeq = 0;
+    dias.forEach(o => { const h = D.hist[o.d.slice(5)]; acc += o.rg * 0.48;
+      if(h != null){ accH += h * 0.48; nH++; if(o.rg < h * 0.75){ baixos++; seq++; maxSeq = Math.max(maxSeq, seq); } else seq = 0; } });
+    const total = difDias(L.ini, L.fim) + 1;
+    return {n: dias.length, total, acc, accH, nH, pct: accH ? (acc / accH - 1) * 100 : null, media: acc / dias.length, baixos, maxSeq, ate: dias[dias.length - 1].d};
+  }
+  function graficoLuz(L){
+    const D = L.dados, W = 340, H = 150, x0 = 26, y0 = 8, hG = 118;
+    const ds = []; for(let d = L.ini; d <= L.fim; d = isoMais(d, 1)) ds.push(d);
+    const por = {}; D.dias.forEach(o => por[o.d] = o.rg);
+    const vals = ds.map(d => [por[d] != null ? por[d] * 0.48 : null, D.hist[d.slice(5)] != null ? D.hist[d.slice(5)] * 0.48 : null]);
+    const vmx = Math.max(...vals.map(v => Math.max(v[0] || 0, v[1] || 0))), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm, cw = (W - x0 - 4) / ds.length;
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = y0 + hG - hG * v / mx; g += `<line x1="${x0}" y1="${y}" x2="${W - 4}" y2="${y}" stroke="#eef0ec"/><text x="${x0 - 3}" y="${y + 2.5}" font-size="6.5" fill="#7a867d" text-anchor="end">${v}</text>`; }
+    vals.forEach((v, i) => { if(v[0] == null) return; const h = hG * v[0] / mx, baixo = v[1] != null && v[0] < v[1] * 0.75;
+      g += `<rect x="${(x0 + i * cw + 0.15).toFixed(2)}" y="${(y0 + hG - h).toFixed(2)}" width="${Math.max(0.5, cw - 0.3).toFixed(2)}" height="${h.toFixed(2)}" fill="${baixo ? '#9aa5a2' : '#f2a900'}"/>`; });
+    let p = ''; vals.forEach((v, i) => { if(v[1] == null) return; const x = x0 + (i + 0.5) * cw, y = y0 + hG - hG * v[1] / mx; p += (p ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); });
+    g += `<path d="${p}" fill="none" stroke="#1f3d2b" stroke-width="1.4"/>`;
+    const ps = passoDatas(ds.length, 9); idxDatas(ds.length, ps).forEach(i => g += `<text x="${(x0 + (i + 0.5) * cw).toFixed(1)}" y="${H - 8}" font-size="6.5" fill="#4a5a4f" text-anchor="middle">${curtoDia(ds[i])}</text>`);
+    g += `<text x="2" y="${y0 + 6}" font-size="7" fill="#4a5a4f">MJ</text></svg>`;
+    return g;
+  }
+  function textoLuz(L, r){
+    if(!r || !r.n) return '';
+    const fase = LZ_NOME[L.cultura], pct = r.pct;
+    let t = pct == null ? '' : Math.abs(pct) < 5 ? `Luz dentro da média histórica na fase de ${fase}.` : pct < 0 ? `A lavoura recebeu <b>${fmt1(-pct)}% menos luz</b> que a média histórica na fase de ${fase}.` : `A lavoura recebeu <b>${fmt1(pct)}% mais luz</b> que a média histórica na fase de ${fase}.`;
+    if(r.baixos) t += ` Foram <b>${r.baixos} dias</b> de luz baixa (menos de 75% do normal para a data)` + (r.maxSeq >= 3 ? `, com sequência de até ${r.maxSeq} dias seguidos.` : '.');
+    if(pct != null && pct <= -10) t += ' Falta de luz nessa fase costuma reduzir o número de vagens e o enchimento de grãos, e pode explicar parte da perda de produtividade.';
+    if(r.n < r.total) t += ` <i>Parcial: dados até ${brDia(r.ate)} (${r.n} de ${r.total} dias da fase; o satélite chega com alguns dias de atraso).</i>`;
+    return t;
+  }
+  function renderLuz(t){
+    const sec = $('luzSec'); if(!sec) return;
+    sec.classList.toggle('hidden', !t); $('lzVazio').classList.toggle('hidden', !!t); if(!t) return;
+    luzNome = t.nome;
+    document.querySelectorAll('#lzModo [data-modo]').forEach(b => b.classList.toggle('on', b.dataset.modo === luzModo));
+    $('lzFase').classList.toggle('hidden', luzModo !== 'fase'); $('lzCmp').classList.toggle('hidden', luzModo !== 'cmp'); $('lzNuv').classList.toggle('hidden', luzModo !== 'nuv');
+    if(luzModo === 'cmp'){ renderCmp(t); }
+    if(luzModo === 'nuv'){ renderNuv(t); }
+    $('lzTalhao').innerHTML = (S.talhoes.length > 1 ? `<option value="${TODOS}"${t.nome === TODOS ? ' selected' : ''}>Todos os talhões (${S.talhoes.length})</option>` : '') + S.talhoes.map(x => `<option value="${esc(x.nome)}"${x.nome === t.nome ? ' selected' : ''}>${esc(x.nome)}${S.luz && S.luz[x.nome] && S.luz[x.nome].dados ? ' ✓' : ''}</option>`).join('');
+    const L = luzDe(t.nome);
+    document.querySelectorAll('#lzCult [data-cult]').forEach(b => b.classList.toggle('on', b.dataset.cult === L.cultura));
+    $('lzPlantio').value = L.plantio || ''; $('lzIni').value = L.ini || ''; $('lzFim').value = L.fim || '';
+    $('lzEstim').innerHTML = !L.plantio ? 'Informe a data de plantio (ou cadastre no talhão) para estimar a fase.' :
+      (L.ajustado ? 'Datas ajustadas à mão. ' : 'Estimado pelo plantio: ' + LZ_JAN[L.cultura][0] + ' a ' + LZ_JAN[L.cultura][1] + ' dias após o plantio. ') + 'Ajuste se a lavoura estiver em outro ritmo.';
+    const r = luzResumo(L);
+    $('lzAcoes').classList.toggle('hidden', !(r && r.n));
+    if(!L.dados){ $('lzRes').innerHTML = ''; $('lzStatus').textContent = L.ini ? 'Toque em Levantar (precisa de internet; depois fica guardado).' : ''; return; }
+    $('lzStatus').textContent = 'Levantamento de ' + L.dados.quando + ' · ' + (L.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ' · média de ' + L.dados.anos + ' anos';
+    if(!r || !r.n){ $('lzRes').innerHTML = '<div class="lz-txt">Ainda não há dados de luz para essa fase (ela começa em ' + brDia(L.ini) + ').</div>'; return; }
+    const cls = r.pct == null ? '' : r.pct <= -5 ? 'ruim' : r.pct >= 5 ? 'bom' : '';
+    $('lzRes').innerHTML = `<div class="lz-num">
+        <div><b>${Math.round(r.acc)} MJ/m²</b>de luz (PAR) na fase</div>
+        <div class="${cls}"><b>${r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%'}</b>em relação à média (${Math.round(r.accH)} MJ/m²)</div>
+        <div><b>${fmt1(r.media)} MJ/m²</b>de PAR por dia, em média</div>
+        <div class="${r.baixos >= 5 ? 'ruim' : ''}"><b>${r.baixos} dias</b>de luz baixa${r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : ''}</div></div>
+      <div class="lz-graf">${graficoLuz(L)}<div class="lz-leg"><span><i style="background:#f2a900"></i>Luz do dia</span><span><i style="background:#9aa5a2"></i>Dia de luz baixa</span><span><i style="background:#1f3d2b;height:2px;vertical-align:3px"></i>Média histórica</span></div></div>
+      <div class="lz-txt">${textoLuz(L, r)}</div>
+      <div class="mp-small" style="margin-top:6px">PAR = luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Dado regional, em grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão.</div>`;
+  }
+  async function serieLuz(t, ini, fim){
+    const bt = bboxDe(t.rings), lat = ((bt.n + bt.s) / 2).toFixed(4), lng = ((bt.e + bt.w) / 2).toFixed(4);
+    try{
+      const u = 'https://power.larc.nasa.gov/api/temporal/daily/point?parameters=ALLSKY_SFC_SW_DWN,CLOUD_AMT&community=AG&longitude=' + lng + '&latitude=' + lat + '&start=' + ini.replace(/-/g, '') + '&end=' + fim.replace(/-/g, '') + '&format=JSON';
+      const j = await (await fetch(u)).json(), P = j.properties.parameter.ALLSKY_SFC_SW_DWN, N = j.properties.parameter.CLOUD_AMT || {};
+      return {fonte: 'nasa', serie: Object.keys(P).map(k => ({d: k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8), rg: P[k] < 0 ? null : Math.round(P[k] * 100) / 100, nuv: N[k] == null || N[k] < 0 ? null : Math.round(N[k])}))};
+    }catch(e){
+      const u = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + lat + '&longitude=' + lng + '&start_date=' + ini + '&end_date=' + fim + '&daily=shortwave_radiation_sum,cloud_cover_mean&timezone=America%2FSao_Paulo';
+      const j = await (await fetch(u)).json();
+      return {fonte: 'openmeteo', serie: j.daily.time.map((d, i) => ({d, rg: j.daily.shortwave_radiation_sum[i], nuv: j.daily.cloud_cover_mean ? j.daily.cloud_cover_mean[i] : null}))};
+    }
+  }
+  // ---------- comparar anos ----------
+  const anoMais = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setFullYear(d.getFullYear() + n); return d.toISOString().slice(0, 10); };
+  const hojeIso = () => new Date().toISOString().slice(0, 10);
+  function cmpDe(nome){
+    if(!S.luzCmp) S.luzCmp = {};
+    if(!S.luzCmp[nome]){ const fim = hojeIso(), ini = isoMais(fim, -60); S.luzCmp[nome] = {ini, fim, anos: [+ini.slice(0, 4) - 1]}; }
+    const C = S.luzCmp[nome]; if(!Array.isArray(C.anos)) C.anos = [+C.ini.slice(0, 4) - 1];
+    return S.luzCmp[nome];
+  }
+  // deslocamentos (em anos) dos períodos comparados: -1, -2, ...
+  const deslocs = C => { const a0 = +C.ini.slice(0, 4), r = (C.anos || []).filter(y => y < a0).sort((x, y) => y - x).map(y => y - a0); return r.length ? r : [-1]; };
+  const anosDisp = C => { const a0 = +C.ini.slice(0, 4), r = []; for(let y = a0 - 1; y >= 2020; y--) r.push(y); return r; };
+  const anoRot = (C, d) => { const a = +C.ini.slice(0, 4) + (d || 0), b = +C.fim.slice(0, 4) + (d || 0); return a === b ? String(a) : a + '/' + String(b).slice(2); };
+  function cmpResumo(C){
+    const D = C.dados; if(!D) return null;
+    const por = {}; D.serie.forEach(o => por[o.d] = o.rg);
+    const ds = deslocs(C);
+    // só os dias que têm dado no ano atual e em todos os anos comparados
+    const pares = D.serie.filter(o => o.d >= C.ini && o.d <= C.fim && o.rg != null).map(o => ({d: o.d, a: o.rg, bs: ds.map(k => por[anoMais(o.d, k)])})).filter(o => o.bs.every(v => v != null));
+    if(!pares.length) return {n: 0};
+    pares.forEach(o => o.b = o.bs.reduce((s, v) => s + v, 0) / o.bs.length);
+    const accA = pares.reduce((s, o) => s + o.a * 0.48, 0), accB = pares.reduce((s, o) => s + o.b * 0.48, 0);
+    const anos = [{rot: anoRot(C, 0), acc: accA, atual: true}].concat(ds.map((k, j) => ({rot: anoRot(C, k), acc: pares.reduce((s, o) => s + o.bs[j] * 0.48, 0)})));
+    const pos = anos.slice().sort((x, y) => x.acc - y.acc).findIndex(x => x.atual) + 1;
+    return {n: pares.length, total: difDias(C.ini, C.fim) + 1, pares, accA, accB, pct: accB ? (accA / accB - 1) * 100 : null, menos: pares.filter(o => o.a < o.b).length, ate: pares[pares.length - 1].d, anos, pos, nAnos: ds.length};
+  }
+  const rotComp = (C, r) => r.nAnos === 1 ? r.anos[1].rot : 'a média de ' + r.nAnos + ' anos (' + r.anos.slice(1).map(x => x.rot).join(', ') + ')';
+  const COR_ANOS = ['#1f6fb5', '#2e9e44', '#8e44ad', '#d62728', '#17a2b8', '#8c564b', '#e377c2', '#7f7f7f'];
+  // passo das datas no eixo: de 5 em 5 dias, ou mais espaçado se o período for longo
+  const passoDatas = (n, maxRot) => [5, 10, 15, 30, 60].find(p => n / p <= maxRot) || 90;
+  const passoMJ = mx => mx <= 16 ? 2 : 4;
+  // posições das datas: de passo em passo, e sempre o último dia no fim (tira a anterior se ficar colada)
+  const idxDatas = (n, ps) => { const r = []; for(let i = 0; i < n; i += ps) r.push(i); if(r[r.length - 1] !== n - 1){ if(n - 1 - r[r.length - 1] < ps * 0.5 && r.length > 1) r.pop(); r.push(n - 1); } return r; };
+  function graficoCmp(C, r, W, H, escala){
+    const k = escala || 1, x0 = 30 * k, y0 = 8 * k, hG = H - 30 * k, P = r.pares, cw = (W - x0 - 6 * k) / P.length;
+    const pm = passoMJ(Math.max(...P.map(o => Math.max(o.a, ...o.bs) * 0.48))), mx = Math.ceil(Math.max(...P.map(o => Math.max(o.a, ...o.bs) * 0.48)) / pm + 0.3) * pm;
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = y0 + hG - hG * v / mx; g += `<line x1="${x0}" y1="${y}" x2="${W - 4 * k}" y2="${y}" stroke="#eef0ec"/><text x="${x0 - 3 * k}" y="${y + 2.5 * k}" font-size="${6.5 * k}" fill="#7a867d" text-anchor="end">${v}</text>`; }
+    const linha = f => { let p = ''; P.forEach((o, i) => { const x = x0 + (i + 0.5) * cw, y = y0 + hG - hG * f(o) * 0.48 / mx; p += (p ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }); return p; };
+    P[0].bs.forEach((_, j) => g += `<path d="${linha(o => o.bs[j])}" fill="none" stroke="${COR_ANOS[j % COR_ANOS.length]}" stroke-width="${1.1 * k}" opacity=".85"/>`);
+    if(r.nAnos > 1) g += `<path d="${linha(o => o.b)}" fill="none" stroke="#263634" stroke-width="${1.3 * k}" stroke-dasharray="${3 * k},${2 * k}"/>`;
+    g += `<path d="${linha(o => o.a)}" fill="none" stroke="#f2a900" stroke-width="${2.2 * k}"/>`;
+    const ps = passoDatas(P.length, Math.floor((W - x0) / (34 * k)));
+    idxDatas(P.length, ps).forEach(i => { const x = x0 + (i + 0.5) * cw; g += `<line x1="${x}" y1="${y0 + hG}" x2="${x}" y2="${y0 + hG + 3 * k}" stroke="#9aa5a2"/><text x="${x.toFixed(1)}" y="${H - 8 * k}" font-size="${6.5 * k}" fill="#4a5a4f" text-anchor="middle">${curtoDia(P[i].d)}</text>`; });
+    return g + `<text x="${2 * k}" y="${y0 + 3 * k}" font-size="${6.5 * k}" fill="#4a5a4f">MJ</text></svg>`;
+  }
+  // legenda: cada ano com a sua cor
+  const legendaCmp = (C, r) => `<span><i style="background:#f2a900;height:4px;vertical-align:3px"></i>${anoRot(C, 0)}</span>` + r.anos.slice(1).map((x, j) => `<span><i style="background:${COR_ANOS[j % COR_ANOS.length]};height:3px;vertical-align:3px"></i>${x.rot}</span>`).join('') + (r.nAnos > 1 ? '<span><i style="background:#263634;height:2px;vertical-align:3px"></i>média (tracejado)</span>' : '');
+  // posição do ano atual, em palavras
+  function posTxt(C, r){ const N = r.nAnos + 1, A = anoRot(C, 0);
+    if(r.pos === 1) return ['Menos luz', A + ' foi o ano com menos luz entre os ' + N];
+    if(r.pos === N) return ['Mais luz', A + ' foi o ano com mais luz entre os ' + N];
+    return [r.pos + 'º com menos luz', A + ' entre os ' + N + ' anos (1º = o de menos luz)']; }
+  function textoCmp(C, r){
+    if(!r || !r.n) return '';
+    const A = anoRot(C, 0), B = rotComp(C, r), pct = r.pct;
+    let t = pct == null ? '' : Math.abs(pct) < 3 ? `De ${brDia(C.ini)} a ${brDia(r.ate)}, a luz ficou praticamente igual à de ${B} no mesmo período.` :
+      `De ${brDia(C.ini)} a ${brDia(r.ate)}, a lavoura recebeu <b>${fmt1(Math.abs(pct))}% ${pct < 0 ? 'menos' : 'mais'} luz</b> que ${r.nAnos === 1 ? 'no mesmo período de ' + B : B + ' no mesmo período'} (${Math.round(r.accA)} contra ${Math.round(r.accB)} MJ/m² de PAR).`;
+    t += ` Em ${r.menos} de ${r.n} dias, ${A} teve menos luz que ${r.nAnos === 1 ? B : 'a média'}.`;
+    if(r.nAnos > 1) t += r.pos === 1 ? ` ${A} foi o ano com menos luz entre os ${r.nAnos + 1}.` : r.pos === r.nAnos + 1 ? ` ${A} foi o ano com mais luz entre os ${r.nAnos + 1}.` : ` Entre os ${r.nAnos + 1} anos, ${A} foi o ${r.pos}º com menos luz.`;
+    if(r.n < r.total) t += ` <i>Parcial: ${r.n} de ${r.total} dias têm dado em todos os anos comparados (o satélite chega com alguns dias de atraso).</i>`;
+    return t;
+  }
+  function renderCmp(t){
+    const C = cmpDe(t.nome);
+    $('lzCIni').value = C.ini; $('lzCFim').value = C.fim;
+    const sel = new Set(deslocs(C).map(k => +C.ini.slice(0, 4) + k));
+    $('lzCDdTxt').textContent = [...sel].sort((x, y) => y - x).join(', ');
+    $('lzCLista').innerHTML = '<div class="lz-dd-todos"><button type="button" data-todos="1">Marcar todos</button><button type="button" data-todos="0">Só o ano anterior</button></div>'
+      + anosDisp(C).map(y => `<label><input type="checkbox" data-ano="${y}"${sel.has(y) ? ' checked' : ''}>${y}${y === +C.ini.slice(0, 4) - 1 ? ' (ano anterior)' : ''}</label>`).join('');
+    const r = cmpResumo(C);
+    $('lzCAcoes').classList.toggle('hidden', !(r && r.n));
+    if(!C.dados){ $('lzCRes').innerHTML = ''; $('lzCStatus').textContent = 'Escolha o período e o ano, e toque em Comparar (precisa de internet; depois fica guardado).'; return; }
+    $('lzCStatus').textContent = 'Levantamento de ' + C.dados.quando + ' · ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)');
+    if(!r || !r.n){ $('lzCRes').innerHTML = '<div class="lz-txt">Não há dados nos dois anos para esse período.</div>'; return; }
+    const A = anoRot(C, 0), B = r.nAnos === 1 ? r.anos[1].rot : 'média de ' + r.nAnos + ' anos', cls = r.pct == null ? '' : r.pct <= -3 ? 'ruim' : r.pct >= 3 ? 'bom' : '';
+    $('lzCRes').innerHTML = `<div class="lz-num">
+        <div><b>${Math.round(r.accA)} MJ/m²</b>de luz (PAR) em ${A}</div>
+        <div><b>${Math.round(r.accB)} MJ/m²</b>${r.nAnos === 1 ? 'de luz (PAR) em ' + B : 'média dos ' + r.nAnos + ' anos anteriores'}</div>
+        <div class="${cls}"><b>${r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%'}</b>${A} em relação ${r.nAnos === 1 ? 'a ' + B : 'à média'}</div>
+        <div><b>${r.nAnos > 1 ? posTxt(C, r)[0] : r.menos + ' de ' + r.n}</b>${r.nAnos > 1 ? posTxt(C, r)[1] : 'dias com menos luz em ' + A}</div></div>
+      <div class="lz-graf">${graficoCmp(C, r, 340, 170)}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px">${legendaCmp(C, r)}</div></div>
+      ${r.nAnos > 1 ? `<table class="lz-anos-t">${r.anos.map((x, j) => `<tr class="${x.atual ? 'atual' : ''}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.atual ? '#f2a900' : COR_ANOS[(j - 1) % COR_ANOS.length]}"></i>${x.rot}${x.atual ? ' (atual)' : ''}</td><td class="n">${Math.round(x.acc)} MJ/m²</td><td class="n">${x.atual ? '' : ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%'}</td></tr>`).join('')}</table><div class="mp-small" style="margin-top:4px">% = ${A} em relação a cada ano</div>` : ''}
+      <div class="lz-txt">${textoCmp(C, r)}</div>
+      <div class="mp-small" style="margin-top:6px">PAR = luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Dado regional, em grade de uns 50 km.</div>`;
+  }
+  async function baixarLuz(t, L){
+    const bt = bboxDe(t.rings), lat = ((bt.n + bt.s) / 2).toFixed(4), lng = ((bt.e + bt.w) / 2).toFixed(4);
+    const hoje = new Date().toISOString().slice(0, 10), fim = L.fim < hoje ? L.fim : hoje, anoIni = 2001;
+    const anoAtual = +L.ini.slice(0, 4);
+    let serie = null, fonte = '';
+    try{
+      const u = 'https://power.larc.nasa.gov/api/temporal/daily/point?parameters=ALLSKY_SFC_SW_DWN&community=AG&longitude=' + lng + '&latitude=' + lat + '&start=' + anoIni + '0101&end=' + fim.replace(/-/g, '') + '&format=JSON';
+      const j = await (await fetch(u)).json(), P = j.properties.parameter.ALLSKY_SFC_SW_DWN;
+      serie = Object.keys(P).map(k => ({d: k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8), rg: P[k] < 0 ? null : P[k]}));
+      fonte = 'nasa';
+    }catch(e){
+      const u = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + lat + '&longitude=' + lng + '&start_date=' + anoIni + '-01-01&end_date=' + fim + '&daily=shortwave_radiation_sum&timezone=America%2FSao_Paulo';
+      const j = await (await fetch(u)).json();
+      serie = j.daily.time.map((d, i) => ({d, rg: j.daily.shortwave_radiation_sum[i]}));
+      fonte = 'openmeteo';
+    }
+    // média histórica por dia do ano (anos anteriores ao da fase), suavizada em 7 dias
+    const soma = {}, n = {}, anos = new Set();
+    serie.forEach(o => { if(o.rg == null || +o.d.slice(0, 4) >= anoAtual) return; const k = o.d.slice(5); soma[k] = (soma[k] || 0) + o.rg; n[k] = (n[k] || 0) + 1; anos.add(o.d.slice(0, 4)); });
+    const bruto = {}; Object.keys(soma).forEach(k => bruto[k] = soma[k] / n[k]);
+    const ks = Object.keys(bruto).sort(), hist = {};
+    ks.forEach((k, i) => { let s = 0, c = 0; for(let j = -3; j <= 3; j++){ const v = bruto[ks[(i + j + ks.length) % ks.length]]; if(v != null){ s += v; c++; } } hist[k] = Math.round(s / c * 100) / 100; });
+    const dias = serie.filter(o => o.d >= L.ini && o.d <= L.fim).map(o => ({d: o.d, rg: o.rg == null ? null : Math.round(o.rg * 100) / 100}));
+    const dd = new Date();
+    L.dados = {fonte, dias, hist, anos: anos.size, quando: String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear(), ini: L.ini, fim: L.fim};
+  }
+  $('lzTalhao').addEventListener('change', e => { luzNome = e.target.value; renderLuz(talhaoLuz()); });
+  let luzModo = 'fase';
+  $('lzModo').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if(!b) return; luzModo = b.dataset.modo; renderLuz(talhaoLuz()); });
+  function cmpMudou(){ const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome);
+    if(C.dados && (C.dados.ini > C.ini || C.dados.fim < C.fim || C.dados.desde > anoMais(C.ini, Math.min(...deslocs(C))))) C.dados = null; mudou(); renderLuz(t); }
+  $('lzCIni').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; cmpDe(t.nome).ini = e.target.value; cmpMudou(); });
+  $('lzCFim').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; cmpDe(t.nome).fim = e.target.value; cmpMudou(); });
+  $('lzCDd').addEventListener('click', () => $('lzCLista').classList.toggle('hidden'));
+  $('lzCLista').addEventListener('change', e => { const cb = e.target.closest('[data-ano]'); if(!cb) return; const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome);
+    const sel = new Set(deslocs(C).map(k => +C.ini.slice(0, 4) + k)); cb.checked ? sel.add(+cb.dataset.ano) : sel.delete(+cb.dataset.ano);
+    if(!sel.size){ cb.checked = true; toast('Escolha pelo menos um ano.'); return; }
+    C.anos = [...sel]; cmpMudou(); $('lzCLista').classList.remove('hidden'); });
+  $('lzCLista').addEventListener('click', e => { const b = e.target.closest('[data-todos]'); if(!b) return; const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome);
+    C.anos = b.dataset.todos === '1' ? anosDisp(C) : [+C.ini.slice(0, 4) - 1]; cmpMudou(); $('lzCLista').classList.remove('hidden'); });
+  $('lzCBtn').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome);
+    if(!C.ini || !C.fim || C.fim < C.ini){ toast('Confira as datas: o fim precisa ser depois do início.'); return; }
+    if(!navigator.onLine){ toast('Precisa de internet para comparar. Depois fica guardado.'); return; }
+    $('lzCLista').classList.add('hidden');
+    processando('Levantando a luz dos anos escolhidos...'); await umQuadro();
+    try{
+      const hoje = hojeIso(), fimA = C.fim < hoje ? C.fim : hoje, desde = anoMais(C.ini, Math.min(...deslocs(C)));
+      const R1 = await serieLuz(t, desde, fimA), fonte = R1.fonte;
+      // guarda só os dias que interessam: o período de cada ano
+      const ks = [0].concat(deslocs(C)), serie = R1.serie.filter(o => ks.some(k => o.d >= anoMais(C.ini, k) && o.d <= anoMais(C.fim, k)));
+      const dd = new Date();
+      C.dados = {fonte, serie, ini: C.ini, fim: C.fim, desde, quando: String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear()};
+      mudou(); fimProcessando(); renderLuz(t);
+    }catch(err){ fimProcessando(); toast('Não consegui comparar agora: ' + err.message, 4000); }
+  });
+  function renderCmpImagem(t, C, r){
+    const W = 1000, pad = 50, c = document.createElement('canvas'); c.width = W; c.height = 1300; const g = c.getContext('2d');
+    const A = anoRot(C, 0), B = r.nAnos === 1 ? r.anos[1].rot : 'média de ' + r.nAnos + ' anos';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = '#1f2b29'; g.textAlign = 'center';
+    g.font = 'bold 30px Arial'; g.fillText('Luminosidade – ' + rotT(t) + ' – ' + A + ' x ' + B, W / 2, 56);
+    g.font = '20px Arial'; g.fillStyle = '#4a5a4f'; g.fillText(brDia(C.ini) + ' a ' + brDia(C.fim) + ', comparado com as mesmas datas de ' + (r.nAnos === 1 ? B : r.anos.slice(1).map(x => x.rot).join(', ')), W / 2, 90);
+    const q = [[Math.round(r.accA) + ' MJ/m²', 'de luz (PAR) em ' + A], [Math.round(r.accB) + ' MJ/m²', r.nAnos === 1 ? 'de luz (PAR) em ' + B : 'média dos ' + r.nAnos + ' anos anteriores'],
+      [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', A + ' em relação ' + (r.nAnos === 1 ? 'a ' + B : 'à média')], r.nAnos > 1 ? posTxt(C, r) : [r.menos + ' de ' + r.n, 'dias com menos luz em ' + A]];
+    const bw = (W - 2 * pad - 20) / 2, bh = 100;
+    q.forEach((v, i) => { const x = pad + (i % 2) * (bw + 20), y = 120 + Math.floor(i / 2) * (bh + 16);
+      g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
+      g.textAlign = 'left'; g.fillStyle = i === 2 && r.pct != null ? (r.pct <= -3 ? '#c0392b' : r.pct >= 3 ? '#1e8e3e' : '#1f2b29') : '#1f2b29'; g.font = 'bold 34px Arial'; g.fillText(v[0], x + 18, y + 46);
+      g.fillStyle = '#4a5a4f'; g.font = '19px Arial'; g.fillText(v[1], x + 18, y + 80); });
+    const gx = pad + 40, gy = 380, gw = W - 2 * pad - 50, gh = 380, P = r.pares, cw = gw / P.length;
+    const vmx = Math.max(...P.map(o => Math.max(o.a, ...o.bs) * 0.48)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    g.font = '15px Arial'; g.textAlign = 'right'; g.fillStyle = '#7a867d';
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = gy + gh - gh * v / mx; g.strokeStyle = '#eef0ec'; g.beginPath(); g.moveTo(gx, y); g.lineTo(gx + gw, y); g.stroke(); g.fillText(String(v), gx - 8, y + 5); }
+    const linhaC = (f, cor, lw, dash) => { g.strokeStyle = cor; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
+      P.forEach((o, i) => { const x = gx + (i + 0.5) * cw, y = gy + gh - gh * f(o) * 0.48 / mx; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
+    P[0].bs.forEach((_, j) => linhaC(o => o.bs[j], COR_ANOS[j % COR_ANOS.length], 2, []));
+    if(r.nAnos > 1) linhaC(o => o.b, '#263634', 2.5, [9, 6]); linhaC(o => o.a, '#f2a900', 4, []);
+    g.setLineDash([]); g.lineWidth = 1; g.fillStyle = '#4a5a4f'; g.textAlign = 'center'; g.font = '16px Arial';
+    const psR = passoDatas(P.length, 16); g.font = '14px Arial';
+    idxDatas(P.length, psR).forEach(i => { const x = gx + (i + 0.5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 6); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(P[i].d), x, gy + gh + 24); });
+    g.font = '16px Arial'; g.save(); g.translate(pad - 6, gy + gh / 2); g.rotate(-Math.PI / 2); g.fillText('PAR (MJ/m² por dia)', 0, 0); g.restore();
+    g.textAlign = 'left'; g.font = '17px Arial';
+    { let lx = gx; const itens = [[A, '#f2a900', 5]].concat(r.anos.slice(1).map((x, j) => [x.rot, COR_ANOS[j % COR_ANOS.length], 3])).concat(r.nAnos > 1 ? [['média (tracejado)', '#263634', 3]] : []);
+      itens.forEach(([tx, cor, h]) => { g.fillStyle = cor; g.fillRect(lx, gy + gh + 50 - h / 2, 26, h); g.fillStyle = '#333'; g.fillText(tx, lx + 32, gy + gh + 56); lx += 32 + g.measureText(tx).width + 26; }); }
+    if(false){
+    }
+    let yT = gy + gh + 90;
+    if(r.nAnos > 1){ g.font = '18px Arial'; r.anos.forEach((x, i) => { const col = i % 3, lin = Math.floor(i / 3), xx = pad + col * ((W - 2 * pad) / 3), yy = yT + lin * 30;
+      g.fillStyle = x.atual ? '#c25e05' : COR_ANOS[(i - 1) % COR_ANOS.length]; g.font = (x.atual ? 'bold ' : '') + '18px Arial'; g.fillText(x.rot + ': ' + Math.round(x.acc) + ' MJ/m²' + (x.atual ? '' : ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)'), xx, yy); });
+      yT += Math.ceil(r.anos.length / 3) * 30 + 10; }
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite CERES)' : 'Open-Meteo (reanálise ERA5)') + ', grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + C.dados.quando + '.';
+    g.fillStyle = '#2a3a30'; g.font = '20px Arial'; let y = yT + 20, linha = '';
+    txt.split(' ').forEach(p => { const tst = linha ? linha + ' ' + p : p; if(g.measureText(tst).width > W - 2 * pad){ g.fillText(linha, pad, y); y += 30; linha = p; } else linha = tst; });
+    if(linha){ g.fillText(linha, pad, y); y += 30; }
+    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(y + 20); out.getContext('2d').drawImage(c, 0, 0);
+    return out.toDataURL('image/jpeg', 0.9);
+  }
+  // página em pé (A4), com o gráfico girado: os dias descem de cima para baixo, como na pluviometria
+  function renderCmpRetrato(t, C, r){
+    const W = 1240, H = 1754, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const A = anoRot(C, 0), B = r.nAnos === 1 ? r.anos[1].rot : 'média de ' + r.nAnos + ' anos';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1f2b29'; g.textAlign = 'center'; g.font = 'bold 34px Arial'; g.fillText('Luminosidade – ' + rotT(t) + ' – ' + A + ' x ' + B, W / 2, 64);
+    g.font = '22px Arial'; g.fillStyle = '#4a5a4f'; g.fillText(brDia(C.ini) + ' a ' + brDia(C.fim) + ', comparado com as mesmas datas de ' + (r.nAnos === 1 ? B : r.anos.slice(1).map(x => x.rot).join(', ')), W / 2, 100);
+    // quadros (4 numa linha)
+    const q = [[Math.round(r.accA) + ' MJ/m²', 'de luz (PAR) em ' + A], [Math.round(r.accB) + ' MJ/m²', r.nAnos === 1 ? 'de luz (PAR) em ' + B : 'média dos ' + r.nAnos + ' anos'],
+      [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', A + ' em relação ' + (r.nAnos === 1 ? 'a ' + B : 'à média')], r.nAnos > 1 ? posTxt(C, r) : [r.menos + ' de ' + r.n, 'dias com menos luz em ' + A]];
+    const bw = (W - 2 * mg - 3 * 14) / 4, bh = 112;
+    q.forEach((v, i) => { const x = mg + i * (bw + 14), y = 130;
+      g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
+      g.textAlign = 'left'; g.fillStyle = i === 2 && r.pct != null ? (r.pct <= -3 ? '#c0392b' : r.pct >= 3 ? '#1e8e3e' : '#1f2b29') : '#1f2b29'; g.font = 'bold 32px Arial'; g.fillText(v[0], x + 14, y + 44);
+      g.fillStyle = '#4a5a4f'; g.font = '17px Arial'; let ly = y + 74, li = ''; v[1].split(' ').forEach(p => { const tst = li ? li + ' ' + p : p; if(g.measureText(tst).width > bw - 26){ g.fillText(li, x + 14, ly); ly += 21; li = p; } else li = tst; }); if(li) g.fillText(li, x + 14, ly); });
+    // legenda
+    const P = r.pares, itens = [[A, '#f2a900', 6]].concat(r.anos.slice(1).map((x, j) => [x.rot, COR_ANOS[j % COR_ANOS.length], 3])).concat(r.nAnos > 1 ? [['média (tracejado)', '#263634', 3]] : []);
+    let lx = mg, ly = 290; g.font = '19px Arial'; g.textAlign = 'left';
+    itens.forEach(([tx, cor, h]) => { const w = 34 + g.measureText(tx).width + 26; if(lx + w > W - mg){ lx = mg; ly += 30; } g.fillStyle = cor; g.fillRect(lx, ly - h / 2, 28, h); g.fillStyle = '#333'; g.fillText(tx, lx + 34, ly + 6); lx += w; });
+    // gráfico girado
+    const gx = mg + 90, gy = ly + 92, gw = W - gx - mg, rodapeTxt = r.nAnos > 1 ? 190 : 130, gh = H - gy - rodapeTxt - 30, rh = gh / P.length;
+    const vmx = Math.max(...P.map(o => Math.max(o.a, ...o.bs) * 0.48)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    g.font = '16px Arial'; g.textAlign = 'center';
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const x = gx + gw * v / mx; g.strokeStyle = '#eef0ec'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, gy); g.lineTo(x, gy + gh); g.stroke(); g.fillStyle = '#7a867d'; g.fillText(String(v), x, gy - 10); }
+    g.fillStyle = '#4a5a4f'; g.fillText('PAR (MJ/m² por dia)', gx + gw / 2, gy - 34);
+    const linhaV = (f, cor, lw, dash) => { g.strokeStyle = cor; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
+      P.forEach((o, i) => { const y = gy + (i + 0.5) * rh, x = gx + gw * f(o) * 0.48 / mx; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
+    P[0].bs.forEach((_, j) => linhaV(o => o.bs[j], COR_ANOS[j % COR_ANOS.length], 2.2, []));
+    if(r.nAnos > 1) linhaV(o => o.b, '#263634', 2.8, [10, 7]); linhaV(o => o.a, '#f2a900', 5, []); g.setLineDash([]);
+    g.textAlign = 'right'; g.font = '16px Arial';
+    idxDatas(P.length, passoDatas(P.length, 40)).forEach(i => { const y = gy + (i + 0.5) * rh; g.fillStyle = '#9aa5a2'; g.fillRect(gx - 8, y - .5, 8, 1); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(P[i].d), gx - 14, y + 5); });
+    g.strokeStyle = '#9aa5a2'; g.lineWidth = 1; g.strokeRect(gx + .5, gy + .5, gw - 1, gh - 1);
+    // anos e texto
+    let yT = gy + gh + 40; g.textAlign = 'left';
+    if(r.nAnos > 1){ r.anos.forEach((x, i) => { const col = i % 4, lin = Math.floor(i / 4), xx = mg + col * ((W - 2 * mg) / 4), yy = yT + lin * 30;
+      g.fillStyle = x.atual ? '#c25e05' : COR_ANOS[(i - 1) % COR_ANOS.length]; g.font = (x.atual ? 'bold ' : '') + '18px Arial'; g.fillText(x.rot + ': ' + Math.round(x.acc) + (x.atual ? ' MJ/m²' : ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)'), xx, yy); });
+      yT += Math.ceil(r.anos.length / 4) * 30 + 6; }
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km.';
+    g.fillStyle = '#2a3a30'; g.font = '19px Arial'; let li = '';
+    txt.split(' ').forEach(p => { const tst = li ? li + ' ' + p : p; if(g.measureText(tst).width > W - 2 * mg){ g.fillText(li, mg, yT); yT += 27; li = p; } else li = tst; });
+    if(li) g.fillText(li, mg, yT);
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+  // página deitada (A4 paisagem): gráfico largo, dias da esquerda para a direita
+  function renderCmpPaisagem(t, C, r){
+    const W = 1754, H = 1240, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const A = anoRot(C, 0), B = r.nAnos === 1 ? r.anos[1].rot : 'média de ' + r.nAnos + ' anos';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1f2b29'; g.textAlign = 'left'; g.font = 'bold 34px Arial'; g.fillText('Luminosidade – ' + rotT(t) + ' – ' + A + ' x ' + B, mg, 62);
+    g.font = '21px Arial'; g.fillStyle = '#4a5a4f'; g.fillText(brDia(C.ini) + ' a ' + brDia(C.fim) + ', comparado com as mesmas datas de ' + (r.nAnos === 1 ? B : r.anos.slice(1).map(x => x.rot).join(', ')), mg, 96);
+    const q = [[Math.round(r.accA) + ' MJ/m²', 'de luz (PAR) em ' + A], [Math.round(r.accB) + ' MJ/m²', r.nAnos === 1 ? 'de luz (PAR) em ' + B : 'média dos ' + r.nAnos + ' anos anteriores'],
+      [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', A + ' em relação ' + (r.nAnos === 1 ? 'a ' + B : 'à média')], r.nAnos > 1 ? posTxt(C, r) : [r.menos + ' de ' + r.n, 'dias com menos luz em ' + A]];
+    const bw = (W - 2 * mg - 3 * 16) / 4, bh = 96;
+    q.forEach((v, i) => { const x = mg + i * (bw + 16), y = 122;
+      g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
+      g.textAlign = 'left'; g.fillStyle = i === 2 && r.pct != null ? (r.pct <= -3 ? '#c0392b' : r.pct >= 3 ? '#1e8e3e' : '#1f2b29') : '#1f2b29'; g.font = 'bold 34px Arial'; g.fillText(v[0], x + 16, y + 44);
+      g.fillStyle = '#4a5a4f'; g.font = '18px Arial'; g.fillText(v[1], x + 16, y + 76); });
+    // gráfico
+    const P = r.pares, gx = mg + 60, gy = 270, gw = W - gx - mg, gh = r.nAnos > 1 ? 730 : 770, cw = gw / P.length;
+    const vmx = Math.max(...P.map(o => Math.max(o.a, ...o.bs) * 0.48)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    g.font = '16px Arial'; g.textAlign = 'right';
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = gy + gh - gh * v / mx; g.strokeStyle = '#eef0ec'; g.lineWidth = 1; g.beginPath(); g.moveTo(gx, y); g.lineTo(gx + gw, y); g.stroke(); g.fillStyle = '#7a867d'; g.fillText(String(v), gx - 10, y + 5); }
+    g.save(); g.translate(mg + 4, gy + gh / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#4a5a4f'; g.fillText('PAR (MJ/m² por dia)', 0, 0); g.restore();
+    const linhaH = (f, cor, lw, dash) => { g.strokeStyle = cor; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
+      P.forEach((o, i) => { const x = gx + (i + 0.5) * cw, y = gy + gh - gh * f(o) * 0.48 / mx; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
+    P[0].bs.forEach((_, j) => linhaH(o => o.bs[j], COR_ANOS[j % COR_ANOS.length], 2.2, []));
+    if(r.nAnos > 1) linhaH(o => o.b, '#263634', 2.8, [10, 7]); linhaH(o => o.a, '#f2a900', 5, []); g.setLineDash([]);
+    g.textAlign = 'center'; g.font = '16px Arial';
+    idxDatas(P.length, passoDatas(P.length, 30)).forEach(i => { const x = gx + (i + 0.5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 7); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(P[i].d), x, gy + gh + 26); });
+    g.strokeStyle = '#9aa5a2'; g.lineWidth = 1; g.strokeRect(gx + .5, gy + .5, gw - 1, gh - 1);
+    // legenda + anos numa linha
+    let lx = gx, ly = gy + gh + 64; g.font = '19px Arial'; g.textAlign = 'left';
+    const itens = [[A + ': ' + Math.round(r.accA) + ' MJ/m²', '#f2a900', 6, '#c25e05']].concat(r.anos.slice(1).map((x, j) => [x.rot + ': ' + Math.round(x.acc) + ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)', COR_ANOS[j % COR_ANOS.length], 3, COR_ANOS[j % COR_ANOS.length]])).concat(r.nAnos > 1 ? [['média (tracejado)', '#263634', 3, '#333']] : []);
+    itens.forEach(([tx, cor, h, ct]) => { const w = 36 + g.measureText(tx).width + 30; if(lx + w > W - mg){ lx = gx; ly += 32; } g.fillStyle = cor; g.fillRect(lx, ly - h / 2, 28, h); g.fillStyle = ct; g.fillText(tx, lx + 36, ly + 6); lx += w; });
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km.';
+    g.fillStyle = '#2a3a30'; g.font = '19px Arial'; let yT = ly + 46, li = '';
+    txt.split(' ').forEach(p => { const tst = li ? li + ' ' + p : p; if(g.measureText(tst).width > W - 2 * mg){ g.fillText(li, mg, yT); yT += 27; li = p; } else li = tst; });
+    if(li) g.fillText(li, mg, yT);
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+  // ---------- página deitada da fase crítica ----------
+  function cabPaisagem(g, W, mg, titulo, sub, q, corDe){
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, 1240);
+    g.fillStyle = '#1f2b29'; g.textAlign = 'left'; g.font = 'bold 34px Arial'; g.fillText(titulo, mg, 62);
+    g.font = '21px Arial'; g.fillStyle = '#4a5a4f'; g.fillText(sub, mg, 96);
+    const bw = (W - 2 * mg - 3 * 16) / 4, bh = 96;
+    q.forEach((v, i) => { const x = mg + i * (bw + 16), y = 122;
+      g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
+      g.textAlign = 'left'; g.fillStyle = (corDe && corDe(i)) || '#1f2b29'; g.font = 'bold 34px Arial'; g.fillText(v[0], x + 16, y + 44);
+      g.fillStyle = '#4a5a4f'; g.font = '18px Arial'; g.fillText(v[1], x + 16, y + 76); });
+  }
+  function textoPaisagem(g, W, mg, y, txt){
+    g.fillStyle = '#2a3a30'; g.font = '19px Arial'; g.textAlign = 'left'; let li = '';
+    txt.split(' ').forEach(p => { const t = li ? li + ' ' + p : p; if(g.measureText(t).width > W - 2 * mg){ g.fillText(li, mg, y); y += 27; li = p; } else li = t; });
+    if(li) g.fillText(li, mg, y);
+  }
+  function renderLuzPaisagem(t, L, r){
+    const W = 1754, H = 1240, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), D = L.dados;
+    cabPaisagem(g, W, mg, 'Luz na fase crítica – ' + rotT(t), (L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''),
+      [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'], [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]],
+      i => i === 1 && r.pct != null ? (r.pct <= -5 ? '#c0392b' : r.pct >= 5 ? '#1e8e3e' : null) : null);
+    const ds = []; for(let d = L.ini; d <= L.fim; d = isoMais(d, 1)) ds.push(d);
+    const por = {}; D.dias.forEach(o => por[o.d] = o.rg);
+    const vals = ds.map(d => [por[d] != null ? por[d] * 0.48 : null, D.hist[d.slice(5)] != null ? D.hist[d.slice(5)] * 0.48 : null]);
+    const gx = mg + 60, gy = 270, gw = W - gx - mg, gh = 770, cw = gw / ds.length;
+    const vmx = Math.max(...vals.map(v => Math.max(v[0] || 0, v[1] || 0))), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    g.font = '16px Arial'; g.textAlign = 'right';
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = gy + gh - gh * v / mx; g.strokeStyle = '#eef0ec'; g.lineWidth = 1; g.beginPath(); g.moveTo(gx, y); g.lineTo(gx + gw, y); g.stroke(); g.fillStyle = '#7a867d'; g.fillText(String(v), gx - 10, y + 5); }
+    g.save(); g.translate(mg + 4, gy + gh / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#4a5a4f'; g.fillText('PAR (MJ/m² por dia)', 0, 0); g.restore();
+    vals.forEach((v, i) => { if(v[0] == null) return; const h = gh * v[0] / mx; g.fillStyle = v[1] != null && v[0] < v[1] * 0.75 ? '#9aa5a2' : '#f2a900'; g.fillRect(gx + i * cw + 1, gy + gh - h, Math.max(1, cw - 2), h); });
+    g.strokeStyle = '#1f3d2b'; g.lineWidth = 3.5; g.beginPath(); let ini = true;
+    vals.forEach((v, i) => { if(v[1] == null) return; const x = gx + (i + 0.5) * cw, y = gy + gh - gh * v[1] / mx; ini ? g.moveTo(x, y) : g.lineTo(x, y); ini = false; }); g.stroke(); g.lineWidth = 1;
+    g.textAlign = 'center'; g.font = '16px Arial';
+    idxDatas(ds.length, passoDatas(ds.length, 30)).forEach(i => { const x = gx + (i + 0.5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 7); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(ds[i]), x, gy + gh + 26); });
+    g.strokeStyle = '#9aa5a2'; g.strokeRect(gx + .5, gy + .5, gw - 1, gh - 1);
+    let lx = gx; const ly = gy + gh + 64; g.textAlign = 'left'; g.font = '19px Arial';
+    [['Luz do dia', '#f2a900', 'b'], ['Dia de luz baixa (menos de 75% do normal)', '#9aa5a2', 'b'], ['Média histórica (' + D.anos + ' anos)', '#1f3d2b', 'l']].forEach(([tx, cor, tp]) => {
+      g.fillStyle = cor; if(tp === 'l') g.fillRect(lx, ly - 2, 28, 5); else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
+    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + textoLuz(L, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (D.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km. Levantado em ' + D.quando + '.');
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+  // ---------- nuvem e luz ----------
+  function nuvDe(nome){
+    if(!S.luzNuv) S.luzNuv = {};
+    if(!S.luzNuv[nome]){ const fim = hojeIso(); S.luzNuv[nome] = {ini: isoMais(fim, -90), fim}; }
+    return S.luzNuv[nome];
+  }
+  function nuvResumo(N){
+    const D = N.dados; if(!D) return null;
+    const dias = D.serie.filter(o => o.d >= N.ini && o.d <= N.fim && o.rg != null && o.nuv != null).map(o => ({d: o.d, nuv: o.nuv, par: o.rg * 0.48}));
+    if(!dias.length) return {n: 0};
+    let seq = 0, best = 0, bi = 0, bf = 0, si = 0; dias.forEach((o, i) => { if(o.nuv >= 70){ if(!seq) si = i; seq++; if(seq > best){ best = seq; bi = si; bf = i; } } else seq = 0; });
+    const med = a => a.length ? a.reduce((s, o) => s + o.par, 0) / a.length : null;
+    return {n: dias.length, total: difDias(N.ini, N.fim) + 1, dias, acc: dias.reduce((s, o) => s + o.par, 0), nm: dias.reduce((s, o) => s + o.nuv, 0) / dias.length,
+      nub: dias.filter(o => o.nuv >= 70).length, best, bi, bf, mN: med(dias.filter(o => o.nuv >= 70)), mA: med(dias.filter(o => o.nuv < 40)), ate: dias[dias.length - 1].d};
+  }
+  const corNuv = v => v >= 70 ? 'rgba(96,110,124,.6)' : v >= 40 ? 'rgba(150,162,172,.5)' : 'rgba(200,208,214,.5)';
+  function textoNuv(N, r){
+    if(!r || !r.n) return '';
+    let t = 'Quanto mais nuvem, menos luz chega na lavoura.';
+    if(r.mN != null && r.mA != null) t += ` Nos dias nublados a lavoura recebeu em média ${fmt1(r.mN)} MJ/m² de PAR, contra ${fmt1(r.mA)} nos dias de céu aberto (${Math.round((1 - r.mN / r.mA) * 100)}% a menos).`;
+    t += r.best >= 2 ? ` A maior sequência nublada foi de ${r.best} dias (${curtoDia(r.dias[r.bi].d)} a ${curtoDia(r.dias[r.bf].d)}).` : ` Foram ${r.nub} dias nublados (70% de nuvem ou mais).`;
+    if(r.n < r.total) t += ` Parcial: dados até ${brDia(r.ate)} (o satélite chega com alguns dias de atraso).`;
+    return t;
+  }
+  function graficoNuv(r){
+    const W = 340, H = 170, x0 = 24, x1 = W - 26, y0 = 8, hG = H - 30, P = r.dias, cw = (x1 - x0) / P.length;
+    const vmx = Math.max(...P.map(o => o.par)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = y0 + hG - hG * v / mx; g += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#eef0ec"/><text x="${x0 - 3}" y="${y + 2.5}" font-size="6.5" fill="#c25e05" text-anchor="end">${v}</text>`; }
+    [0, 50, 100].forEach(v => { const y = y0 + hG - hG * v / 100; g += `<text x="${x1 + 3}" y="${y + 2.5}" font-size="6.5" fill="#6b7a86">${v}%</text>`; });
+    P.forEach((o, i) => { const h = hG * o.nuv / 100; g += `<rect x="${(x0 + i * cw + 0.2).toFixed(2)}" y="${(y0 + hG - h).toFixed(2)}" width="${Math.max(0.4, cw - 0.4).toFixed(2)}" height="${h.toFixed(2)}" fill="${corNuv(o.nuv)}"/>`; });
+    let p = ''; P.forEach((o, i) => { const x = x0 + (i + 0.5) * cw, y = y0 + hG - hG * o.par / mx; p += (p ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); });
+    g += `<path d="${p}" fill="none" stroke="#f2a900" stroke-width="2"/>`;
+    idxDatas(P.length, passoDatas(P.length, 8)).forEach(i => g += `<text x="${(x0 + (i + 0.5) * cw).toFixed(1)}" y="${H - 8}" font-size="6.5" fill="#4a5a4f" text-anchor="middle">${curtoDia(P[i].d)}</text>`);
+    return g + '</svg>';
+  }
+  function renderNuv(t){
+    const N = nuvDe(t.nome);
+    $('lzNIni').value = N.ini; $('lzNFim').value = N.fim;
+    const r = nuvResumo(N);
+    $('lzNAcoes').classList.toggle('hidden', !(r && r.n));
+    if(!N.dados){ $('lzNRes').innerHTML = ''; $('lzNStatus').textContent = 'Escolha o período e toque em Levantar (precisa de internet; depois fica guardado).'; return; }
+    $('lzNStatus').textContent = 'Levantamento de ' + N.dados.quando + ' · ' + (N.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)');
+    if(!r || !r.n){ $('lzNRes').innerHTML = '<div class="lz-txt">Não há dados de nuvem e luz para esse período.</div>'; return; }
+    $('lzNRes').innerHTML = `<div class="lz-num">
+        <div><b>${Math.round(r.acc)} MJ/m²</b>de luz (PAR) no período</div>
+        <div><b>${Math.round(r.nm)}%</b>de nuvem, em média</div>
+        <div class="${r.nub >= 10 ? 'ruim' : ''}"><b>${r.nub} dias</b>nublados (70% ou mais)</div>
+        <div><b>${r.mN != null && r.mA != null ? fmt1(r.mN) + ' x ' + fmt1(r.mA) : '—'}</b>PAR: dia nublado x dia aberto</div></div>
+      <div class="lz-graf">${graficoNuv(r)}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px"><span><i style="background:#f2a900;height:3px;vertical-align:3px"></i>Luz (PAR, à esquerda)</span><span><i style="background:rgba(96,110,124,.8)"></i>Nuvem do dia (%, à direita)</span></div></div>
+      <div class="lz-txt">${textoNuv(N, r)}</div>`;
+  }
+  function renderNuvPaisagem(t, N, r){
+    const W = 1754, H = 1240, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), dias = r.dias;
+    cabPaisagem(g, W, mg, 'Nebulosidade e luminosidade – ' + rotT(t), brDia(N.ini) + ' a ' + brDia(N.fim) + ' · nuvem do dia (barras) e luz que chegou na lavoura (linha)',
+      [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) no período'], [Math.round(r.nm) + '%', 'de nuvem, em média'], [r.nub + ' dias', 'nublados (70% de nuvem ou mais)'], [r.mN != null && r.mA != null ? fmt1(r.mN) + ' x ' + fmt1(r.mA) : '—', 'MJ/m² de PAR: dia nublado x dia aberto']]);
+    const gx = mg + 60, gy = 270, gw = W - gx - mg - 60, gh = 760, cw = gw / dias.length;
+    const vmx = Math.max(...dias.map(o => o.par)), pm = passoMJ(vmx), mx = Math.ceil(vmx / pm + 0.3) * pm;
+    if(r.best >= 3){ g.fillStyle = 'rgba(120,130,140,.10)'; g.fillRect(gx + r.bi * cw, gy, (r.bf - r.bi + 1) * cw, gh);
+      g.fillStyle = '#5f6d64'; g.font = 'bold 16px Arial'; g.textAlign = 'center'; g.fillText(r.best + ' dias nublados seguidos', gx + (r.bi + r.bf + 1) / 2 * cw, gy - 12); }
+    g.font = '16px Arial';
+    for(let v = 0; v <= mx + 1e-9; v += pm){ const y = gy + gh - gh * v / mx; g.strokeStyle = '#eef0ec'; g.lineWidth = 1; g.beginPath(); g.moveTo(gx, y); g.lineTo(gx + gw, y); g.stroke(); g.fillStyle = '#c25e05'; g.textAlign = 'right'; g.fillText(String(v), gx - 10, y + 5); }
+    for(let v = 0; v <= 100; v += 20){ const y = gy + gh - gh * v / 100; g.fillStyle = '#6b7a86'; g.textAlign = 'left'; g.fillText(v + '%', gx + gw + 10, y + 5); }
+    dias.forEach((o, i) => { const h = gh * o.nuv / 100; g.fillStyle = corNuv(o.nuv); g.fillRect(gx + i * cw + 1, gy + gh - h, Math.max(1, cw - 2), h); });
+    g.strokeStyle = '#f2a900'; g.lineWidth = 5; g.beginPath(); dias.forEach((o, i) => { const x = gx + (i + .5) * cw, y = gy + gh - gh * o.par / mx; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.lineWidth = 1;
+    g.strokeStyle = '#9aa5a2'; g.strokeRect(gx + .5, gy + .5, gw - 1, gh - 1);
+    g.save(); g.translate(mg + 4, gy + gh / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#c25e05'; g.fillText('Luz – PAR (MJ/m² por dia)', 0, 0); g.restore();
+    g.save(); g.translate(W - mg + 30, gy + gh / 2); g.rotate(Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#6b7a86'; g.fillText('Nuvem (% do céu)', 0, 0); g.restore();
+    g.textAlign = 'center';
+    idxDatas(dias.length, passoDatas(dias.length, 30)).forEach(i => { const x = gx + (i + .5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 7); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(dias[i].d), x, gy + gh + 26); });
+    let lx = gx; const ly = gy + gh + 64; g.textAlign = 'left'; g.font = '19px Arial';
+    [['Luz do dia (PAR)', '#f2a900', 'l'], ['Céu aberto (menos de 40%)', 'rgba(200,208,214,.9)', 'b'], ['Parcial (40 a 69%)', 'rgba(150,162,172,.9)', 'b'], ['Nublado (70% ou mais)', 'rgba(96,110,124,.9)', 'b']].forEach(([tx, cor, tp]) => {
+      g.fillStyle = cor; if(tp === 'l') g.fillRect(lx, ly - 3, 28, 6); else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
+    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + textoNuv(N, r) + ' Fonte: ' + (N.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km. Levantado em ' + N.dados.quando + '.');
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+  function nuvMudou(){ const t = talhaoLuz(); if(!t) return; const N = nuvDe(t.nome); if(N.dados && (N.dados.ini > N.ini || N.dados.fim < N.fim)) N.dados = null; mudou(); renderLuz(t); }
+  $('lzNIni').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; nuvDe(t.nome).ini = e.target.value; nuvMudou(); });
+  $('lzNFim').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; nuvDe(t.nome).fim = e.target.value; nuvMudou(); });
+  $('lzNBtn').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const N = nuvDe(t.nome);
+    if(!N.ini || !N.fim || N.fim < N.ini){ toast('Confira as datas: o fim precisa ser depois do início.'); return; }
+    if(!navigator.onLine){ toast('Precisa de internet para levantar. Depois fica guardado.'); return; }
+    processando('Levantando nuvem e luz...'); await umQuadro();
+    try{ const hoje = hojeIso(), R1 = await serieLuz(t, N.ini, N.fim < hoje ? N.fim : hoje), dd = new Date();
+      N.dados = {fonte: R1.fonte, serie: R1.serie, ini: N.ini, fim: N.fim, quando: String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear()};
+      mudou(); fimProcessando(); renderLuz(t); }
+    catch(err){ fimProcessando(); toast('Não consegui levantar agora: ' + err.message, 4000); }
+  });
+  $('lzNBtnPdf').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const N = nuvDe(t.nome), r = nuvResumo(N); if(!r || !r.n) return;
+    processando('Gerando o PDF...'); await umQuadro();
+    try{ const url = renderNuvPaisagem(t, N, r); fimProcessando(); await window.__pdfUmaPagina(url, 'Nuvem e luz – ' + rotT(t), nomeArq('monitore-nuvem-luz-' + rotT(t) + '-' + N.fim) + '.pdf', true); }
+    catch(err){ fimProcessando(); toast('Não consegui gerar o PDF: ' + err.message, 4000); }
+  });
+  $('lzNBtnRel').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const N = nuvDe(t.nome), r = nuvResumo(N); if(!r || !r.n) return;
+    processando('Colocando no relatório...'); await umQuadro();
+    try{ const img = renderNuvPaisagem(t, N, r), tid = talhaoRel(t), tt = app().getTalhoes().find(x => x.id === tid);
+      if(tt) tt.items = tt.items.filter(it => !it.luzNuvPagina);
+      app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', luzNuvPagina: true, luzPagina: true, paginaInteira: true, paisagem: true}, {aposMapas: true});
+      fimProcessando(); toast('Nuvem e luz colocado ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página deitada no PDF).', 3500); }
+    catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
+  });
+  window.__cmpPaisagem = () => { const t = talhaoLuz(); const C = cmpDe(t.nome), r = cmpResumo(C); return renderCmpPaisagem(t, C, r); };
+  window.__cmpRetrato = () => { const t = talhaoLuz(); const C = cmpDe(t.nome), r = cmpResumo(C); return renderCmpRetrato(t, C, r); };
+  $('lzCBtnPdf').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome), r = cmpResumo(C); if(!r || !r.n) return;
+    processando('Gerando o PDF...'); await umQuadro();
+    try{ const url = renderCmpPaisagem(t, C, r); fimProcessando(); await window.__pdfUmaPagina(url, 'Luminosidade – ' + rotT(t), nomeArq('monitore-luz-comparacao-' + rotT(t) + '-' + C.fim) + '.pdf', true); }
+    catch(err){ fimProcessando(); toast('Não consegui gerar o PDF: ' + err.message, 4000); }
+  });
+  $('lzCBtnRel').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const C = cmpDe(t.nome), r = cmpResumo(C); if(!r || !r.n) return;
+    processando('Colocando no relatório...'); await umQuadro();
+    try{
+      const img = renderCmpPaisagem(t, C, r), tid = talhaoRel(t), tt = app().getTalhoes().find(x => x.id === tid);
+      if(tt) tt.items = tt.items.filter(it => !it.luzCmpPagina);
+      app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', luzCmpPagina: true, luzPagina: true, paginaInteira: true, paisagem: true}, {aposMapas: true});
+      fimProcessando(); toast('Comparação de luminosidade colocada ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página no PDF).', 3500);
+    }catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
+  });
+  function luzMudou(){ const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
+    if(L.dados && (L.dados.ini > L.ini || L.dados.fim < L.fim)) L.dados = null;   // a nova fase sai do que foi baixado: levantar de novo
+    mudou(); renderLuz(t); }
+  $('lzCult').addEventListener('click', e => { const b = e.target.closest('[data-cult]'); if(!b) return; const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
+    L.cultura = b.dataset.cult; if(L.plantio && !L.ajustado){ L.ini = isoMais(L.plantio, LZ_JAN[L.cultura][0]); L.fim = isoMais(L.plantio, LZ_JAN[L.cultura][1]); } luzMudou(); });
+  $('lzPlantio').addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome); L.plantio = e.target.value;
+    if(L.plantio){ L.ini = isoMais(L.plantio, LZ_JAN[L.cultura][0]); L.fim = isoMais(L.plantio, LZ_JAN[L.cultura][1]); L.ajustado = false; } luzMudou(); });
+  ['lzIni', 'lzFim'].forEach(id => $(id).addEventListener('change', e => { const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
+    L[id === 'lzIni' ? 'ini' : 'fim'] = e.target.value; L.ajustado = true; if(L.ini && L.fim && L.fim < L.ini){ toast('O fim da fase precisa ser depois do início.'); } luzMudou(); }));
+  $('lzBtn').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
+    if(!L.ini || !L.fim || L.fim < L.ini){ toast('Informe o plantio ou as datas da fase.'); return; }
+    if(!navigator.onLine){ toast('Precisa de internet para levantar a luz. Depois fica guardado.'); return; }
+    processando('Levantando a luz da fase crítica...'); await umQuadro();
+    try{ await baixarLuz(t, L); mudou(); fimProcessando(); renderLuz(t); }
+    catch(err){ fimProcessando(); toast('Não consegui levantar a luz agora: ' + err.message, 4000); }
+  });
+  // imagem para o relatório (página inteira no PDF)
+  function renderLuzImagem(t, L, r){
+    const W = 1000, pad = 50, c = document.createElement('canvas'); c.width = W; c.height = 1300; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = '#1f2b29'; g.textAlign = 'center';
+    g.font = 'bold 30px Arial'; g.fillText('Luz na fase crítica – ' + rotT(t), W / 2, 56);
+    g.font = '20px Arial'; g.fillStyle = '#4a5a4f';
+    g.fillText((L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''), W / 2, 90);
+    const q = [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'],
+      [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]];
+    const bw = (W - 2 * pad - 20) / 2, bh = 100;
+    q.forEach((v, i) => { const x = pad + (i % 2) * (bw + 20), y = 120 + Math.floor(i / 2) * (bh + 16);
+      g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
+      g.textAlign = 'left'; g.fillStyle = i === 1 && r.pct != null ? (r.pct <= -5 ? '#c0392b' : r.pct >= 5 ? '#1e8e3e' : '#1f2b29') : '#1f2b29'; g.font = 'bold 34px Arial'; g.fillText(v[0], x + 18, y + 46);
+      g.fillStyle = '#4a5a4f'; g.font = '19px Arial'; g.fillText(v[1], x + 18, y + 80); });
+    // gráfico
+    const gx = pad + 40, gy = 380, gw = W - 2 * pad - 50, gh = 380, D = L.dados;
+    const ds = []; for(let d = L.ini; d <= L.fim; d = isoMais(d, 1)) ds.push(d);
+    const por = {}; D.dias.forEach(o => por[o.d] = o.rg);
+    const vals = ds.map(d => [por[d] != null ? por[d] * 0.48 : null, D.hist[d.slice(5)] != null ? D.hist[d.slice(5)] * 0.48 : null]);
+    const mx = Math.max(14, ...vals.map(v => Math.max(v[0] || 0, v[1] || 0))) * 1.08, cw = gw / ds.length;
+    g.font = '16px Arial'; g.textAlign = 'right'; g.fillStyle = '#7a867d';
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => { const y = gy + gh - f * gh; g.strokeStyle = '#eef0ec'; g.beginPath(); g.moveTo(gx, y); g.lineTo(gx + gw, y); g.stroke(); g.fillText(String(Math.round(f * mx)), gx - 8, y + 5); });
+    vals.forEach((v, i) => { if(v[0] == null) return; const h = gh * v[0] / mx; g.fillStyle = v[1] != null && v[0] < v[1] * 0.75 ? '#9aa5a2' : '#f2a900'; g.fillRect(gx + i * cw + 0.5, gy + gh - h, Math.max(1, cw - 1), h); });
+    g.strokeStyle = '#1f3d2b'; g.lineWidth = 3; g.beginPath(); let ini = true;
+    vals.forEach((v, i) => { if(v[1] == null) return; const x = gx + (i + 0.5) * cw, y = gy + gh - gh * v[1] / mx; ini ? g.moveTo(x, y) : g.lineTo(x, y); ini = false; }); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = '#4a5a4f'; g.textAlign = 'center'; g.font = '16px Arial';
+    g.font = '14px Arial'; idxDatas(ds.length, passoDatas(ds.length, 16)).forEach(i => { const x = gx + (i + 0.5) * cw; g.fillStyle = '#9aa5a2'; g.fillRect(x - .5, gy + gh, 1, 6); g.fillStyle = '#4a5a4f'; g.fillText(curtoDia(ds[i]), x, gy + gh + 24); }); g.font = '16px Arial';
+    g.save(); g.translate(pad - 6, gy + gh / 2); g.rotate(-Math.PI / 2); g.fillText('PAR (MJ/m² por dia)', 0, 0); g.restore();
+    let lx = gx; g.textAlign = 'left'; g.font = '17px Arial';
+    [['#f2a900', 'Luz do dia'], ['#9aa5a2', 'Dia de luz baixa (menos de 75% do normal)'], ['#1f3d2b', 'Média histórica']].forEach(([cor, tx], i) => {
+      g.fillStyle = cor; if(i === 2) g.fillRect(lx, gy + gh + 50, 24, 4); else g.fillRect(lx, gy + gh + 42, 18, 18); g.fillStyle = '#333'; g.fillText(tx, lx + (i === 2 ? 32 : 26), gy + gh + 57); lx += g.measureText(tx).width + 60; });
+    // texto
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoLuz(L, r).replace(/<[^>]+>/g, '') + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Média histórica de ' + D.anos + ' anos para os mesmos dias. Fonte: ' + (D.fonte === 'nasa' ? 'NASA POWER (satélite CERES)' : 'Open-Meteo (reanálise ERA5)') + ', grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + D.quando + '.';
+    g.fillStyle = '#2a3a30'; g.font = '20px Arial'; let y = gy + gh + 110, linha = '';
+    txt.split(' ').forEach(p => { const tst = linha ? linha + ' ' + p : p; if(g.measureText(tst).width > W - 2 * pad){ g.fillText(linha, pad, y); y += 30; linha = p; } else linha = tst; });
+    if(linha){ g.fillText(linha, pad, y); y += 30; }
+    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(y + 20); const oc = out.getContext('2d'); oc.drawImage(c, 0, 0);
+    return out.toDataURL('image/jpeg', 0.9);
+  }
+  $('lzBtnPdf').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome), r = luzResumo(L); if(!r || !r.n) return;
+    processando('Gerando o PDF...'); await umQuadro();
+    try{ const url = renderLuzPaisagem(t, L, r); fimProcessando(); await window.__pdfUmaPagina(url, 'Luminosidade – ' + rotT(t), nomeArq('monitore-luz-fase-critica-' + rotT(t) + '-' + L.fim) + '.pdf', true); }
+    catch(err){ fimProcessando(); toast('Não consegui gerar o PDF: ' + err.message, 4000); }
+  });
+  $('lzBtnRel').addEventListener('click', async () => {
+    const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome), r = luzResumo(L); if(!r || !r.n) return;
+    processando('Colocando no relatório...'); await umQuadro();
+    try{
+      const img = renderLuzPaisagem(t, L, r), tid = talhaoRel(t), tt = app().getTalhoes().find(x => x.id === tid);
+      if(tt) tt.items = tt.items.filter(it => !(it.luzPagina && !it.luzCmpPagina && !it.luzNuvPagina));   // uma página de luz por talhão: a nova substitui a anterior
+      app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', luzPagina: true, paginaInteira: true, paisagem: true}, {aposMapas: true});
+      fimProcessando(); toast('Luz da fase crítica colocada ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página no PDF).', 3500);
+    }catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
+  });
   function renderClima(){
     const sec = $('mpClimaSec'); if(!sec) return;
     const t = talhaoClima();
@@ -5945,6 +6640,33 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     try{ const cv = await renderClimaImagem(t, c); fimProcessando(); await baixarJpg(cv, nomeArq('monitore-clima-' + t.nome + '-' + c.dias + 'dias-' + c.fim) + '.jpg'); }
     catch(err){ fimProcessando(); toast('Não consegui gerar a imagem: ' + err.message, 4000); }
   });
+  // PDF de uma página só: cabeçalho da visita + a imagem do levantamento
+  async function pdfUmaPagina(dataUrl, titulo, nomeArquivo, paisagem){
+    if(!window.jspdf) throw new Error('biblioteca de PDF não carregou (reabra o app)');
+    const { jsPDF } = window.jspdf, pdf = new jsPDF(paisagem ? 'l' : 'p', 'mm', 'a4'), W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight(), m = 10;
+    const v = id => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+    pdf.setFillColor(38, 54, 52); pdf.rect(0, 0, W, 22, 'F');
+    pdf.setTextColor(255, 255, 255); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13); pdf.text(titulo.toUpperCase(), m, 10);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+    const dt = v('f_data') ? v('f_data').split('-').reverse().join('/') : '';
+    pdf.text([v('f_produtor') && 'Produtor: ' + v('f_produtor'), v('f_fazenda') && 'Fazenda: ' + v('f_fazenda'), dt && 'Data: ' + dt].filter(Boolean).join('   ·   ').toUpperCase(), m, 17);
+    const img = await new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = er; i.src = dataUrl; });
+    const aw = W - 2 * m, ah = H - 22 - 2 * m - 8; let w = aw, h = w * img.height / img.width; if(h > ah){ h = ah; w = h * img.width / img.height; }
+    pdf.addImage(dataUrl, 'JPEG', (W - w) / 2, 22 + m, w, h);
+    pdf.setTextColor(120, 130, 125); pdf.setFontSize(7.5);
+    pdf.text('monitore. ' + ((window.__cad2 && window.__cad2.versao) || ''), W / 2, H - 6, {align: 'center'});
+    const blob = pdf.output('blob'), arq = new File([blob], nomeArquivo, {type: 'application/pdf'});
+    if(navigator.canShare && navigator.canShare({files: [arq]})){ try{ await navigator.share({files: [arq], title: titulo}); }catch(_){} }
+    else { pdf.save(nomeArquivo); toast('PDF baixado.'); }
+  }
+  window.__pdfUmaPagina = pdfUmaPagina;
+  $('clBtnPdf').addEventListener('click', async () => {
+    const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
+    processando('Gerando o PDF...'); await umQuadro();
+    try{ const cv = await renderClimaImagem(t, c, true); const url = cv.toDataURL('image/jpeg', 0.88); fimProcessando();
+      await pdfUmaPagina(url, 'Chuva e nuvens – ' + t.nome, nomeArq('monitore-chuva-nuvens-' + t.nome + '-' + c.fim) + '.pdf'); }
+    catch(err){ fimProcessando(); toast('Não consegui gerar o PDF: ' + err.message, 4000); }
+  });
   async function climaParaRelatorio(t, c){
       const cv = await renderClimaImagem(t, c, true), r = resumoClima(c);
       const leg = 'Pluviometria e nebulosidade nos últimos ' + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ').'
@@ -5959,15 +6681,51 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     let alvos = marcadosClima().filter(n => S.clima && S.clima[n]).map(n => S.talhoes.find(t => t.nome === n)).filter(Boolean);
     if(!alvos.length){ const t = talhaoClima(); if(t && S.clima && S.clima[t.nome]) alvos = [t]; }
     if(!alvos.length) return;
+    const modo = alvos.length > 1 ? await escolherClimaVarios(alvos.length) : 'cada';
+    if(!modo) return;
     try{
+      if(modo === 'geral' || modo === 'dois'){
+        processando('Colocando na visão geral...'); await umQuadro();
+        const nomes = alvos.map(t => t.nome), rot = nomes.length <= 3 ? nomes.join(', ') : nomes.length + ' talhões';
+        const t0 = Object.assign({}, alvos[0], {nome: rot}), c0 = S.clima[alvos[0].nome];
+        const cv = await renderClimaImagem(t0, c0, true);
+        const tid = app().ensureTalhao('VISÃO GERAL'), tt = app().getTalhoes().find(x => x.id === tid);
+        if(tt){ tt.geral = true; tt.seq = 1e9; tt.area = ''; tt.items = tt.items.filter(it => !it.climaPagina); }
+        app().addItem(tid, {type: 'foto', dataUrl: cv.toDataURL('image/jpeg', 0.85), caption: 'Pluviometria e nebulosidade de ' + brDia(c0.ini) + ' a ' + brDia(c0.fim) + ' · talhões: ' + nomes.join(', ') + ' (passagens do satélite medidas em ' + alvos[0].nome + ').', climaPagina: true, clima: JSON.parse(JSON.stringify(c0)), climaTalhao: rot}, {aposMapas: true});
+      }
+      if(modo === 'geral'){ fimProcessando(); toast('Levantamento colocado na visão geral, no fim do relatório.', 3500); return; }
       for(let i = 0; i < alvos.length; i++){
         processando('Colocando no relatório' + (alvos.length > 1 ? ' (' + (i + 1) + ' de ' + alvos.length + ')' : '') + '...'); await umQuadro();
         await climaParaRelatorio(alvos[i], S.clima[alvos[i].nome]);
       }
       fimProcessando();
+      if(modo === 'dois'){ toast('Levantamento colocado em cada talhão e na visão geral.', 3500); return; }
       toast(alvos.length > 1 ? 'Levantamento colocado em ' + alvos.length + ' talhões (cada um com sua página no PDF).' : 'Levantamento colocado no talhão "' + alvos[0].nome + '". No PDF ele ocupa ' + (S.clima[alvos[0].nome].dias > 60 ? 'duas páginas inteiras' : 'uma página inteira') + '.', 3500);
     }catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
   });
+  function escolherClimaVarios(n){
+    return new Promise(ok => {
+      let ov = document.getElementById('clRelVarios');
+      if(!ov){
+        document.body.insertAdjacentHTML('beforeend', `<div class="clv-ov" id="clRelVarios"><div class="clv-card">
+          <div class="clv-tit">Enviar para o relatório</div><div class="clv-sub" id="clvSub"></div>
+          <button type="button" class="clv-op" data-clv="cada"><b>Uma página em cada talhão</b><span>cada talhão com o seu levantamento</span></button>
+          <button type="button" class="clv-op" data-clv="geral"><b>Uma página na visão geral</b><span>no fim do relatório, com o nome dos talhões</span></button>
+          <button type="button" class="clv-op" data-clv="dois"><b>As duas opções</b><span>em cada talhão e na visão geral</span></button>
+          <button type="button" class="clv-cancel" data-clv="">Cancelar</button></div></div>
+          <style>.clv-ov{position:fixed;inset:0;z-index:5000;background:rgba(20,28,27,.45);display:flex;align-items:flex-end;justify-content:center}.clv-ov.fechado{display:none}
+          .clv-card{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+          .clv-tit{font-weight:800;font-size:17px;color:#1f2b29}.clv-sub{font-size:13px;color:#5f6d64;margin:2px 0 10px}
+          .clv-op{display:block;width:100%;text-align:left;border:1.5px solid #cfd8c4;background:#f6f9f0;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+          .clv-op b{display:block;font-size:15px;color:#1f2b29}.clv-op span{font-size:12.5px;color:#5f6d64}
+          .clv-cancel{display:block;width:100%;border:0;background:none;padding:10px;font-size:15px;font-weight:700;color:#5f6d64;font-family:inherit;cursor:pointer}</style>`);
+        ov = document.getElementById('clRelVarios');
+      }
+      document.getElementById('clvSub').textContent = n + ' talhões com levantamento';
+      ov.classList.remove('fechado');
+      ov.onclick = e => { const b = e.target.closest('[data-clv]'); if(!b && e.target !== ov) return; ov.classList.add('fechado'); ok(b ? b.dataset.clv : ''); };
+    });
+  }
   // ---------- páginas inteiras do PDF: gráfico girado (dias de cima para baixo), até 60 dias por página ----------
   async function paginasClima(c, nomeTalhao){
     const W = 1240, H = 1754, k = 1240 / 794, mg = 47, rodape = 83;
@@ -7391,7 +8149,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     return t + '…';
   }
   // centro de área do contorno (se cair fora, usa o meio da caixa)
-  function centroTalhao(t, proj){
+  function centroNaImagem(t, proj){
     let best = null, A = 0;
     t.rings.forEach(r => {
       const pts = r.map(p => proj(p[0], p[1])); let a = 0, cx = 0, cy = 0;
@@ -7439,7 +8197,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     // número de cada talhão no centro dele; o nome fica na legenda
     nomes.forEach((n, i) => {
       const t = ts.find(x => x.nome === n); if(!t) return;
-      const q = centroTalhao(t, proj);
+      const q = centroNaImagem(t, proj);
       q.x = Math.min(pad + largMapa - 20, Math.max(pad + 20, q.x)); q.y = Math.min(topo + altMapa - 20, Math.max(topo + 20, q.y));
       seloTalhao(ctx, q.x, q.y, i + 1);
     });
@@ -7901,6 +8659,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     },
     hasContent(){ return S.talhoes.length > 0 || S.pontos.length > 0; },
     onShowClima(){ if(S.sel) climaNome = S.sel; renderClima(); },
+    onShowLuz(){ if(S.sel) luzNome = S.sel; renderLuz(talhaoLuz()); },
     paginasClima: (c, nome) => paginasClima(c, nome),
     talhoesComPontos(){ return [...new Set(S.pontos.map(p => p.talhao).filter(Boolean))]; },
     notaPonto(id, txt){ const p = S.pontos.find(x => x.id === id); if(!p || p.nota === txt) return; p.nota = txt; renderPontos(); if(marcadores[id]) marcadores[id].setIcon(iconePonto(p)); mudou(); },
