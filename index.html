@@ -1920,7 +1920,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </head>
 <body>
 <script>
-  // V2.68: compartilhar arquivo. Se o celular recusar porque o PDF demorou (o toque "expirou"),
+  // V2.69: compartilhar arquivo. Se o celular recusar porque o PDF demorou (o toque "expirou"),
   // mostra "PDF pronto" com botões para compartilhar ou baixar com um toque novo.
   window.__partilharV267 = async function(file, titulo, texto){
     const dados = {files: [file]}; if(titulo) dados.title = titulo; if(texto) dados.text = texto;
@@ -1955,7 +1955,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #splashV259{position:fixed; inset:0; z-index:200000; background:#fff; transition:opacity .35s ease;}
     #splashV259.sai{opacity:0; pointer-events:none;}
     @keyframes splashNomeV261{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
-    #splashV259 img{position:absolute; left:50%; top:calc(50% + 5px); width:61.11vw; height:auto; transform:translate(-50%, -50%);}   /* V2.68: igual à tela do Android (mesmo desenho, tamanho e lugar) */
+    #splashV259 img{position:absolute; left:50%; top:calc(50% + 5px); width:61.11vw; height:auto; transform:translate(-50%, -50%);}   /* V2.69: igual à tela do Android (mesmo desenho, tamanho e lugar) */
     #splashV259 .nome{position:absolute; left:0; right:0; top:calc(50% + 5px + 30.56vw + 5vw); opacity:0; animation:splashNomeV261 .45s ease .1s forwards; text-align:center;
       font-family:'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight:800; font-size:min(11vw, 46px); line-height:1; color:#263634; letter-spacing:.01em;}
   </style>
@@ -2012,7 +2012,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.68</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.69</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2097,17 +2097,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="section-title">Luminosidade</div>
       <div class="cl-sel-top"><span>Talhão</span></div>
       <select id="lzTalhao" class="mp-select" style="width:100%; margin-bottom:10px;"></select>
-      <div class="lz-cult" id="lzModo"><button type="button" data-modo="fase" class="on">Fase crítica</button><button type="button" data-modo="cmp">Comparar anos</button><button type="button" data-modo="nuv">Nuvem e luz</button></div>
+      <div class="lz-cult" id="lzModo"><button type="button" data-modo="fase" class="on">Luz x média</button><button type="button" data-modo="cmp">Comparar anos</button><button type="button" data-modo="nuv">Nuvem e luz</button></div>
       <div id="lzFase">
-      <p class="mp-small" style="margin:0 0 8px">Quanta luz a lavoura recebeu na fase em que a falta de luz mais pesa na produtividade, comparada com a média dos anos anteriores na região.</p>
-      <div class="lz-cult" id="lzCult"><button type="button" data-cult="soja">Soja · R1 a R6</button><button type="button" data-cult="milho">Milho · pré-pendoamento ao enchimento</button></div>
-      <div class="lz-grade">
-        <label>Plantio<input type="date" id="lzPlantio"></label>
-        <label>Início da fase<input type="date" id="lzIni"></label>
-        <label>Fim da fase<input type="date" id="lzFim"></label>
+      <p class="mp-small" style="margin:0 0 8px">Quanta luz a lavoura recebeu no período que você escolher (por exemplo, da floração ao enchimento de grãos), comparada com a média dos anos anteriores na região.</p>
+      <div class="lz-cult" id="lzCult" style="display:none"><button type="button" data-cult="soja">Soja · R1 a R6</button><button type="button" data-cult="milho">Milho · pré-pendoamento ao enchimento</button></div>
+      <div class="lz-grade" style="grid-template-columns:repeat(2, minmax(0, 1fr))">
+        <label style="display:none">Plantio<input type="date" id="lzPlantio"></label>
+        <label>De<input type="date" id="lzIni"></label>
+        <label>Até<input type="date" id="lzFim"></label>
       </div>
       <div class="mp-small" id="lzEstim" style="margin:2px 0 8px"></div>
-      <button type="button" class="mp-btn" id="lzBtn" style="width:100%">Levantar a luz da fase crítica</button>
+      <button type="button" class="mp-btn" id="lzBtn" style="width:100%">Levantar a luz do período</button>
       <div class="mp-small mp-auto-status" id="lzStatus"></div>
       <div id="lzRes"></div>
       <div class="mp-row hidden" id="lzAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzBtnRel" style="flex:1;">Enviar para o relatório</button></div>
@@ -2142,7 +2142,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="mp-row hidden" id="lzCAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzCBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzCBtnRel" style="flex:1;">Enviar para o relatório</button></div>
       </div>
     </div>
-    <div class="section mp-sec hidden" id="lzVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a luz da fase crítica.</p></div>
+    <div class="section mp-sec hidden" id="lzVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a luminosidade.</p></div>
   </div>
 
   <!-- MAPA SCREEN (NDVI + KML + GPS) -->
@@ -3568,7 +3568,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function atualizarResumoTalhoes(){
     const el = $('talhoesResumo'); if(!el) return;
-    const ehGeral = t => t.geral || String(t.nome || '').trim().toUpperCase() === 'VISÃO GERAL';   // V2.68: visão geral não conta como talhão
+    const ehGeral = t => t.geral || String(t.nome || '').trim().toUpperCase() === 'VISÃO GERAL';   // V2.69: visão geral não conta como talhão
     const n = talhoes.filter(t => !ehGeral(t)).length, fotos = talhoes.reduce((a, t) => a + (t.items || []).length, 0);
     el.innerHTML = (n || talhoes.length) ? '<b>' + n + (n > 1 ? ' talhões' : ' talhão') + '</b> nesta visita · ' + fotos + ' registro' + (fotos === 1 ? '' : 's') + ' — toque para abrir a aba Talhões.'
                      : 'Nenhum talhão ainda. Toque em "+ Novo talhão" para começar.';
@@ -3801,7 +3801,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.68</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.69</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4183,7 +4183,7 @@ document.addEventListener('DOMContentLoaded', function(){
           registros.push({it: reportFlatItems[idx], nome: reportFlatTalhaoNomes[idx], num: idx + 1});
         }
         const climaItens = registros.filter(r => r.it && r.it.climaPagina && r.it.clima);
-        const cmpChuvaItens = registros.filter(r => r.it && r.it.climaCmpPagina && r.it.dataUrl);   // V2.68: comparação de anos, depois da chuva e nuvens
+        const cmpChuvaItens = registros.filter(r => r.it && r.it.climaCmpPagina && r.it.dataUrl);   // V2.69: comparação de anos, depois da chuva e nuvens
         registros = registros.filter(r => r.it && r.it.type === 'foto' && !r.it.climaPagina && !r.it.climaCmpPagina);
         const inteiras = registros.filter(r => r.it.paginaInteira || (r.it.mapaTalhao && r.nome === 'VISÃO GERAL'));
         registros = registros.filter(r => !inteiras.includes(r));
@@ -4276,7 +4276,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.68', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.69', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4481,7 +4481,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.68',
+    versao: 'V2.69',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5993,9 +5993,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function classePass(n){ return n == null ? 'sem' : n <= 20 ? 'limpa' : n < 70 ? 'parcial' : 'encoberta'; }
   const COR_DIA = {abe: '#f2c94c', par: '#c3c8ce', nub: '#6f7a85', sem: '#eef0ec'};
   const COR_PASS = {limpa: '#00b140', parcial: '#ff8a00', encoberta: '#e3262b', sem: '#c7ccc4'};
-  // V2.68: data de plantio do talhão (cadastro) nos gráficos de chuva e nuvens
+  // V2.69: data de plantio do talhão (cadastro) nos gráficos de chuva e nuvens
   function plantioIsoV259(nome){ try{ const sf = plantioDoTalhaoV256(nome); return sf && /^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '') ? sf.plantio.slice(0, 10) : ''; }catch(_){ return ''; } }
-  // V2.68: linha do plantio nos demais gráficos (SVG da tela e canvas do PDF)
+  // V2.69: linha do plantio nos demais gráficos (SVG da tela e canvas do PDF)
   function plantioSvgV260(datas, pl, x0, cw, yT, yB, k){
     k = k || 1; const i = pl ? datas.indexOf(pl) : -1; if(i < 0) return '';
     const x = (x0 + (i + 0.5) * cw).toFixed(2);
@@ -6026,7 +6026,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const porDia = {}; (c.tempo || []).forEach(o => porDia[o.d] = o);
     const n = dias.length, W = 340, x0 = 22, cw = (W - x0 - 4) / n;
     const maxC = Math.max(10, ...(c.tempo || []).map(o => o.chuva || 0));
-    const temRad = false, maxR = 32;   // V2.68: radiação foi para a Luminosidade
+    const temRad = false, maxR = 32;   // V2.69: radiação foi para a Luminosidade
     const yS = 14, hS = 12, yF = 34, hF = 12, yR = 56, hR = temRad ? 34 : 0, yC = temRad ? 100 : 56, hC = 70;
     const passo = n <= 16 ? 1 : n <= 31 ? 2 : n <= 61 ? 4 : 7;   // de quantos em quantos dias vai a data
     let g = '';
@@ -6100,7 +6100,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const CT = window.__cadTalhoes || {};
       const cad = nome === TODOS ? Object.values(CT).find(x => x && x.safra && x.safra.plantio) : CT[String(nome).trim().toLowerCase()], sf = cad && cad.safra;
       const cult = sf && /milho/i.test(sf.cultura || '') ? 'milho' : 'soja', pl = sf && sf.plantio ? sf.plantio : '';
-      L = S.luz[nome] = {cultura: cult, plantio: pl, ini: pl ? isoMais(pl, LZ_JAN[cult][0]) : '', fim: pl ? isoMais(pl, LZ_JAN[cult][1]) : '', ajustado: false};
+      L = S.luz[nome] = {cultura: cult, plantio: pl, ini: '', fim: '', ajustado: true};   // V2.69: período escolhido à mão
     }
     return L;
   }
@@ -6133,11 +6133,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function textoLuz(L, r){
     if(!r || !r.n) return '';
-    const fase = LZ_NOME[L.cultura], pct = r.pct;
-    let t = pct == null ? '' : Math.abs(pct) < 5 ? `Luz dentro da média histórica na fase de ${fase}.` : pct < 0 ? `A lavoura recebeu <b>${fmt1(-pct)}% menos luz</b> que a média histórica na fase de ${fase}.` : `A lavoura recebeu <b>${fmt1(pct)}% mais luz</b> que a média histórica na fase de ${fase}.`;
+    const fase = 'período escolhido', pct = r.pct;
+    let t = pct == null ? '' : Math.abs(pct) < 5 ? `Luz dentro da média histórica no ${fase}.` : pct < 0 ? `A lavoura recebeu <b>${fmt1(-pct)}% menos luz</b> que a média histórica no ${fase}.` : `A lavoura recebeu <b>${fmt1(pct)}% mais luz</b> que a média histórica no ${fase}.`;
     if(r.baixos) t += ` Foram <b>${r.baixos} dias</b> de luz baixa (menos de 75% do normal para a data)` + (r.maxSeq >= 3 ? `, com sequência de até ${r.maxSeq} dias seguidos.` : '.');
-    if(pct != null && pct <= -10) t += ' Falta de luz nessa fase costuma reduzir o número de vagens e o enchimento de grãos, e pode explicar parte da perda de produtividade.';
-    if(r.n < r.total) t += ` <i>Parcial: dados até ${brDia(r.ate)} (${r.n} de ${r.total} dias da fase; o satélite chega com alguns dias de atraso).</i>`;
+    if(pct != null && pct <= -10) t += ' Falta de luz na floração e no enchimento de grãos costuma reduzir a produtividade.';
+    if(r.n < r.total) t += ` <i>Parcial: dados até ${brDia(r.ate)} (${r.n} de ${r.total} dias do período; o satélite chega com alguns dias de atraso).</i>`;
     return t;
   }
   function renderLuz(t){
@@ -6152,8 +6152,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const L = luzDe(t.nome);
     document.querySelectorAll('#lzCult [data-cult]').forEach(b => b.classList.toggle('on', b.dataset.cult === L.cultura));
     $('lzPlantio').value = L.plantio || ''; $('lzIni').value = L.ini || ''; $('lzFim').value = L.fim || '';
-    $('lzEstim').innerHTML = !L.plantio ? 'Informe a data de plantio (ou cadastre no talhão) para estimar a fase.' :
-      (L.ajustado ? 'Datas ajustadas à mão. ' : 'Estimado pelo plantio: ' + LZ_JAN[L.cultura][0] + ' a ' + LZ_JAN[L.cultura][1] + ' dias após o plantio. ') + 'Ajuste se a lavoura estiver em outro ritmo.';
+    { const pl = (t.nome !== TODOS && plantioIsoV259(t.nome)) || L.plantio; if(pl) L.plantio = pl;
+      const nd = L.ini && L.fim && L.fim >= L.ini ? difDias(L.ini, L.fim) + 1 : 0;
+      $('lzEstim').innerHTML = !nd ? 'Escolha o início e o fim do período.' + (pl ? ' Plantio em ' + brDia(pl) + '.' : '')
+        : nd + ' dias' + (pl && L.ini >= pl ? ' · do ' + difDias(pl, L.ini) + 'º ao ' + difDias(pl, L.fim) + 'º dia após o plantio (' + brDia(pl) + ')' : ''); }
     const r = luzResumo(L);
     $('lzAcoes').classList.toggle('hidden', !(r && r.n));
     if(!L.dados){ $('lzRes').innerHTML = ''; $('lzStatus').textContent = L.ini ? 'Toque em Levantar (precisa de internet; depois fica guardado).' : ''; return; }
@@ -6465,7 +6467,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function renderLuzPaisagem(t, L, r){
     const W = 1754, H = 1240, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), D = L.dados;
-    cabPaisagem(g, W, mg, 'Luz na fase crítica – ' + rotT(t), (L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''),
+    cabPaisagem(g, W, mg, 'Luz x média histórica – ' + rotT(t), brDia(L.ini) + ' a ' + brDia(L.fim) + ' (' + (difDias(L.ini, L.fim) + 1) + ' dias)' + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''),
       [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'], [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média (radiação solar: ' + fmt1(r.media / 0.48) + ' MJ/m²)'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]],
       i => i === 1 && r.pct != null ? (r.pct <= -5 ? '#c0392b' : r.pct >= 5 ? '#1e8e3e' : null) : null);
     const ds = []; for(let d = L.ini; d <= L.fim; d = isoMais(d, 1)) ds.push(d);
@@ -6527,7 +6529,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     g += plantioSvgV260(P.map(o => o.d), pl, x0, cw, y0, y0 + hG);
     return g + '</svg>';
   }
-  // V2.68: botões de período (15 a 120 dias) e "Escolher datas" na Luminosidade, igual à chuva
+  // V2.69: botões de período (15 a 120 dias) e "Escolher datas" na Luminosidade, igual à chuva
   const luzManual = {N: {}, C: {}};
   function perLuzV265(pre, nome, P){
     const hoje = hojeIso(), n = Math.round((new Date(P.fim + 'T12:00:00') - new Date(P.ini + 'T12:00:00')) / 86400000) + 1;
@@ -6594,7 +6596,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(!navigator.onLine){ toast('Precisa de internet para levantar. Depois fica guardado.'); return; }
     processando('Levantando nuvem e luz...'); await umQuadro();
     try{ const hoje = hojeIso(), fimR = N.fim < hoje ? N.fim : hoje, R1 = await serieLuz(t, N.ini, fimR), dd = new Date();
-      // V2.68: a nuvem da NASA chega com meses de atraso; o que faltar (nuvem ou luz) vem do Open-Meteo, que tem até ontem
+      // V2.69: a nuvem da NASA chega com meses de atraso; o que faltar (nuvem ou luz) vem do Open-Meteo, que tem até ontem
       let fonteNuv = '';
       if(R1.serie.some(o => o.nuv == null || o.rg == null) || !R1.serie.length){
         try{
@@ -6655,9 +6657,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     L[id === 'lzIni' ? 'ini' : 'fim'] = e.target.value; L.ajustado = true; if(L.ini && L.fim && L.fim < L.ini){ toast('O fim da fase precisa ser depois do início.'); } luzMudou(); }));
   $('lzBtn').addEventListener('click', async () => {
     const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
-    if(!L.ini || !L.fim || L.fim < L.ini){ toast('Informe o plantio ou as datas da fase.'); return; }
+    if(!L.ini || !L.fim || L.fim < L.ini){ toast('Escolha o início e o fim do período.'); return; }
     if(!navigator.onLine){ toast('Precisa de internet para levantar a luz. Depois fica guardado.'); return; }
-    processando('Levantando a luz da fase crítica...'); await umQuadro();
+    processando('Levantando a luz do período...'); await umQuadro();
     try{ await baixarLuz(t, L); mudou(); fimProcessando(); renderLuz(t); }
     catch(err){ fimProcessando(); toast('Não consegui levantar a luz agora: ' + err.message, 4000); }
   });
@@ -6665,9 +6667,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function renderLuzImagem(t, L, r){
     const W = 1000, pad = 50, c = document.createElement('canvas'); c.width = W; c.height = 1300; const g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = '#1f2b29'; g.textAlign = 'center';
-    g.font = 'bold 30px Arial'; g.fillText('Luz na fase crítica – ' + rotT(t), W / 2, 56);
+    g.font = 'bold 30px Arial'; g.fillText('Luz x média histórica – ' + rotT(t), W / 2, 56);
     g.font = '20px Arial'; g.fillStyle = '#4a5a4f';
-    g.fillText((L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''), W / 2, 90);
+    g.fillText(brDia(L.ini) + ' a ' + brDia(L.fim) + ' (' + (difDias(L.ini, L.fim) + 1) + ' dias)' + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''), W / 2, 90);
     const q = [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'],
       [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média (radiação solar: ' + fmt1(r.media / 0.48) + ' MJ/m²)'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]];
     const bw = (W - 2 * pad - 20) / 2, bh = 100;
@@ -6713,7 +6715,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const img = renderLuzPaisagem(t, L, r), tid = talhaoRel(t), tt = app().getTalhoes().find(x => x.id === tid);
       if(tt) tt.items = tt.items.filter(it => !(it.luzPagina && !it.luzCmpPagina && !it.luzNuvPagina));   // uma página de luz por talhão: a nova substitui a anterior
       app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', luzPagina: true, paginaInteira: true, paisagem: true}, {aposMapas: true});
-      fimProcessando(); toast('Luz da fase crítica colocada ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página no PDF).', 3500);
+      fimProcessando(); toast('Luz da luz do período colocada ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página no PDF).', 3500);
     }catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
   });
   function renderClima(){
@@ -6737,7 +6739,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('clAcoes').classList.toggle('hidden', !c);
     if(!c){ $('mpClimaRes').innerHTML = ''; $('mpClimaStatus').textContent = 'Escolha o período e toque em Levantar (precisa de internet; depois fica guardado).'; $('mpClimaStatus').className = 'mp-small mp-auto-status'; return; }
     const r = resumoClima(c);
-    $('mpClimaStatus').textContent = c.dias + ' dias, de ' + brDia(c.ini) + ' a ' + brDia(c.fim);   // V2.68: sem a data do levantamento
+    $('mpClimaStatus').textContent = c.dias + ' dias, de ' + brDia(c.ini) + ' a ' + brDia(c.fim);   // V2.69: sem a data do levantamento
     $('mpClimaStatus').className = 'mp-small mp-auto-status';
     const fonteS2 = c.s2ok ? (c.s2NoTalhao ? 'nuvem medida dentro do talhão' : 'nuvem da cena inteira — estimativa, sem medição própria do talhão') : 'não foi possível consultar';
     $('mpClimaRes').innerHTML =
@@ -6844,7 +6846,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const res = await window.__partilharV267(arq, titulo); if(res === 'baixado') toast('PDF baixado.');
   }
   window.__pdfUmaPagina = pdfUmaPagina;
-  // V2.68: "Baixar PDF" da chuva e nuvens com as mesmas páginas inteiras do relatório (gráfico girado; acima de 60 dias, duas páginas)
+  // V2.69: "Baixar PDF" da chuva e nuvens com as mesmas páginas inteiras do relatório (gráfico girado; acima de 60 dias, duas páginas)
   async function pdfPaginasClimaV258(pags, titulo, nomeArquivo){
     if(!window.jspdf) throw new Error('biblioteca de PDF não carregou (reabra o app)');
     const { jsPDF } = window.jspdf, pdf = new jsPDF('p', 'mm', 'a4'), W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
@@ -6876,7 +6878,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       await cmpChuvaNoTalhaoV258(tid, c, t.nome);
   }
   $('clBtnRel').addEventListener('click', async () => {
-    // V2.68: vai direto para o talhão que está na tela (sem perguntar visão geral)
+    // V2.69: vai direto para o talhão que está na tela (sem perguntar visão geral)
     const tv = talhaoClima(); let alvos = tv && S.clima && S.clima[tv.nome] ? [tv] : [];
     if(!alvos.length) return;
     const modo = 'cada';
@@ -7046,7 +7048,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     return paginas;
   }
-  // ---------- V2.68: comparar chuva e dias nublados com anos anteriores ----------
+  // ---------- V2.69: comparar chuva e dias nublados com anos anteriores ----------
   const COR_CHUVA_ATUAL = '#3b82c4', CORES_CMP_CHUVA = ['#f2a900', '#2e9e44', '#8e44ad', '#d62728', '#17a2b8', '#8c564b', '#e377c2'];
   function cmpChuvaC(c){ if(!c.cmp) c.cmp = {anos: [+c.ini.slice(0, 4) - 1], ref: {}}; if(!c.cmp.ref) c.cmp.ref = {}; return {ini: c.ini, fim: c.fim, anos: c.cmp.anos}; }
   async function climaArquivoV258(lat, lng, ini, fim){
@@ -7092,7 +7094,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function textoCmpChuvaV258(r){
     const A = r.anos[0], ls = r.anos.slice(1).map(x => x.rot), B = r.nAnos === 1 ? ls[0] : 'a média de ' + ls.slice(0, -1).join(', ') + ' e ' + ls[ls.length - 1];
-    const nd = Math.round((new Date(r.ate + 'T12:00:00') - new Date(r.ini + 'T12:00:00')) / 86400000) + 1;   // V2.68
+    const nd = Math.round((new Date(r.ate + 'T12:00:00') - new Date(r.ini + 'T12:00:00')) / 86400000) + 1;   // V2.69
     let t = `De ${brDia(r.ini)} a ${brDia(r.ate)} (${nd} dias), choveu <b>${Math.round(A.ch)} mm</b> em ${A.rot}`;
     t += r.pct == null ? '.' : Math.abs(r.pct) < 5 ? `, praticamente o mesmo que ${B} (${Math.round(r.mCh)} mm).` : `, <b>${fmt1(Math.abs(r.pct))}% ${r.pct < 0 ? 'menos' : 'mais'}</b> que ${B} (${Math.round(r.mCh)} mm).`;
     t += ` Dias nublados: ${A.nub} em ${A.rot}, contra ${r.nAnos === 1 ? r.anos[1].nub + ' em ' + r.anos[1].rot : fmt1(r.mNub).replace(',0', '') + ' na média'}.`;
@@ -7168,7 +7170,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
     return cv.toDataURL('image/jpeg', 0.9);
   }
-  // V2.68: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
+  // V2.69: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
   async function cmpChuvaNoTalhaoV258(tid, c, nome){
     const tt = app().getTalhoes().find(x => x.id === tid); if(!tt) return false;
     tt.items = tt.items.filter(it => !it.climaCmpPagina);
@@ -7209,7 +7211,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     renderClima(); });
   $('clTodos').addEventListener('click', () => { const todos = marcadosClima().length === S.talhoes.length; climaSel = new Set(todos ? [] : S.talhoes.map(t => t.nome)); renderClima(); });
   $('mpClimaPer').addEventListener('click', e => { const b = e.target.closest('[data-dias]'); if(!b) return; climaDias = +b.dataset.dias; document.querySelectorAll('#mpClimaPer [data-dias]').forEach(x => x.classList.toggle('on', x === b)); manClimaV263(); });
-  // V2.68: período escolhido à mão (De / Até)
+  // V2.69: período escolhido à mão (De / Até)
   let climaManIni = '', climaManFim = '';
   function manClimaV263(){
     const man = climaDias === 0; $('clDatasMan').classList.toggle('hidden', !man); $('clManInfo').classList.toggle('hidden', !man);
@@ -8126,7 +8128,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpDataTitulo').classList.toggle('rvi', ehRvi);
     seloPlantioV256();
   }
-  // V2.68: cultura, variedade e DAP do talhão selecionado, acima da data da imagem
+  // V2.69: cultura, variedade e DAP do talhão selecionado, acima da data da imagem
   function plantioDoTalhaoV256(nome){
     const chave = String(nome || '').trim().toLowerCase(); if(!chave) return null;
     try{
@@ -8166,13 +8168,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpBtnAjMan').classList.toggle('on', !box.classList.contains('hidden'));
   });
   function renderAjuste(){ renderAjuste0(); ajustarEnviada(); mostrarGuardadas(); }
-  // V2.68: nome curto do talhão (tira o prefixo comum, ex.: "FFL_")
+  // V2.69: nome curto do talhão (tira o prefixo comum, ex.: "FFL_")
   function nomeCurtoV259(n, lst){
     const ns = lst.map(x => String(x.n)); let p = '';
     if(ns.length > 1){ const m = /^([^_\s-]+[_\s-])/.exec(ns[0]); if(m && ns.every(x => x.startsWith(m[1]))) p = m[1]; }
     const r = String(n).slice(p.length); return r.length > 14 ? r.slice(0, 13) + '…' : r;
   }
-  // V2.68: "?" nas imagens guardadas com vários talhões: abre a nuvem de cada talhão
+  // V2.69: "?" nas imagens guardadas com vários talhões: abre a nuvem de cada talhão
   document.addEventListener('click', e => {
     const q = e.target.closest && e.target.closest('.mp-guard-q'); if(!q) return;
     e.preventDefault(); e.stopPropagation();
@@ -8184,7 +8186,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ov.addEventListener('click', ev => { if(ev.target === ov || ev.target.closest('.nuvg-x')) ov.remove(); });
     document.body.appendChild(ov);
   }, true);
-  // V2.68: lixeira nas imagens guardadas no celular
+  // V2.69: lixeira nas imagens guardadas no celular
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.mp-guard-lixo'); if(!b) return;
     e.preventDefault(); e.stopPropagation();
