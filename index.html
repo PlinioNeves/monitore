@@ -1686,6 +1686,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-clima-per{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
   .mp-clima-per button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:10px; padding:8px 1px; font-weight:800; font-size:12.5px; font-family:inherit; white-space:nowrap;}
   .mp-clima-per button.on{background:#a8c256; border-color:#a8c256;}
+  .mp-clima-per .cl-per-man{grid-column:1 / -1;}
+  .cl-datas-man.hidden, #clManInfo.hidden{display:none;}
+  .cl-datas-man label{font-size:12px; font-weight:700; color:#4a5a4f; display:flex; flex-direction:column; gap:3px;}
   .mp-clima-graf{margin-top:10px; background:#fff; border:1px solid #e3e6df; border-radius:10px; padding:8px 6px 4px;}
   .mp-clima-graf svg{display:block; width:100%; height:auto;}
   .mp-clima-leg{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:11px; color:#4a5a4f; margin-top:6px;}
@@ -1920,7 +1923,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #splashV259{position:fixed; inset:0; z-index:200000; background:#fff; transition:opacity .35s ease;}
     #splashV259.sai{opacity:0; pointer-events:none;}
     @keyframes splashNomeV261{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
-    #splashV259 img{position:absolute; left:50%; top:calc(50% + 5px); width:61.11vw; height:auto; transform:translate(-50%, -50%);}   /* V2.63: igual à tela do Android (mesmo desenho, tamanho e lugar) */
+    #splashV259 img{position:absolute; left:50%; top:calc(50% + 5px); width:61.11vw; height:auto; transform:translate(-50%, -50%);}   /* V2.64: igual à tela do Android (mesmo desenho, tamanho e lugar) */
     #splashV259 .nome{position:absolute; left:0; right:0; top:calc(50% + 5px + 30.56vw + 5vw); opacity:0; animation:splashNomeV261 .45s ease .1s forwards; text-align:center;
       font-family:'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight:800; font-size:min(11vw, 46px); line-height:1; color:#263634; letter-spacing:.01em;}
   </style>
@@ -1977,7 +1980,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.63</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.64</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2035,7 +2038,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="cl-sel-top"><span>Talhões</span><button type="button" id="clTodos" class="cl-todos">Marcar todos</button></div>
       <div class="cl-chips" id="clChips"></div>
       <div class="cl-sel-top" style="margin-top:4px"><span>Período</span></div>
-      <div class="mp-clima-per" id="mpClimaPer"><button type="button" data-dias="15">15 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="45">45 dias</button><button type="button" data-dias="60">60 dias</button><button type="button" data-dias="90" class="on">90 dias</button><button type="button" data-dias="120">120 dias</button></div>
+      <div class="mp-clima-per" id="mpClimaPer"><button type="button" data-dias="15">15 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="45">45 dias</button><button type="button" data-dias="60">60 dias</button><button type="button" data-dias="90" class="on">90 dias</button><button type="button" data-dias="120">120 dias</button><button type="button" data-dias="0" class="cl-per-man">Escolher datas</button></div>
+      <div class="lz-grade cl-datas-man hidden" id="clDatasMan" style="grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:8px"><label>De<input type="date" id="clManIni"></label><label>Até<input type="date" id="clManFim"></label></div>
+      <div class="mp-small hidden" id="clManInfo" style="margin-top:4px"></div>
       <button type="button" class="mp-btn" id="mpBtnClima" style="width:100%; margin-top:8px;">Levantar pluviometria e nebulosidade</button>
       <div class="cl-ver hidden" id="clVer"><span>Ver resultado de</span><select id="clSelTalhao" class="mp-select"></select></div>
       <div class="mp-small mp-auto-status" id="mpClimaStatus"></div>
@@ -3527,7 +3532,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function atualizarResumoTalhoes(){
     const el = $('talhoesResumo'); if(!el) return;
-    const ehGeral = t => t.geral || String(t.nome || '').trim().toUpperCase() === 'VISÃO GERAL';   // V2.63: visão geral não conta como talhão
+    const ehGeral = t => t.geral || String(t.nome || '').trim().toUpperCase() === 'VISÃO GERAL';   // V2.64: visão geral não conta como talhão
     const n = talhoes.filter(t => !ehGeral(t)).length, fotos = talhoes.reduce((a, t) => a + (t.items || []).length, 0);
     el.innerHTML = (n || talhoes.length) ? '<b>' + n + (n > 1 ? ' talhões' : ' talhão') + '</b> nesta visita · ' + fotos + ' registro' + (fotos === 1 ? '' : 's') + ' — toque para abrir a aba Talhões.'
                      : 'Nenhum talhão ainda. Toque em "+ Novo talhão" para começar.';
@@ -3760,7 +3765,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.63</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.64</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4142,7 +4147,7 @@ document.addEventListener('DOMContentLoaded', function(){
           registros.push({it: reportFlatItems[idx], nome: reportFlatTalhaoNomes[idx], num: idx + 1});
         }
         const climaItens = registros.filter(r => r.it && r.it.climaPagina && r.it.clima);
-        const cmpChuvaItens = registros.filter(r => r.it && r.it.climaCmpPagina && r.it.dataUrl);   // V2.63: comparação de anos, depois da chuva e nuvens
+        const cmpChuvaItens = registros.filter(r => r.it && r.it.climaCmpPagina && r.it.dataUrl);   // V2.64: comparação de anos, depois da chuva e nuvens
         registros = registros.filter(r => r.it && r.it.type === 'foto' && !r.it.climaPagina && !r.it.climaCmpPagina);
         const inteiras = registros.filter(r => r.it.paginaInteira || (r.it.mapaTalhao && r.nome === 'VISÃO GERAL'));
         registros = registros.filter(r => !inteiras.includes(r));
@@ -4235,7 +4240,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.63', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.64', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4444,7 +4449,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.63',
+    versao: 'V2.64',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -5956,9 +5961,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function classePass(n){ return n == null ? 'sem' : n <= 20 ? 'limpa' : n < 70 ? 'parcial' : 'encoberta'; }
   const COR_DIA = {abe: '#f2c94c', par: '#c3c8ce', nub: '#6f7a85', sem: '#eef0ec'};
   const COR_PASS = {limpa: '#00b140', parcial: '#ff8a00', encoberta: '#e3262b', sem: '#c7ccc4'};
-  // V2.63: data de plantio do talhão (cadastro) nos gráficos de chuva e nuvens
+  // V2.64: data de plantio do talhão (cadastro) nos gráficos de chuva e nuvens
   function plantioIsoV259(nome){ try{ const sf = plantioDoTalhaoV256(nome); return sf && /^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '') ? sf.plantio.slice(0, 10) : ''; }catch(_){ return ''; } }
-  // V2.63: linha do plantio nos demais gráficos (SVG da tela e canvas do PDF)
+  // V2.64: linha do plantio nos demais gráficos (SVG da tela e canvas do PDF)
   function plantioSvgV260(datas, pl, x0, cw, yT, yB, k){
     k = k || 1; const i = pl ? datas.indexOf(pl) : -1; if(i < 0) return '';
     const x = (x0 + (i + 0.5) * cw).toFixed(2);
@@ -5989,7 +5994,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const porDia = {}; (c.tempo || []).forEach(o => porDia[o.d] = o);
     const n = dias.length, W = 340, x0 = 22, cw = (W - x0 - 4) / n;
     const maxC = Math.max(10, ...(c.tempo || []).map(o => o.chuva || 0));
-    const temRad = false, maxR = 32;   // V2.63: radiação foi para a Luminosidade
+    const temRad = false, maxR = 32;   // V2.64: radiação foi para a Luminosidade
     const yS = 14, hS = 12, yF = 34, hF = 12, yR = 56, hR = temRad ? 34 : 0, yC = temRad ? 100 : 56, hC = 70;
     const passo = n <= 16 ? 1 : n <= 31 ? 2 : n <= 61 ? 4 : 7;   // de quantos em quantos dias vai a data
     let g = '';
@@ -6779,7 +6784,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     else { pdf.save(nomeArquivo); toast('PDF baixado.'); }
   }
   window.__pdfUmaPagina = pdfUmaPagina;
-  // V2.63: "Baixar PDF" da chuva e nuvens com as mesmas páginas inteiras do relatório (gráfico girado; acima de 60 dias, duas páginas)
+  // V2.64: "Baixar PDF" da chuva e nuvens com as mesmas páginas inteiras do relatório (gráfico girado; acima de 60 dias, duas páginas)
   async function pdfPaginasClimaV258(pags, titulo, nomeArquivo){
     if(!window.jspdf) throw new Error('biblioteca de PDF não carregou (reabra o app)');
     const { jsPDF } = window.jspdf, pdf = new jsPDF('p', 'mm', 'a4'), W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
@@ -6802,7 +6807,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   });
   async function climaParaRelatorio(t, c){
       const cv = await renderClimaImagem(t, c, true), r = resumoClima(c);
-      const leg = 'Pluviometria e nebulosidade nos últimos ' + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ').'
+      const leg = 'Pluviometria e nebulosidade ' + (c.manual ? 'em ' : 'nos últimos ') + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ').'
         + (c.tempook ? ' ' + r.cont.nub + ' dias nublados e ' + Math.round(r.chuvaTot) + ' mm de chuva.' : '')
         + (c.s2ok ? ' ' + r.pc.limpa + ' de ' + r.nPass + ' passagens do satélite com imagem limpa' + (r.ult ? ' (última em ' + brDia(r.ult) + ').' : '.') : '');
       const tid = app().ensureTalhao(t.nome);
@@ -6812,7 +6817,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       await cmpChuvaNoTalhaoV258(tid, c, t.nome);
   }
   $('clBtnRel').addEventListener('click', async () => {
-    // V2.63: vai direto para o talhão que está na tela (sem perguntar visão geral)
+    // V2.64: vai direto para o talhão que está na tela (sem perguntar visão geral)
     const tv = talhaoClima(); let alvos = tv && S.clima && S.clima[tv.nome] ? [tv] : [];
     if(!alvos.length) return;
     const modo = 'cada';
@@ -6903,7 +6908,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
       g.font = 'bold ' + Math.round(21 * k) + 'px Arial'; g.fillText('Pluviometria e nebulosidade' + (cont ? ' (continuação)' : ''), mg + 24, mg + Math.round(31 * k));
       g.fillStyle = '#c9d7b0';
-      const sub = 'Talhão ' + nomeTalhao + ' · ' + (cont ? brDia(ds[0]) + ' a ' + brDia(ds[ds.length - 1]) : 'últimos ' + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ')') + (fz ? ' · ' + fz : '') + (partes.length > 1 ? ' · pág. ' + (pi + 1) + ' de ' + partes.length : '');
+      const sub = 'Talhão ' + nomeTalhao + ' · ' + (cont ? brDia(ds[0]) + ' a ' + brDia(ds[ds.length - 1]) : (c.manual ? '' : 'últimos ') + c.dias + ' dias (' + brDia(c.ini) + ' a ' + brDia(c.fim) + ')') + (fz ? ' · ' + fz : '') + (partes.length > 1 ? ' · pág. ' + (pi + 1) + ' de ' + partes.length : '');
       let fs = Math.round(13 * k); g.font = fs + 'px Arial';
       while(g.measureText(sub).width > W - 2 * mg - 48 - fh && fs > 14){ fs--; g.font = fs + 'px Arial'; }
       g.fillText(sub, mg + 24, mg + Math.round(54 * k));
@@ -6982,7 +6987,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     return paginas;
   }
-  // ---------- V2.63: comparar chuva e dias nublados com anos anteriores ----------
+  // ---------- V2.64: comparar chuva e dias nublados com anos anteriores ----------
   const COR_CHUVA_ATUAL = '#3b82c4', CORES_CMP_CHUVA = ['#f2a900', '#2e9e44', '#8e44ad', '#d62728', '#17a2b8', '#8c564b', '#e377c2'];
   function cmpChuvaC(c){ if(!c.cmp) c.cmp = {anos: [+c.ini.slice(0, 4) - 1], ref: {}}; if(!c.cmp.ref) c.cmp.ref = {}; return {ini: c.ini, fim: c.fim, anos: c.cmp.anos}; }
   async function climaArquivoV258(lat, lng, ini, fim){
@@ -7028,7 +7033,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function textoCmpChuvaV258(r){
     const A = r.anos[0], ls = r.anos.slice(1).map(x => x.rot), B = r.nAnos === 1 ? ls[0] : 'a média de ' + ls.slice(0, -1).join(', ') + ' e ' + ls[ls.length - 1];
-    const nd = Math.round((new Date(r.ate + 'T12:00:00') - new Date(r.ini + 'T12:00:00')) / 86400000) + 1;   // V2.63
+    const nd = Math.round((new Date(r.ate + 'T12:00:00') - new Date(r.ini + 'T12:00:00')) / 86400000) + 1;   // V2.64
     let t = `De ${brDia(r.ini)} a ${brDia(r.ate)} (${nd} dias), choveu <b>${Math.round(A.ch)} mm</b> em ${A.rot}`;
     t += r.pct == null ? '.' : Math.abs(r.pct) < 5 ? `, praticamente o mesmo que ${B} (${Math.round(r.mCh)} mm).` : `, <b>${fmt1(Math.abs(r.pct))}% ${r.pct < 0 ? 'menos' : 'mais'}</b> que ${B} (${Math.round(r.mCh)} mm).`;
     t += ` Dias nublados: ${A.nub} em ${A.rot}, contra ${r.nAnos === 1 ? r.anos[1].nub + ' em ' + r.anos[1].rot : fmt1(r.mNub).replace(',0', '') + ' na média'}.`;
@@ -7104,7 +7109,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
     return cv.toDataURL('image/jpeg', 0.9);
   }
-  // V2.63: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
+  // V2.64: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
   async function cmpChuvaNoTalhaoV258(tid, c, nome){
     const tt = app().getTalhoes().find(x => x.id === tid); if(!tt) return false;
     tt.items = tt.items.filter(it => !it.climaCmpPagina);
@@ -7144,7 +7149,30 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(climaSel.has(n) && S.clima && S.clima[n]) climaNome = n;
     renderClima(); });
   $('clTodos').addEventListener('click', () => { const todos = marcadosClima().length === S.talhoes.length; climaSel = new Set(todos ? [] : S.talhoes.map(t => t.nome)); renderClima(); });
-  $('mpClimaPer').addEventListener('click', e => { const b = e.target.closest('[data-dias]'); if(!b) return; climaDias = +b.dataset.dias; document.querySelectorAll('#mpClimaPer [data-dias]').forEach(x => x.classList.toggle('on', x === b)); });
+  $('mpClimaPer').addEventListener('click', e => { const b = e.target.closest('[data-dias]'); if(!b) return; climaDias = +b.dataset.dias; document.querySelectorAll('#mpClimaPer [data-dias]').forEach(x => x.classList.toggle('on', x === b)); manClimaV263(); });
+  // V2.64: período escolhido à mão (De / Até)
+  let climaManIni = '', climaManFim = '';
+  function manClimaV263(){
+    const man = climaDias === 0; $('clDatasMan').classList.toggle('hidden', !man); $('clManInfo').classList.toggle('hidden', !man);
+    if(!man) return;
+    if(!climaManFim){ climaManFim = isoDia(new Date()); climaManIni = isoDia(new Date(Date.now() - 29 * 86400000)); }
+    $('clManIni').value = climaManIni; $('clManFim').value = climaManFim; $('clManIni').max = $('clManFim').max = isoDia(new Date());
+    const v = validaManV263(); $('clManInfo').textContent = v.erro || (v.n + ' dias' + (v.semSat ? ' · passagens do satélite só dos últimos 120 dias' : ''));
+    $('clManInfo').style.color = v.erro ? '#9b1c1c' : '';
+  }
+  function validaManV263(){
+    const hoje = isoDia(new Date());
+    if(!climaManIni || !climaManFim) return {erro: 'Escolha as duas datas.'};
+    if(climaManFim < climaManIni) return {erro: 'A data final precisa ser depois da inicial.'};
+    if(climaManFim > hoje) return {erro: 'A data final não pode ser depois de hoje.'};
+    const n = Math.round((new Date(climaManFim + 'T12:00:00') - new Date(climaManIni + 'T12:00:00')) / 86400000) + 1;
+    if(n > 120) return {erro: 'Período de até 120 dias (escolhido: ' + n + ').'};
+    const atras = Math.round((new Date(hoje + 'T12:00:00') - new Date(climaManIni + 'T12:00:00')) / 86400000) + 1;
+    return {n, atras, semSat: atras > 120};
+  }
+  $('clManIni').addEventListener('change', e => { climaManIni = e.target.value; manClimaV263(); });
+  $('clManFim').addEventListener('change', e => { climaManFim = e.target.value; manClimaV263(); });
+  $('mpBtnClima').addEventListener('click', e => { if(climaDias !== 0) return; const v = validaManV263(); if(v.erro){ e.stopImmediatePropagation(); toast(v.erro, 3500); } }, true);
   $('mpBtnClima').addEventListener('click', async () => {
     const alvos = marcadosClima().map(n => S.talhoes.find(t => t.nome === n)).filter(Boolean);
     if(!alvos.length){ toast('Marque pelo menos um talhão.'); return; }
@@ -7162,11 +7190,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   });
   async function levantarClima(t){
     const hoje = new Date(), ini = new Date(Date.now() - (climaDias - 1) * 86400000);
-    const c = {dias: climaDias, ini: isoDia(ini), fim: isoDia(hoje), quando: new Date().toLocaleDateString('pt-BR')};
+    let c = {dias: climaDias, ini: isoDia(ini), fim: isoDia(hoje), quando: new Date().toLocaleDateString('pt-BR')}, diasSat = climaDias;
+    if(climaDias === 0){ const v = validaManV263(); if(v.erro) return v.erro; c = {dias: v.n, ini: climaManIni, fim: climaManFim, manual: true, quando: c.quando}; diasSat = Math.min(120, v.atras); }
     const {lat, lng} = centroTalhao(t);
-    const [a, b] = await Promise.allSettled([climaOpenMeteo(lat, lng, c.ini, c.fim), nuvensSentinel(t, climaDias)]);
+    const [a, b] = await Promise.allSettled([climaOpenMeteo(lat, lng, c.ini, c.fim), c.manual && validaManV263().semSat && validaManV263().atras - c.dias >= 120 ? Promise.reject(new Error('período mais antigo que os 120 dias do satélite')) : nuvensSentinel(t, diasSat)]);
     if(a.status === 'fulfilled'){ c.tempo = a.value; c.tempook = true; } else c.erroTempo = 'não baixou (' + a.reason.message + ')';
-    if(b.status === 'fulfilled'){ c.s2 = b.value.lista.filter(p => p.d >= c.ini); c.s2ok = true; c.s2NoTalhao = b.value.noTalhao; } else c.erroS2 = 'não baixou (' + b.reason.message + ')';
+    if(b.status === 'fulfilled'){ c.s2 = b.value.lista.filter(p => p.d >= c.ini && p.d <= c.fim); c.s2ok = true; c.s2NoTalhao = b.value.noTalhao; } else c.erroS2 = 'não baixou (' + b.reason.message + ')';
     if(!c.tempook && !c.s2ok) return c.erroTempo;
     if(!S.clima) S.clima = {};
     S.clima[t.nome] = c;
@@ -8038,7 +8067,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpDataTitulo').classList.toggle('rvi', ehRvi);
     seloPlantioV256();
   }
-  // V2.63: cultura, variedade e DAP do talhão selecionado, acima da data da imagem
+  // V2.64: cultura, variedade e DAP do talhão selecionado, acima da data da imagem
   function plantioDoTalhaoV256(nome){
     const chave = String(nome || '').trim().toLowerCase(); if(!chave) return null;
     try{
@@ -8078,13 +8107,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpBtnAjMan').classList.toggle('on', !box.classList.contains('hidden'));
   });
   function renderAjuste(){ renderAjuste0(); ajustarEnviada(); mostrarGuardadas(); }
-  // V2.63: nome curto do talhão (tira o prefixo comum, ex.: "FFL_")
+  // V2.64: nome curto do talhão (tira o prefixo comum, ex.: "FFL_")
   function nomeCurtoV259(n, lst){
     const ns = lst.map(x => String(x.n)); let p = '';
     if(ns.length > 1){ const m = /^([^_\s-]+[_\s-])/.exec(ns[0]); if(m && ns.every(x => x.startsWith(m[1]))) p = m[1]; }
     const r = String(n).slice(p.length); return r.length > 14 ? r.slice(0, 13) + '…' : r;
   }
-  // V2.63: "?" nas imagens guardadas com vários talhões: abre a nuvem de cada talhão
+  // V2.64: "?" nas imagens guardadas com vários talhões: abre a nuvem de cada talhão
   document.addEventListener('click', e => {
     const q = e.target.closest && e.target.closest('.mp-guard-q'); if(!q) return;
     e.preventDefault(); e.stopPropagation();
@@ -8096,7 +8125,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ov.addEventListener('click', ev => { if(ev.target === ov || ev.target.closest('.nuvg-x')) ov.remove(); });
     document.body.appendChild(ov);
   }, true);
-  // V2.63: lixeira nas imagens guardadas no celular
+  // V2.64: lixeira nas imagens guardadas no celular
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.mp-guard-lixo'); if(!b) return;
     e.preventDefault(); e.stopPropagation();
