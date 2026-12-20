@@ -4151,10 +4151,18 @@ document.addEventListener('DOMContentLoaded', function(){
       const pdf = new jsPDF('p','mm','a4'); // todas as páginas em RETRATO
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const usableWidth = pageWidth - margin*2;
-      const footerReserve = 14; // espaço reservado no fim da página pras logos + assinatura
-      const maxBlockHeight = pageHeight - margin*2 - footerReserve;
+      // V2.70: margens para impressão — esquerda e superior 2,5 cm; direita e inferior 1,5 cm
+      const mL = 25, mT = 25, mR = 15, mB = 15;
+      const margin = mL;
+      const usableWidth = pageWidth - mL - mR;
+      const footerReserve = 12; // espaço reservado acima da margem inferior pras logos + assinatura
+      const maxBlockHeight = pageHeight - mT - mB - footerReserve;
+      // página inteira já pronta (clima, comparação): cabe dentro das margens, sem esticar
+      const encaixarPagina = async (url) => {
+        const sz = await tamanhoDaImagem(url), bw = pageWidth - mL - mR, bh = pageHeight - mT - mB - footerReserve;
+        let w = bw, h = w * sz.h / sz.w; if(h > bh){ h = bh; w = h * sz.w / sz.h; }
+        pdf.addImage(url, 'JPEG', mL + (bw - w) / 2, mT, w, h);
+      };
       // Orientação sempre explícita: o jsPDF reaproveita a da última página criada.
       const novaPaginaPaisagem = () => pdf.addPage('a4', 'p'); // mantido o nome, agora também em retrato
       const novaPaginaRetrato = () => pdf.addPage('a4', 'p');
@@ -4165,16 +4173,16 @@ document.addEventListener('DOMContentLoaded', function(){
       let topW = usableWidth, topH = topCanvas.height * topW / topCanvas.width;
       if(topH > maxBlockHeight){ topH = maxBlockHeight; topW = topCanvas.width * topH / topCanvas.height; }
       const topX = margin + (usableWidth - topW) / 2;
-      pdf.addImage(topCanvas.toDataURL('image/jpeg', 0.85), 'JPEG', topX, margin, topW, topH);
+      pdf.addImage(topCanvas.toDataURL('image/jpeg', 0.85), 'JPEG', topX, mT, topW, topH);
 
       // ---- Páginas seguintes: para cada talhão, primeiro o formulário de plantas
       // daninhas preenchido (se houver), depois as fotos/vídeos daquele talhão ----
       // Grade 2x2 da folha A4 retrato (mesma medida em todas as páginas de fotos)
       const gap = 8;
-      const cellW = (pageWidth - margin * 2 - gap) / 2;
-      const cellH = (pageHeight - margin * 2 - footerReserve - gap) / 2;
+      const cellW = (pageWidth - mL - mR - gap) / 2;
+      const cellH = (pageHeight - mT - mB - footerReserve - gap) / 2;
       const desenharNaCelula = (r, col, row) => desenharRegistro(pdf, r.it, r.nome, r.num,
-        margin + col * (cellW + gap), margin + row * (cellH + gap), cellW, cellH, 9, 4);
+        mL + col * (cellW + gap), mT + row * (cellH + gap), cellW, cellH, 9, 4);
 
       for(const block of reportTalhaoBlocks){
         // registros (fotos) deste talhão, com o índice global (numeração do relatório)
@@ -4193,12 +4201,12 @@ document.addEventListener('DOMContentLoaded', function(){
         const el = block.hasDaninhas ? document.getElementById(block.daninhasElId) : null;
         if(el){
           novaPaginaRetrato();
-          const usableW = pageWidth - margin * 2;
+          const usableW = pageWidth - mL - mR;
           const targetPx = Math.round(usableW * (96 / 25.4));
           const canvas = await captureCanvasAtWidth(el, targetPx);
           let w = usableW, h = canvas.height * w / canvas.width;
           if(h > cellH){ h = cellH; w = canvas.width * h / canvas.height; } // resumo longo é reduzido pra caber na metade de cima
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', margin + (usableW - w) / 2, margin, w, h);
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', mL + (usableW - w) / 2, mT, w, h);
           const primeiras = registros.splice(0, 2);
           for(let i = 0; i < primeiras.length; i++) await desenharNaCelula(primeiras[i], i, 1);
           await pausa();
@@ -4210,15 +4218,15 @@ document.addEventListener('DOMContentLoaded', function(){
           if(r.it.paisagem) pdf.addPage('a4', 'l'); else novaPaginaRetrato();
           // só o selo e a imagem, do maior tamanho que couber (a legenda já está dentro da imagem)
           const pgW = pdf.internal.pageSize.getWidth(), pgH = pdf.internal.pageSize.getHeight();
-          const uw = pgW - margin * 2, uh = pgH - margin * 2 - footerReserve - 9;
+          const uw = pgW - mL - mR, uh = pgH - mT - mB - footerReserve - 9;
           const sz = await tamanhoDaImagem(r.it.dataUrl);
           let w = uw, h = w * sz.h / sz.w; if(h > uh){ h = uh; w = h * sz.w / sz.h; }
-          const px = margin + (uw - w) / 2;
-          pdf.addImage(r.it.dataUrl, 'JPEG', px, margin + 9, w, h);
+          const px = mL + (uw - w) / 2;
+          pdf.addImage(r.it.dataUrl, 'JPEG', px, mT + 9, w, h);
           pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8);
           const selo = String(r.num).padStart(2, '0') + ' · ' + (pdfTexto(r.nome) || 'VISÃO GERAL');
-          pdf.setFillColor(38, 54, 52); pdf.roundedRect(px, margin, pdf.getTextWidth(selo) + 5, 6.5, 1.2, 1.2, 'F');
-          pdf.setTextColor(255, 255, 255); pdf.text(selo, px + 2.5, margin + 4.4);
+          pdf.setFillColor(38, 54, 52); pdf.roundedRect(px, mT, pdf.getTextWidth(selo) + 5, 6.5, 1.2, 1.2, 'F');
+          pdf.setTextColor(255, 255, 255); pdf.text(selo, px + 2.5, mT + 4.4);
           await pausa();
         };
         for(const r of outrasInteiras) await desenharInteira(r);   // mapas da visão geral
@@ -4231,9 +4239,9 @@ document.addEventListener('DOMContentLoaded', function(){
         // ---- Nuvem e chuva: página inteira (até 60 dias) ou duas páginas ----
         for(const cr of climaItens){
           const pags = window.__mapa && window.__mapa.paginasClima ? await window.__mapa.paginasClima(cr.it.clima, cr.it.climaTalhao || cr.nome) : [];
-          for(const pg of pags){ novaPaginaRetrato(); pdf.addImage(pg, 'JPEG', 0, 0, pageWidth, pageHeight); await pausa(); }
+          for(const pg of pags){ novaPaginaRetrato(); await encaixarPagina(pg); await pausa(); }
         }
-        for(const cr of cmpChuvaItens){ novaPaginaRetrato(); pdf.addImage(cr.it.dataUrl, 'JPEG', 0, 0, pageWidth, pageHeight); await pausa(); }
+        for(const cr of cmpChuvaItens){ novaPaginaRetrato(); await encaixarPagina(cr.it.dataUrl); await pausa(); }
         for(const r of luzInteiras) await desenharInteira(r);   // luminosidade por último
       }
 
@@ -4242,14 +4250,14 @@ document.addEventListener('DOMContentLoaded', function(){
         const parecerEl = document.getElementById('reportParecer');
         if(parecerEl){
           novaPaginaPaisagem();
-          const rpMargin = 15;
-          const rpUsableWidth = pageWidth - rpMargin * 2;
+          const rpMargin = mL;
+          const rpUsableWidth = pageWidth - mL - mR;
           const targetPx = Math.round(rpUsableWidth * (96 / 25.4));
           const canvas = await captureCanvasAtWidth(parecerEl, targetPx);
           let w = rpUsableWidth, h = canvas.height * w / canvas.width;
           if(h > maxBlockHeight){ h = maxBlockHeight; w = canvas.width * h / canvas.height; }
           const x = rpMargin + (rpUsableWidth - w) / 2;
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', x, margin, w, h);
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', x, mT, w, h);
 
           // Responsável técnico pela recomendação: ancorado no rodapé desta mesma página
           if(reportHasParecerResponsavel){
@@ -4260,7 +4268,7 @@ document.addEventListener('DOMContentLoaded', function(){
               const maxRespH = maxBlockHeight - footerReserve;
               if(rh > maxRespH){ rh = maxRespH; rw = respCanvas.width * rh / respCanvas.height; }
               const rx = rpMargin + (rpUsableWidth - rw) / 2;
-              const ry = (pageHeight - footerReserve) - rh - 4;
+              const ry = (pageHeight - mB - footerReserve) - rh - 4;
               pdf.addImage(respCanvas.toDataURL('image/jpeg', 0.9), 'JPEG', rx, ry, rw, rh);
             }
           }
@@ -4275,11 +4283,11 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.setPage(p);
         const pw = pdf.internal.pageSize.getWidth();    // cada página tem o seu tamanho
         const ph = pdf.internal.pageSize.getHeight();
-        const footerLogoY = ph - footerReserve + 1;
-        pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
+        const footerLogoY = ph - mB - footerLogoH;
+        pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.70', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.70', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -6853,11 +6861,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   async function pdfPaginasClimaV258(pags, titulo, nomeArquivo){
     if(!window.jspdf) throw new Error('biblioteca de PDF não carregou (reabra o app)');
     const { jsPDF } = window.jspdf, pdf = new jsPDF('p', 'mm', 'a4'), W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
+    const mL = 25, mT = 25, mR = 15, mB = 15, bw = W - mL - mR, bh = H - mT - mB - 6;   // V2.70: margens para impressão
     pags.forEach((u, i) => {
       if(i) pdf.addPage();
-      pdf.addImage(u, 'JPEG', 0, 0, W, H);
+      const pr = pdf.getImageProperties(u); let w = bw, h = w * pr.height / pr.width; if(h > bh){ h = bh; w = h * pr.width / pr.height; }
+      pdf.addImage(u, 'JPEG', mL + (bw - w) / 2, mT, w, h);
       pdf.setTextColor(120, 130, 125); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5);
-      pdf.text('monitore. ' + ((window.__cad2 && window.__cad2.versao) || ''), W / 2, H - 6, {align: 'center'});
+      pdf.text('monitore. ' + ((window.__cad2 && window.__cad2.versao) || ''), mL + bw / 2, H - mB - 1, {align: 'center'});
     });
     const blob = pdf.output('blob'), arq = new File([blob], nomeArquivo, {type: 'application/pdf'});
     const res = await window.__partilharV267(arq, titulo); if(res === 'baixado') toast('PDF baixado.');
