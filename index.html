@@ -1909,8 +1909,32 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="report" type="button">Relatório</button>
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
+    <style id="v256-abas">
+      .tabs{justify-content:space-between !important;}
+      .tabs .tab{font-size:var(--fs-aba,10.5px) !important; white-space:nowrap;}
+    </style>
+    <script>
+    (function(){
+      var barra = document.querySelector('.tabs'); if(!barra) return;
+      function ajustarFonteAbas(){
+        if(!barra.clientWidth) return;
+        var lo = 10, hi = 16;
+        for(var i = 0; i < 9; i++){
+          var mid = (lo + hi) / 2;
+          barra.style.setProperty('--fs-aba', mid + 'px');
+          if(barra.scrollWidth <= barra.clientWidth) lo = mid; else hi = mid;
+        }
+        barra.style.setProperty('--fs-aba', (Math.floor(lo * 4) / 4) + 'px');
+      }
+      if(window.ResizeObserver) new ResizeObserver(ajustarFonteAbas).observe(barra);
+      new MutationObserver(ajustarFonteAbas).observe(document.body, {attributes:true, attributeFilter:['class']});
+      window.addEventListener('resize', ajustarFonteAbas);
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarFonteAbas);
+      ajustarFonteAbas();
+    })();
+    </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.55</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.56</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3682,7 +3706,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.55</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.56</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4155,7 +4179,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.55', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.56', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4364,7 +4388,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.55',
+    versao: 'V2.56',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
