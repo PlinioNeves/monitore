@@ -1711,6 +1711,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-selo svg{width:11px !important; height:11px !important;}
   .mp-selo small{font-weight:600; opacity:.85;}
   .mp-selo.hidden{display:none;}
+  .mp-selo-plantio{font-size:10px; line-height:13px; font-weight:700;}
+  #mpMap .leaflet-control-attribution{font-size:7px !important; line-height:9px !important; padding:0 3px !important; background:rgba(255,255,255,.55) !important; color:#555 !important;}
+  #mpMap .leaflet-control-attribution a{color:#555 !important;}
   .mp-fab.hidden{display:none;}
   .cmp-overlay{position:fixed; inset:0; z-index:2000; background:#1f2b29; display:flex; flex-direction:column;}
   .cmp-overlay.hidden{display:none;}
@@ -1934,7 +1937,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.56</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.57</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2084,6 +2087,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
       <div class="mp-hint hidden" id="mpHint">Toque no mapa para marcar o ponto</div>
       <div class="mp-selo hidden" id="mpSelo"></div>
+      <div class="mp-selo mp-selo-plantio hidden" id="mpSeloPlantio"></div>
       <div class="mp-nome-talhao hidden" id="mpNomeTalhao"></div>
       <div class="mp-dist-canto hidden" id="mpDistCanto"></div>
       <div class="mp-prog" id="mpBaixarProg"></div>
@@ -3706,7 +3710,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.56</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.57</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4179,7 +4183,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.56', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.57', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4388,7 +4392,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.56',
+    versao: 'V2.57',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6971,6 +6975,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function iniciarMapa(){
     if(map) return;
     map = L.map('mpMap', {zoomAnimation:false, fadeAnimation:false, attributionControl:true, zoomControl:true, maxZoom:20, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
+    try{ map.attributionControl.setPrefix(false); }catch(_){}
     const Camada = L.TileLayer.extend({
       createTile(coords, done){
         const img = document.createElement('img');
@@ -7765,6 +7770,42 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpTituloTxt').textContent = ehRvi ? 'Imagem ' + CAMADAS[o.camada].curto + ' do talhão' : 'Imagem NDVI do talhão';
     $('mpDataTitulo').textContent = ehRvi ? 'Radar ' + curto : curto;
     $('mpDataTitulo').classList.toggle('rvi', ehRvi);
+    seloPlantioV256();
+  }
+  // V2.57: cultura, variedade e DAP do talhão selecionado, acima da data da imagem
+  function plantioDoTalhaoV256(nome){
+    const chave = String(nome || '').trim().toLowerCase(); if(!chave) return null;
+    try{
+      const link = window.__cadLink;
+      if(link){
+        const D = JSON.parse(localStorage.getItem('monitore2_cadastro') || '{"produtores":[]}');
+        const p = D.produtores.find(x => x.id === link.pid), f = p && p.fazendas.find(x => x.id === link.fid);
+        const t = f && f.talhoes.find(x => String(x.nome).trim().toLowerCase() === chave);
+        if(t) return t.safra || null;
+      }
+    }catch(_){}
+    const c = window.__cadTalhoes && window.__cadTalhoes[chave];
+    return c && c.safra ? c.safra : null;
+  }
+  function seloPlantioV256(){
+    const el = $('mpSeloPlantio'); if(!el) return;
+    const sf = S.sel ? plantioDoTalhaoV256(S.sel) : null;
+    const partes = [];
+    if(sf && sf.cultura) partes.push(String(sf.cultura).toUpperCase());
+    if(sf && sf.variedade) partes.push(String(sf.variedade).toUpperCase());
+    if(sf && /^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '')){
+      const [y, m, d] = sf.plantio.slice(0, 10).split('-').map(Number);
+      const oi = S.ndvi[S.sel], md = oi && /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(oi.data || '');
+      const hoje = new Date();
+      const h0 = md ? Date.UTC(+md[3], +md[2] - 1, +md[1]) : Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+      const dap = Math.round((h0 - Date.UTC(y, m - 1, d)) / 86400000);
+      partes.push(dap >= 0 ? dap + ' DAP' : 'PLANTIO EM ' + (-dap) + ' DIAS');
+    } else if(sf && (sf.cultura || sf.variedade)) partes.push('SEM PLANTIO');
+    el.innerHTML = partes.length ? '🌱 ' + partes.join(' <small>·</small> ') : '';
+    el.classList.toggle('hidden', !partes.length);
+    const selo = $('mpSelo');
+    el.style.bottom = (selo && !selo.classList.contains('hidden') ? selo.offsetHeight : 0) + 'px';
+    el.style.borderRadius = selo && !selo.classList.contains('hidden') ? '0 8px 0 0' : '0 8px 0 0';
   }
   $('mpBtnAjMan').addEventListener('click', () => {
     const box = $('mpAjMan'); box.classList.toggle('hidden');
