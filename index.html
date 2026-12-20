@@ -4226,7 +4226,8 @@ document.addEventListener('DOMContentLoaded', function(){
         }
 
         // V2.72: ordem de cada talhão = 1) imagens de satélite e fotos (4 por página), 2) chuva e nuvens (+ comparação), 3) luminosidade
-        const luzInteiras = inteiras.filter(r => r.it.luzPagina), outrasInteiras = inteiras.filter(r => !r.it.luzPagina);
+        const ordLuz = it => it.luzNuvPagina ? 3 : it.luzCmpPagina ? 2 : 1;
+        const luzInteiras = inteiras.filter(r => r.it.luzPagina).sort((x, y) => ordLuz(x.it) - ordLuz(y.it)), outrasInteiras = inteiras.filter(r => !r.it.luzPagina);
         const desenharInteira = async r => {
           if(r.it.paisagem) pdf.addPage('a4', 'l'); else novaPaginaRetrato();
           // só o selo e a imagem, do maior tamanho que couber (a legenda já está dentro da imagem)
