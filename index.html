@@ -6982,7 +6982,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       }
       textos.forEach(t2 => { quebra(g, t2, dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(18 * k); }); y += Math.round(4 * k); });
       g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
-      quebra(g, 'Passagem limpa = satélite passou e até 20% do talhão estava com nuvem ou sombra. Clima: estimativa diária para o ponto do talhão (nuvem média das 8h às 17h).' + (c.s2ok && !c.s2NoTalhao ? ' Nuvem do satélite medida na cena inteira.' : ''), dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(15 * k); });
+      quebra(g, 'Passagem limpa = satélite passou e até 20% do talhão estava com nuvem ou sombra. Clima: estimativa diária do Open-Meteo (nuvem média das 8h às 17h).' + (c.s2ok && !c.s2NoTalhao ? ' Nuvem do satélite medida na cena inteira.' : ''), dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(15 * k); });
       paginas.push(cv.toDataURL('image/jpeg', 0.9));
     }
     return paginas;
@@ -7051,7 +7051,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       + anosDisp(C).map(y => `<label><input type="checkbox" data-ano="${y}"${sel.has(y) ? ' checked' : ''}>${y}${y === +c.ini.slice(0, 4) - 1 ? ' (ano anterior)' : ''}</label>`).join('');
     const r = cmpChuvaResumoV258(c);
     if(!r){ $('clCRes').innerHTML = ''; $('clCStatus').textContent = 'Usa o mesmo período do levantamento (' + brDia(c.ini) + ' a ' + brDia(c.fim) + '). Precisa de internet.'; return; }
-    $('clCStatus').textContent = 'Comparação de ' + (c.cmp.quando || '');
+    $('clCStatus').textContent = 'Comparação de ' + (c.cmp.quando || '') + ' · anos anteriores: Open-Meteo (reanálise)';
     if(!r.n){ $('clCRes').innerHTML = '<div class="lz-txt">Não há dados nos anos escolhidos para esse período.</div>'; return; }
     const A = r.anos[0], cls = r.pct == null ? '' : r.pct <= -15 ? 'ruim' : r.pct >= 15 ? 'bom' : '';
     $('clCRes').innerHTML = `<div class="lz-num">
@@ -7106,7 +7106,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const txt = textoCmpChuvaV258(r).replace(/<[^>]+>/g, ''); let lin = '';
     txt.split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(19 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y); y += Math.round(30 * k);
     g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
-    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do clima.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
+    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
     return cv.toDataURL('image/jpeg', 0.9);
   }
   // V2.64: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
