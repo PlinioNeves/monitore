@@ -1999,7 +1999,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.79</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.80</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3796,7 +3796,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.79</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.80</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4300,7 +4300,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.79', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.80', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4517,7 +4517,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.79',
+    versao: 'V2.80',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -8241,6 +8241,20 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const c = window.__cadTalhoes && window.__cadTalhoes[chave];
     return c && c.safra ? c.safra : null;
   }
+  // V2.80: texto do selo "CULTURA · VARIEDADE · N DAP" para um talhão, contando até a data da imagem (dd/mm/aaaa)
+  function seloTextoV280(nome, dataImg){
+    const sf = nome ? plantioDoTalhaoV256(nome) : null; if(!sf) return '';
+    const partes = [];
+    if(sf.cultura) partes.push(String(sf.cultura).toUpperCase());
+    if(sf.variedade) partes.push(String(sf.variedade).toUpperCase());
+    if(/^\d{4}-\d{2}-\d{2}/.test(sf.plantio || '')){
+      const [y, m, d] = sf.plantio.slice(0, 10).split('-').map(Number), md = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dataImg || ''), hoje = new Date();
+      const h0 = md ? Date.UTC(+md[3], +md[2] - 1, +md[1]) : Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+      const dap = Math.round((h0 - Date.UTC(y, m - 1, d)) / 86400000);
+      partes.push(dap >= 0 ? dap + ' DAP' : 'PLANTIO EM ' + (-dap) + ' DIAS');
+    } else if(sf.cultura || sf.variedade) partes.push('SEM PLANTIO');
+    return partes.join(' · ');
+  }
   function seloPlantioV256(){
     const el = $('mpSeloPlantio'); if(!el) return;
     const sf = S.sel ? plantioDoTalhaoV256(S.sel) : null;
@@ -8600,6 +8614,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.restore();
     // moldura fina da área do mapa
     ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(pad + .5, topo + .5, largMapa - 1, altMapa - 1);
+    // V2.80: selo da cultura e DAP no canto de baixo à direita, dentro do quadro (não vai nas zonas)
+    const seloTx = s2 && !ehZona(cam) ? seloTextoV280(nomeTalhao, s2.data) : '';
+    if(seloTx){ ctx.save(); ctx.font = 'bold 17px Arial'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      const tw = ctx.measureText(seloTx).width, bx = pad + largMapa - 8, by = topo + altMapa - 22;
+      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(bx - tw - 16, by - 15, tw + 16, 30);
+      ctx.strokeStyle = '#3b7a2a'; ctx.lineWidth = 1.2; ctx.strokeRect(bx - tw - 16 + .5, by - 15 + .5, tw + 15, 29);
+      ctx.fillStyle = '#2f5d22'; ctx.fillText(seloTx, bx - 8, by + 1); ctx.restore(); }
     // título (2 linhas)
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
