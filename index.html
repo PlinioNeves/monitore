@@ -2000,6 +2000,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="cl-ver hidden" id="clVer"><span>Ver resultado de</span><select id="clSelTalhao" class="mp-select"></select></div>
       <div class="mp-small mp-auto-status" id="mpClimaStatus"></div>
       <div id="mpClimaRes"></div>
+      <div id="clCmpBox" class="hidden">
+        <div class="cl-sel-top" style="margin-top:14px"><span>Comparar chuva e dias nublados com o mesmo período de</span></div>
+        <button type="button" class="lz-dd" id="clCDd"><span id="clCDdTxt"></span><b>▾</b></button>
+        <div class="lz-dd-lista hidden" id="clCLista"></div>
+        <button type="button" class="mp-btn" id="clCBtn" style="width:100%; margin-top:8px">Comparar anos</button>
+        <div class="mp-small mp-auto-status" id="clCStatus"></div>
+        <div id="clCRes"></div>
+      </div>
       <div class="mp-row hidden" id="clAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="clBtnImg" style="flex:1;">Baixar imagem</button><button type="button" class="mp-btn" id="clBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="clBtnRel" style="flex:1;">Enviar para o relatório</button></div>
     </div>
     <div class="section mp-sec hidden" id="clVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a pluviometria e a nebulosidade.</p></div>
@@ -5911,7 +5919,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const porDia = {}; (c.tempo || []).forEach(o => porDia[o.d] = o);
     const n = dias.length, W = 340, x0 = 22, cw = (W - x0 - 4) / n;
     const maxC = Math.max(10, ...(c.tempo || []).map(o => o.chuva || 0));
-    const temRad = (c.tempo || []).some(o => o.rad != null), maxR = 32;
+    const temRad = false, maxR = 32;   // V2.58: radiação foi para a Luminosidade
     const yS = 14, hS = 12, yF = 34, hF = 12, yR = 56, hR = temRad ? 34 : 0, yC = temRad ? 100 : 56, hC = 70;
     const passo = n <= 16 ? 1 : n <= 31 ? 2 : n <= 61 ? 4 : 7;   // de quantos em quantos dias vai a data
     let g = '';
@@ -5944,7 +5952,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const T = (c.tempo || []).filter(o => o.nuvem != null), cont = {abe: 0, par: 0, nub: 0};
     T.forEach(o => cont[classeDia(o.nuvem)]++);
     const chuvaTot = (c.tempo || []).reduce((s, o) => s + (o.chuva || 0), 0), diasChuva = (c.tempo || []).filter(o => o.chuva >= 1).length;
-    const TR = (c.tempo || []).filter(o => o.rad != null), radMed = TR.length ? TR.reduce((s, o) => s + o.rad, 0) / TR.length : null, solTot = TR.length ? TR.reduce((s, o) => s + (o.sol || 0), 0) : null;
+    const TR = [], radMed = TR.length ? TR.reduce((s, o) => s + o.rad, 0) / TR.length : null, solTot = TR.length ? TR.reduce((s, o) => s + (o.sol || 0), 0) : null;
     // maior sequência de dias nublados
     let seq = 0, best = 0, bIni = '', bFim = '', cIni = '';
     T.forEach(o => { if(classeDia(o.nuvem) === 'nub'){ if(!seq) cIni = o.d; seq++; if(seq > best){ best = seq; bIni = cIni; bFim = o.d; } } else seq = 0; });
@@ -6045,7 +6053,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('lzRes').innerHTML = `<div class="lz-num">
         <div><b>${Math.round(r.acc)} MJ/m²</b>de luz (PAR) na fase</div>
         <div class="${cls}"><b>${r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%'}</b>em relação à média (${Math.round(r.accH)} MJ/m²)</div>
-        <div><b>${fmt1(r.media)} MJ/m²</b>de PAR por dia, em média</div>
+        <div><b>${fmt1(r.media)} MJ/m²</b>de PAR por dia, em média (radiação solar: ${fmt1(r.media / 0.48)} MJ/m²)</div>
         <div class="${r.baixos >= 5 ? 'ruim' : ''}"><b>${r.baixos} dias</b>de luz baixa${r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : ''}</div></div>
       <div class="lz-graf">${graficoLuz(L)}<div class="lz-leg"><span><i style="background:#f2a900"></i>Luz do dia</span><span><i style="background:#9aa5a2"></i>Dia de luz baixa</span><span><i style="background:#1f3d2b;height:2px;vertical-align:3px"></i>Média histórica</span></div></div>
       <div class="lz-txt">${textoLuz(L, r)}</div>
@@ -6345,7 +6353,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function renderLuzPaisagem(t, L, r){
     const W = 1754, H = 1240, mg = 60, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), D = L.dados;
     cabPaisagem(g, W, mg, 'Luz na fase crítica – ' + rotT(t), (L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''),
-      [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'], [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]],
+      [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'], [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média (radiação solar: ' + fmt1(r.media / 0.48) + ' MJ/m²)'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]],
       i => i === 1 && r.pct != null ? (r.pct <= -5 ? '#c0392b' : r.pct >= 5 ? '#1e8e3e' : null) : null);
     const ds = []; for(let d = L.ini; d <= L.fim; d = isoMais(d, 1)) ds.push(d);
     const por = {}; D.dias.forEach(o => por[o.d] = o.rg);
@@ -6514,7 +6522,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     g.font = '20px Arial'; g.fillStyle = '#4a5a4f';
     g.fillText((L.cultura === 'milho' ? 'Milho' : 'Soja') + ' · ' + LZ_NOME[L.cultura] + ' · ' + brDia(L.ini) + ' a ' + brDia(L.fim) + (L.plantio ? ' · plantio ' + brDia(L.plantio) : ''), W / 2, 90);
     const q = [[Math.round(r.acc) + ' MJ/m²', 'de luz (PAR) na fase'], [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'em relação à média (' + Math.round(r.accH) + ' MJ/m²)'],
-      [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]];
+      [fmt1(r.media) + ' MJ/m²', 'de PAR por dia, em média (radiação solar: ' + fmt1(r.media / 0.48) + ' MJ/m²)'], [r.baixos + ' dias', 'de luz baixa' + (r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : '')]];
     const bw = (W - 2 * pad - 20) / 2, bh = 100;
     q.forEach((v, i) => { const x = pad + (i % 2) * (bw + 20), y = 120 + Math.floor(i / 2) * (bh + 16);
       g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
@@ -6577,6 +6585,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const nRel = marc.filter(n => S.clima && S.clima[n]).length;
     $('clBtnRel').textContent = 'Enviar para o relatório' + (nRel > 1 ? ' (' + nRel + ')' : '');
     const c = S.clima && S.clima[t.nome];
+    renderCmpChuvaV258(c);
     document.querySelectorAll('#mpClimaPer [data-dias]').forEach(b => b.classList.toggle('on', +b.dataset.dias === climaDias));
     $('clAcoes').classList.toggle('hidden', !c);
     if(!c){ $('mpClimaRes').innerHTML = ''; $('mpClimaStatus').textContent = 'Escolha o período e toque em Levantar (precisa de internet; depois fica guardado).'; $('mpClimaStatus').className = 'mp-small mp-auto-status'; return; }
@@ -6587,7 +6596,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpClimaRes').innerHTML =
       `<div class="mp-clima-graf">${graficoClima(c)}
         <div class="mp-clima-leg"><span><i class="b" style="background:${COR_PASS.limpa}"></i>Passagem limpa</span><span><i class="b" style="background:${COR_PASS.parcial}"></i>Parcial</span><span><i class="b" style="background:${COR_PASS.encoberta}"></i>Encoberta</span>
-        <span><i style="background:${COR_DIA.abe}"></i>Céu aberto</span><span><i style="background:${COR_DIA.par}"></i>Parcial</span><span><i style="background:${COR_DIA.nub}"></i>Nublado</span>${(c.tempo || []).some(o => o.rad != null) ? '<span><i style="background:#e8730c"></i>Radiação (MJ/m²)</span>' : ''}<span><i style="background:#3b82c4"></i>Chuva (mm)</span></div></div>
+        <span><i style="background:${COR_DIA.abe}"></i>Céu aberto</span><span><i style="background:${COR_DIA.par}"></i>Parcial</span><span><i style="background:${COR_DIA.nub}"></i>Nublado</span>${false ? '<span><i style="background:#e8730c"></i>Radiação (MJ/m²)</span>' : ''}<span><i style="background:#3b82c4"></i>Chuva (mm)</span></div></div>
       <div class="mp-clima-num">
         <div><b>${c.tempook ? r.cont.nub + ' de ' + r.nDias : '—'}</b>dias nublados (clima)</div>
         <div><b>${c.s2ok ? r.pc.limpa + ' de ' + r.nPass : '—'}</b>passagens limpas no talhão</div>
@@ -6815,7 +6824,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       // gráfico girado
       const gx = mg, gy = mg + fh + Math.round(16 * k), gw = Math.round(450 * k), gh = H - rodape - 12 - gy;
       const topo = Math.round(34 * k), n = ds.length, rh = Math.min(Math.round(30 * k), (gh - topo - 8) / n);
-      const temR = (c.tempo || []).some(o => o.rad != null);
+      const temR = false;
       const xS = gx + 50 * k, xC = gx + 72 * k, wC = 26 * k, xRd = xC + wC + 10 * k, wRd = temR ? 54 * k : 0, xR = temR ? xRd + wRd + 14 * k : xC + wC + 12 * k, wR = gx + gw - xR - 30 * k;
       g.font = Math.round(10 * k) + 'px Arial'; g.textAlign = 'center'; g.fillStyle = '#4a5a4f';
       g.fillText('Sat.', xS + 6 * k, gy + topo - 8 * k); g.fillText('Céu', xC + wC / 2, gy + topo - 8 * k);
@@ -6883,8 +6892,145 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       quebra(g, 'Passagem limpa = satélite passou e até 20% do talhão estava com nuvem ou sombra. Clima: estimativa diária do Open-Meteo (nuvem média das 8h às 17h).' + (c.s2ok && !c.s2NoTalhao ? ' Nuvem do satélite medida na cena inteira.' : ''), dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(15 * k); });
       paginas.push(cv.toDataURL('image/jpeg', 0.9));
     }
+    if(c.cmp && cmpChuvaResumoV258(c)) paginas.push(await paginaCmpChuvaV258(c, nomeTalhao, fz, logo));
     return paginas;
   }
+  // ---------- V2.58: comparar chuva e dias nublados com anos anteriores ----------
+  const COR_CHUVA_ATUAL = '#3b82c4', CORES_CMP_CHUVA = ['#f2a900', '#2e9e44', '#8e44ad', '#d62728', '#17a2b8', '#8c564b', '#e377c2'];
+  function cmpChuvaC(c){ if(!c.cmp) c.cmp = {anos: [+c.ini.slice(0, 4) - 1], ref: {}}; if(!c.cmp.ref) c.cmp.ref = {}; return {ini: c.ini, fim: c.fim, anos: c.cmp.anos}; }
+  async function climaArquivoV258(lat, lng, ini, fim){
+    const u = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + lat.toFixed(4) + '&longitude=' + lng.toFixed(4)
+      + '&start_date=' + ini + '&end_date=' + fim + '&hourly=cloud_cover,precipitation&timezone=America%2FSao_Paulo';
+    const r = await fetch(u);
+    if(!r.ok){ let m = 'clima respondeu ' + r.status; try{ const j = await r.json(); if(j.reason) m = j.reason; }catch(_){} throw new Error(m); }
+    const j = await r.json(), H = j.hourly || {}, dias = {};
+    (H.time || []).forEach((t, i) => {
+      const d = t.slice(0, 10), h = +t.slice(11, 13), o = dias[d] || (dias[d] = {d, nS: 0, nN: 0, ch: 0, cN: 0});
+      const cc = H.cloud_cover ? H.cloud_cover[i] : null, pp = H.precipitation ? H.precipitation[i] : null;
+      if(h >= 8 && h <= 17 && cc != null){ o.nS += cc; o.nN++; }
+      if(pp != null){ o.ch += pp; o.cN++; }
+    });
+    return Object.values(dias).sort((a, b) => a.d < b.d ? -1 : 1).map(o => ({d: o.d, nuvem: o.nN ? Math.round(o.nS / o.nN) : null, chuva: o.cN ? Math.round(o.ch * 10) / 10 : null}));
+  }
+  function cmpChuvaResumoV258(c){
+    if(!c || !c.cmp || !c.cmp.ref || !c.tempook) return null;
+    const C = {ini: c.ini, fim: c.fim, anos: c.cmp.anos}, ds = deslocs(C);
+    if(ds.some(k => !c.cmp.ref[k])) return null;
+    const mapas = ds.map(k => { const m = {}; c.cmp.ref[k].forEach(o => m[o.d] = o); return m; });
+    const dias = (c.tempo || []).filter(o => o.chuva != null).map(o => ({d: o.d, a: o, bs: ds.map((k, j) => mapas[j][anoMais(o.d, k)])})).filter(x => x.bs.every(v => v && v.chuva != null));
+    if(!dias.length) return {n: 0};
+    const stat = sel => { let ch = 0, dc = 0, nub = 0, nn = 0; const acc = []; dias.forEach(x => { const o = sel(x); ch += o.chuva || 0; if(o.chuva >= 1) dc++; if(o.nuvem != null){ nn++; if(classeDia(o.nuvem) === 'nub') nub++; } acc.push(ch); }); return {ch, dc, nub, nn, acc}; };
+    const anos = [Object.assign({rot: anoRot(C, 0), atual: true, cor: COR_CHUVA_ATUAL}, stat(x => x.a))]
+      .concat(ds.map((k, j) => Object.assign({rot: anoRot(C, k), cor: CORES_CMP_CHUVA[j % CORES_CMP_CHUVA.length]}, stat(x => x.bs[j]))));
+    const ant = anos.slice(1), mCh = ant.reduce((s, x) => s + x.ch, 0) / ant.length, mNub = ant.reduce((s, x) => s + x.nub, 0) / ant.length;
+    const pos = anos.slice().sort((x, y) => x.ch - y.ch).findIndex(x => x.atual) + 1;
+    return {n: dias.length, total: (c.tempo || []).length, dias, anos, mCh, mNub, pct: mCh ? (anos[0].ch / mCh - 1) * 100 : null, pos, nAnos: ds.length, ini: dias[0].d, ate: dias[dias.length - 1].d, C};
+  }
+  function graficoCmpChuvaV258(r, W, H, k){
+    k = k || 1; const x0 = 32 * k, y0 = 8 * k, hG = H - 30 * k, n = r.n, cw = (W - x0 - 6 * k) / n;
+    const mxv = Math.max(10, ...r.anos.map(a => a.acc[a.acc.length - 1])), ps = mxv <= 100 ? 20 : mxv <= 250 ? 50 : mxv <= 600 ? 100 : 200, mx = Math.ceil(mxv / ps) * ps;
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" style="display:block">`;
+    for(let v = 0; v <= mx + 1e-9; v += ps){ const y = y0 + hG - hG * v / mx; g += `<line x1="${x0}" y1="${y}" x2="${W - 4 * k}" y2="${y}" stroke="#eef0ec" stroke-width="${k}"/><text x="${x0 - 3 * k}" y="${y + 2.5 * k}" font-size="${6.5 * k}" fill="#7a867d" text-anchor="end">${v}</text>`; }
+    const linha = a => a.acc.map((v, i) => (i ? 'L' : 'M') + (x0 + (i + 0.5) * cw).toFixed(1) + ',' + (y0 + hG - hG * v / mx).toFixed(1)).join('');
+    r.anos.slice(1).forEach(a => g += `<path d="${linha(a)}" fill="none" stroke="${a.cor}" stroke-width="${1.3 * k}" opacity=".9"/>`);
+    g += `<path d="${linha(r.anos[0])}" fill="none" stroke="${COR_CHUVA_ATUAL}" stroke-width="${2.4 * k}"/>`;
+    const pd = passoDatas(n, Math.floor((W - x0) / (34 * k)));
+    idxDatas(n, pd).forEach(i => { const x = x0 + (i + 0.5) * cw; g += `<line x1="${x}" y1="${y0 + hG}" x2="${x}" y2="${y0 + hG + 3 * k}" stroke="#9aa5a2" stroke-width="${k}"/><text x="${x.toFixed(1)}" y="${H - 8 * k}" font-size="${6.5 * k}" fill="#4a5a4f" text-anchor="middle">${curtoDia(r.dias[i].d)}</text>`; });
+    return g + `<text x="${2 * k}" y="${y0 + 3 * k}" font-size="${6.5 * k}" fill="#4a5a4f">mm</text></svg>`;
+  }
+  function textoCmpChuvaV258(r){
+    const A = r.anos[0], ls = r.anos.slice(1).map(x => x.rot), B = r.nAnos === 1 ? ls[0] : 'a média de ' + ls.slice(0, -1).join(', ') + ' e ' + ls[ls.length - 1];
+    let t = `De ${brDia(r.ini)} a ${brDia(r.ate)}, choveu <b>${Math.round(A.ch)} mm</b> em ${A.rot}`;
+    t += r.pct == null ? '.' : Math.abs(r.pct) < 5 ? `, praticamente o mesmo que ${B} (${Math.round(r.mCh)} mm).` : `, <b>${fmt1(Math.abs(r.pct))}% ${r.pct < 0 ? 'menos' : 'mais'}</b> que ${B} (${Math.round(r.mCh)} mm).`;
+    t += ` Dias nublados: ${A.nub} em ${A.rot}, contra ${r.nAnos === 1 ? r.anos[1].nub + ' em ' + r.anos[1].rot : fmt1(r.mNub).replace(',0', '') + ' na média'}.`;
+    if(r.nAnos > 1) t += r.pos === 1 ? ` ${A.rot} foi o período mais seco entre os ${r.nAnos + 1} anos.` : r.pos === r.nAnos + 1 ? ` ${A.rot} foi o período mais chuvoso entre os ${r.nAnos + 1} anos.` : ` Entre os ${r.nAnos + 1} anos, ${A.rot} foi o ${r.pos}º mais seco.`;
+    if(r.n < r.total) t += ` <i>Parcial: ${r.n} de ${r.total} dias têm dado em todos os anos.</i>`;
+    return t;
+  }
+  function renderCmpChuvaV258(c){
+    const box = $('clCmpBox'); if(!box) return;
+    box.classList.toggle('hidden', !(c && c.tempook));
+    if(!c || !c.tempook){ $('clCRes').innerHTML = ''; return; }
+    const C = cmpChuvaC(c), sel = new Set(deslocs(C).map(k => +c.ini.slice(0, 4) + k));
+    $('clCDdTxt').textContent = [...sel].sort((x, y) => y - x).join(', ');
+    $('clCLista').innerHTML = '<div class="lz-dd-todos"><button type="button" data-todos="1">Marcar todos</button><button type="button" data-todos="0">Só o ano anterior</button></div>'
+      + anosDisp(C).map(y => `<label><input type="checkbox" data-ano="${y}"${sel.has(y) ? ' checked' : ''}>${y}${y === +c.ini.slice(0, 4) - 1 ? ' (ano anterior)' : ''}</label>`).join('');
+    const r = cmpChuvaResumoV258(c);
+    if(!r){ $('clCRes').innerHTML = ''; $('clCStatus').textContent = 'Usa o mesmo período do levantamento (' + brDia(c.ini) + ' a ' + brDia(c.fim) + '). Precisa de internet.'; return; }
+    $('clCStatus').textContent = 'Comparação de ' + (c.cmp.quando || '') + ' · anos anteriores: Open-Meteo (reanálise)';
+    if(!r.n){ $('clCRes').innerHTML = '<div class="lz-txt">Não há dados nos anos escolhidos para esse período.</div>'; return; }
+    const A = r.anos[0], cls = r.pct == null ? '' : r.pct <= -15 ? 'ruim' : r.pct >= 15 ? 'bom' : '';
+    $('clCRes').innerHTML = `<div class="lz-num">
+        <div><b>${Math.round(A.ch)} mm</b>de chuva em ${A.rot}</div>
+        <div><b>${Math.round(r.mCh)} mm</b>${r.nAnos === 1 ? 'em ' + r.anos[1].rot : 'média dos ' + r.nAnos + ' anos anteriores'}</div>
+        <div class="${cls}"><b>${r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%'}</b>de chuva em relação ${r.nAnos === 1 ? 'a ' + r.anos[1].rot : 'à média'}</div>
+        <div><b>${A.nub} x ${r.nAnos === 1 ? r.anos[1].nub : fmt1(r.mNub).replace(',0', '')}</b>dias nublados (${A.rot} x ${r.nAnos === 1 ? r.anos[1].rot : 'média'})</div></div>
+      <div class="lz-graf"><div class="mp-small" style="margin:0 0 4px; font-weight:700">Chuva acumulada no período (mm)</div>${graficoCmpChuvaV258(r, 340, 170)}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px">${r.anos.map(a => `<span><i style="background:${a.cor};height:${a.atual ? 4 : 3}px;vertical-align:3px"></i>${a.rot}</span>`).join('')}</div></div>
+      <table class="lz-anos-t"><tr><td><b>Ano</b></td><td class="n">Chuva</td><td class="n">Dias de chuva</td><td class="n">Nublados</td></tr>${r.anos.map(a => `<tr class="${a.atual ? 'atual' : ''}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${a.cor}"></i>${a.rot}</td><td class="n">${Math.round(a.ch)} mm</td><td class="n">${a.dc}</td><td class="n">${a.nub}</td></tr>`).join('')}</table>
+      <div class="lz-txt">${textoCmpChuvaV258(r)}</div>
+      <div class="mp-small" style="margin-top:6px">A comparação entra junto no "Baixar PDF" e no relatório, numa página própria.</div>`;
+  }
+  async function paginaCmpChuvaV258(c, nomeTalhao, fz, logo){
+    const r = cmpChuvaResumoV258(c), W = 1240, H = 1754, k = 1240 / 794, mg = 47;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    const caixa = (x, y, w, h, rr, cor) => { g.fillStyle = cor; g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, rr); else g.rect(x, y, w, h); g.fill(); };
+    const fh = Math.round(70 * k); caixa(mg, mg, W - 2 * mg, fh, 14, '#263634');
+    if(logo){ const lh = fh - 16; g.drawImage(logo, W - mg - lh - 8, mg + 8, lh, lh); }
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = 'bold ' + Math.round(21 * k) + 'px Arial';
+    g.fillText('Chuva e dias nublados: comparação entre anos', mg + 24, mg + Math.round(31 * k));
+    g.fillStyle = '#c9d7b0'; g.font = Math.round(13 * k) + 'px Arial';
+    g.fillText(('Talhão ' + nomeTalhao + ' · ' + brDia(r.ini).slice(0, 5) + ' a ' + brDia(r.ate).slice(0, 5) + ' de cada ano' + (fz ? ' · ' + fz : '')).slice(0, 90), mg + 24, mg + Math.round(54 * k));
+    let y = mg + fh + Math.round(20 * k);
+    const A = r.anos[0], q = [[Math.round(A.ch) + ' mm', 'de chuva em ' + A.rot], [Math.round(r.mCh) + ' mm', r.nAnos === 1 ? 'em ' + r.anos[1].rot : 'média dos ' + r.nAnos + ' anos anteriores'],
+      [r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + fmt1(r.pct) + '%', 'de chuva em relação ' + (r.nAnos === 1 ? 'a ' + r.anos[1].rot : 'à média')], [A.nub + ' x ' + (r.nAnos === 1 ? r.anos[1].nub : fmt1(r.mNub).replace(',0', '')), 'dias nublados (' + A.rot + ' x ' + (r.nAnos === 1 ? r.anos[1].rot : 'média') + ')']];
+    const bw = (W - 2 * mg - 3 * 16) / 4, bh = Math.round(78 * k);
+    q.forEach((v, i) => { const bx = mg + i * (bw + 16); caixa(bx, y, bw, bh, 16, '#f4f6f1'); g.fillStyle = '#1f3d2b'; g.font = 'bold ' + Math.round(22 * k) + 'px Arial'; g.fillText(v[0], bx + 16, y + Math.round(34 * k));
+      g.fillStyle = '#33433a'; g.font = Math.round(11 * k) + 'px Arial'; let lin = '', yy = y + Math.round(54 * k); v[1].split(' ').forEach(p => { if(g.measureText(lin + p).width > bw - 28 && lin){ g.fillText(lin.trim(), bx + 16, yy); yy += Math.round(14 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), bx + 16, yy); });
+    y += bh + Math.round(26 * k);
+    g.fillStyle = '#1f3d2b'; g.font = 'bold ' + Math.round(14 * k) + 'px Arial'; g.fillText('Chuva acumulada no período (mm)', mg, y); y += Math.round(10 * k);
+    const gw = W - 2 * mg, gh = Math.round(gw * 0.5);
+    const svg = graficoCmpChuvaV258(r, 340, 170).replace('width="100%"', 'width="' + gw + '" height="' + gh + '"');
+    const im = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    if(im) g.drawImage(im, mg, y, gw, gh);
+    y += gh + Math.round(14 * k);
+    g.font = Math.round(12 * k) + 'px Arial'; g.textBaseline = 'middle'; let x = mg;
+    r.anos.forEach(a => { g.fillStyle = a.cor; g.fillRect(x, y - (a.atual ? 3 : 2), 30, a.atual ? 6 : 4); g.fillStyle = '#33433a'; g.fillText(a.rot, x + 38, y); x += 38 + g.measureText(a.rot).width + 30; });
+    g.textBaseline = 'alphabetic'; y += Math.round(30 * k);
+    const cols = [mg + 16, mg + gw * 0.42, mg + gw * 0.64, mg + gw * 0.86], lh = Math.round(26 * k);
+    g.font = 'bold ' + Math.round(12 * k) + 'px Arial'; g.fillStyle = '#4a5a4f';
+    ['Ano', 'Chuva', 'Dias de chuva', 'Nublados'].forEach((t2, j) => { g.textAlign = j ? 'right' : 'left'; g.fillText(t2, j ? cols[j] + 60 : cols[j], y); });
+    g.fillStyle = '#a8c256'; g.fillRect(mg, y + 8, gw, 3);
+    r.anos.forEach(a => { y += lh; if(a.atual){ g.fillStyle = '#fff6dc'; g.fillRect(mg, y - lh * 0.7, gw, lh); }
+      g.fillStyle = a.cor; g.fillRect(cols[0], y - 14, 16, 16); g.fillStyle = '#33433a'; g.font = (a.atual ? 'bold ' : '') + Math.round(12 * k) + 'px Arial';
+      [a.rot, Math.round(a.ch) + ' mm', String(a.dc), String(a.nub)].forEach((v, j) => { g.textAlign = j ? 'right' : 'left'; g.fillText(v, j ? cols[j] + 60 : cols[0] + 28, y); }); });
+    g.textAlign = 'left'; y += Math.round(40 * k);
+    g.fillStyle = '#33433a'; g.font = Math.round(13 * k) + 'px Arial';
+    const txt = textoCmpChuvaV258(r).replace(/<[^>]+>/g, ''); let lin = '';
+    txt.split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(19 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y); y += Math.round(30 * k);
+    g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
+    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
+    return cv.toDataURL('image/jpeg', 0.9);
+  }
+  $('clCDd').addEventListener('click', () => $('clCLista').classList.toggle('hidden'));
+  $('clCLista').addEventListener('change', e => { const cb = e.target.closest('[data-ano]'); if(!cb) return; const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
+    const C = cmpChuvaC(c), sel = new Set(deslocs(C).map(k => +c.ini.slice(0, 4) + k)); cb.checked ? sel.add(+cb.dataset.ano) : sel.delete(+cb.dataset.ano);
+    if(!sel.size) sel.add(+c.ini.slice(0, 4) - 1); c.cmp.anos = [...sel]; renderCmpChuvaV258(c); $('clCLista').classList.remove('hidden'); });
+  $('clCLista').addEventListener('click', e => { const b = e.target.closest('[data-todos]'); if(!b) return; const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
+    const C = cmpChuvaC(c); c.cmp.anos = b.dataset.todos === '1' ? anosDisp(C) : [+c.ini.slice(0, 4) - 1]; renderCmpChuvaV258(c); $('clCLista').classList.remove('hidden'); });
+  $('clCBtn').addEventListener('click', async () => {
+    const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
+    $('clCLista').classList.add('hidden');
+    const C = cmpChuvaC(c), ds = deslocs(C).filter(k => !c.cmp.ref[k]), {lat, lng} = centroTalhao(t);
+    processando('Comparando anos...'); await umQuadro();
+    try{
+      const res = await Promise.all(ds.map(k => climaArquivoV258(lat, lng, anoMais(c.ini, k), anoMais(c.fim, k))));
+      ds.forEach((k, j) => c.cmp.ref[k] = res[j]);
+      const dd = new Date(); c.cmp.quando = String(dd.getDate()).padStart(2, '0') + '/' + String(dd.getMonth() + 1).padStart(2, '0') + '/' + dd.getFullYear();
+      fimProcessando(); mudou();
+      renderCmpChuvaV258(c);
+    }catch(err){ fimProcessando(); toast('Não consegui comparar: ' + err.message, 4000); }
+  });
   $('clSelTalhao').addEventListener('change', e => { climaNome = e.target.value; renderClima(); });
   $('clChips').addEventListener('click', e => { const b = e.target.closest('[data-cl]'); if(!b) return;
     if(!climaSel) climaSel = new Set(marcadosClima());
