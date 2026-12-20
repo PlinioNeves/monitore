@@ -1526,6 +1526,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   background:#000; display:flex; align-items:center; justify-content:center;
 }
 #feCanvas{ max-width:100%; max-height:55vh; width:auto; height:auto; display:block; margin:0 auto; touch-action:none; border-radius:8px; }
+#feCanvas.fe-off{ touch-action:pan-y; }
 
 /* ============================================================
    BARRA DE FERRAMENTAS: caneta/linha/círculo, 5 cores, 3 espessuras, desfazer, limpar
@@ -1998,7 +1999,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.76</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.77</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3755,7 +3756,7 @@ document.addEventListener('DOMContentLoaded', function(){
             setParecerData(r.parecer || {});
             if(window.__mapa) window.__mapa.setState(r.mapa);
             document.querySelector('.tab[data-tab="form"]').click();
-            showToast('Visita carregada.');
+            if(!window.__visitaPassadaV277 || !window.__visitaPassadaV277(r, () => document.querySelector('.tab[data-tab="history"]') && document.querySelector('.tab[data-tab="history"]').click())) showToast('Visita carregada.');
             markSaved();
           }
         });
@@ -3795,7 +3796,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.76</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.77</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4299,7 +4300,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.76', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.77', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4485,6 +4486,18 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     loadPresetData(data);
   }
+  // V2.77: visita de um dia que já passou → pergunta antes de deixar editar (uma vez por visita, até fechar o app)
+  function visitaPassadaV277(r, aoCancelar){
+    const d = r && r.f_data; if(!d || d >= hojeLocal()) return false;
+    let ok = []; try{ ok = JSON.parse(sessionStorage.getItem('monitore2_editarPassada') || '[]'); }catch(_){}
+    if(ok.includes(r.id)) return false;
+    const br = d.split('-').reverse().join('/');
+    askConfirm('Esta visita é de ' + br + ' (um dia que já passou). Quer mesmo continuar editando esta visita?', 'Sim, editar',
+      () => { ok.push(r.id); try{ sessionStorage.setItem('monitore2_editarPassada', JSON.stringify(ok)); }catch(_){} showToast('Visita de ' + br + ' aberta para edição.'); },
+      aoCancelar || (() => { cad2.voltarAoCadastro(); }));
+    return true;
+  }
+  window.__visitaPassadaV277 = visitaPassadaV277;
   function abrirRegistroLocal(r){
     currentId = r.id; window.__cadLink = r.cad || null; window.__cad2 && window.__cad2.carregarTalhoes(r.cad);
     setFormData(r);
@@ -4504,7 +4517,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.76',
+    versao: 'V2.77',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -4559,7 +4572,7 @@ document.addEventListener('DOMContentLoaded', function(){
       abrirRegistroLocal(r);
       cad2.esconder();
       document.querySelector('.tab[data-tab="form"]').click();
-      showToast('Visita carregada.');
+      if(!visitaPassadaV277(r)) showToast('Visita carregada.');
     },
     // salva/compartilha um arquivo do cadastro (backup de clientes) pela janela principal
     async salvarArquivo(texto, nome, titulo){
@@ -4780,11 +4793,12 @@ PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04
     <div class="fe-body">
       <div class="fe-preview" id="fePreview"></div>
       <div class="fe-textobar" id="feTextoBar"><input type="text" id="feTextoInput" maxlength="60" placeholder="Digite o texto" autocomplete="off"><button type="button" id="feTextoOk">OK</button><button type="button" id="feTextoX" aria-label="Apagar este texto" title="Apagar este texto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></div>
+      <p class="fe-textodica" id="feOffDica">Marcação desligada. Toque numa ferramenta (caneta, linha, círculo ou texto) para marcar; toque nela de novo para desligar.</p>
       <p class="fe-textodica" id="feTextoDica">Toque na foto onde quer escrever, ou num texto para editar.</p>
       <p class="fe-textodica" id="feTextoDica2">Arraste para mover · dois dedos aumentam ou diminuem · toque num texto para editar ou apagar.</p>
       <div class="fe-toolbar" id="feToolbar" style="display:none;">
         <div class="fe-tools" id="feFerramentas">
-          <button type="button" data-ferramenta="caneta" class="ativo" title="Caneta livre">
+          <button type="button" data-ferramenta="caneta" title="Caneta livre">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </button>
           <button type="button" data-ferramenta="linha" title="Linha reta">
@@ -4849,7 +4863,7 @@ PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04
   let aoSalvarEdicao = null;       // quando está editando uma foto já salva: o que fazer ao salvar
   let historico = [];              // pilha para "Desfazer"
   let snapshot = null;             // estado do canvas quando o traço começou (pré-visualiza linha/círculo)
-  let cor = '#3DB800', espessura = 6, ferramenta = 'caneta';
+  let cor = '#3DB800', espessura = 6, ferramenta = null;
   let desenhando = false;
   let ultimoX = 0, ultimoY = 0, inicioX = 0, inicioY = 0;
 
@@ -4943,6 +4957,7 @@ PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04
       base.src = baseUrl;
     }
     $('feToolbar').style.display = 'flex';
+    estadoFerramentaV277(null);   // V2.77: abre com a marcação desligada (toque sem querer não risca)
 
     // posição do dedo/mouse convertida para o tamanho real da imagem
     function posicao(ev){
@@ -4950,7 +4965,7 @@ PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04
       return { x: (ev.clientX - r.left) * (canvas.width / r.width), y: (ev.clientY - r.top) * (canvas.height / r.height) };
     }
     canvas.addEventListener('pointerdown', (ev) => {
-      if (!imagemOriginal) return;
+      if (!imagemOriginal || !ferramenta) return;
       ev.preventDefault();
       if (ferramenta === 'texto'){
         const p = posicao(ev);
@@ -5108,9 +5123,15 @@ PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04
   $('feFerramentas').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     fecharTexto();
-    ferramenta = b.dataset.ferramenta; marcarAtivo('#feFerramentas button', b);
-    $('feTextoDica').classList.toggle('show', ferramenta === 'texto');
+    estadoFerramentaV277(ferramenta === b.dataset.ferramenta ? null : b.dataset.ferramenta);   // V2.77: tocar de novo desliga
   });
+  function estadoFerramentaV277(f){
+    ferramenta = f;
+    document.querySelectorAll('#feFerramentas button').forEach(x => x.classList.toggle('ativo', !!f && x.dataset.ferramenta === f));
+    $('feTextoDica').classList.toggle('show', f === 'texto');
+    $('feOffDica').classList.toggle('show', !f);
+    const cv = document.getElementById('feCanvas'); if(cv) cv.classList.toggle('fe-off', !f);
+  }
   $('feCores').addEventListener('click', (e) => {
     const b = e.target.closest('.fe-swatch'); if (!b) return;
     cor = b.dataset.cor; marcarAtivo('#feCores .fe-swatch', b);
@@ -6796,7 +6817,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${c.tempook ? r.cont.nub + ' de ' + r.nDias : '—'}</b>dias nublados (clima)</div>
         <div><b>${c.s2ok ? r.pc.limpa + ' de ' + r.nPass : '—'}</b>passagens limpas no talhão</div>
         <div><b>${c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—'}</b>de chuva em ${c.tempook ? r.diasChuva : '—'} dias</div>
-        <div><b>${c.s2ok ? (r.ult ? r.desde + ' dias' : 'nenhuma') : '—'}</b>${r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período'}</div>
+        <div><b>${c.s2ok ? (r.ult ? r.desde + (r.desde === 1 ? ' dia' : ' dias') : 'nenhuma') : '—'}</b>${r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período'}</div>
         ${r.radMed != null ? `<div><b>${r.radMed.toFixed(1).replace('.', ',')} MJ/m²</b>radiação solar média por dia</div><div><b>${Math.round(r.solTot)} h</b>de sol no período (${(r.solTot / r.nDias).toFixed(1).replace('.', ',')} h/dia)</div>` : ''}
       </div>
       ${c.s2ok && (c.s2 || []).length ? `<details class="cl-pass"><summary class="cl-pass-t">Passagens do satélite (${(c.s2 || []).length})<span class="cl-pass-seta">▾</span></summary><div class="cl-pass-l">${(c.s2 || []).slice().sort((a, b) => a.d < b.d ? -1 : 1).map(p => `<span class="cl-p ${classePass(p.nuvem)}"><i style="background:${COR_PASS[classePass(p.nuvem)]}"></i>${curtoDia(p.d)}${p.nuvem != null ? ' · ' + p.nuvem + '%' : ''}</span>`).join('')}</div><div class="cl-pass-a">% = nuvem ou sombra dentro do talhão naquela passagem</div></details>` : ''}
@@ -6831,7 +6852,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     y += 80;
     // quadros
     const q = [[c.tempook ? r.cont.nub + ' de ' + r.nDias : '—', 'dias nublados (clima)'], [c.s2ok ? r.pc.limpa + ' de ' + r.nPass : '—', 'passagens limpas no talhão'],
-      [c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—', 'de chuva em ' + (c.tempook ? r.diasChuva : '—') + ' dias'], [c.s2ok ? (r.ult ? r.desde + ' dias' : 'nenhuma') : '—', r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período']];
+      [c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—', 'de chuva em ' + (c.tempook ? r.diasChuva : '—') + ' dias'], [c.s2ok ? (r.ult ? r.desde + (r.desde === 1 ? ' dia' : ' dias') : 'nenhuma') : '—', r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período']];
     if(r.radMed != null) q.push([r.radMed.toFixed(1).replace('.', ',') + ' MJ/m²', 'radiação solar média por dia'], [Math.round(r.solTot) + ' h', 'de sol no período (' + (r.solTot / r.nDias).toFixed(1).replace('.', ',') + ' h/dia)']);
     const bw = (W - 2 * pad - 30) / 2, bh = 170;
     q.forEach((v, i) => {
@@ -7053,7 +7074,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       g.textBaseline = 'alphabetic';
       if(!cont){
         const q = [[c.tempook ? r.cont.nub + ' de ' + r.nDias : '—', 'dias nublados (clima)'], [c.s2ok ? r.pc.limpa + ' de ' + r.nPass : '—', 'passagens limpas no talhão'],
-          [c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—', 'de chuva em ' + (c.tempook ? r.diasChuva : '—') + ' dias'], [c.s2ok ? (r.ult ? r.desde + ' dias' : 'nenhuma') : '—', r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período']];
+          [c.tempook ? Math.round(r.chuvaTot) + ' mm' : '—', 'de chuva em ' + (c.tempook ? r.diasChuva : '—') + ' dias'], [c.s2ok ? (r.ult ? r.desde + (r.desde === 1 ? ' dia' : ' dias') : 'nenhuma') : '—', r.ult ? 'desde a última imagem limpa (' + brDia(r.ult) + ')' : 'imagem limpa no período']];
         if(r.radMed != null) q.push([r.radMed.toFixed(1).replace('.', ',') + ' MJ/m²', 'radiação solar média por dia'], [Math.round(r.solTot) + ' h', 'de sol no período (' + (r.solTot / r.nDias).toFixed(1).replace('.', ',') + ' h/dia)']);
         q.forEach(v => {
           g.font = Math.round(12 * k) + 'px Arial'; const ls = quebra(g, v[1], dw - 36);
