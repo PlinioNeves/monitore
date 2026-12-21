@@ -4259,8 +4259,10 @@ document.addEventListener('DOMContentLoaded', function(){
           pdf.setTextColor(255, 255, 255); pdf.text(selo, px + 2.5, y + 4.4);
         };
         let filaVg = mapasVgV282.slice();
-        if(filaVg.length && sobraPrimeiraV282 && fimUtilV282 - sobraPrimeiraV282.y >= 70){
-          await meiaV282(filaVg.shift(), sobraPrimeiraV282.y, fimUtilV282 - sobraPrimeiraV282.y); await pausa();
+        if(filaVg.length && sobraPrimeiraV282){
+          // na folha do resumo: um mapa só, do mesmo tamanho das outras folhas, na metade de baixo (o resumo fica com a de cima)
+          const meiaH1 = (fimUtilV282 - mT - gap) / 2, yBaixo = mT + meiaH1 + gap;
+          if(sobraPrimeiraV282.y <= yBaixo){ await meiaV282(filaVg.shift(), yBaixo, meiaH1); await pausa(); }
         }
         while(filaVg.length){
           novaPaginaRetrato();
