@@ -1336,8 +1336,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* aba Visita: botões flutuando sobre a página (sem a faixa branca) */
   #bottombarForm{background:transparent; border-top:none; pointer-events:none;}
   #bottombarForm > *{pointer-events:auto;}
+  /* V2.84: faixa clara atrás dos botões redondos, para não ficarem por cima do "TALHÕES" e do "+ Novo talhão" */
+  #bottombarForm{background:linear-gradient(to bottom, rgba(240,242,240,0) 0, rgba(240,242,240,.96) 14px, var(--bg) 22px); padding-top:16px;}
   #bottombarForm .bar-icon{width:48px; height:48px; flex:0 0 48px; box-shadow:0 3px 10px rgba(0,0,0,.28);}
-  #screen-form{padding-bottom:76px;}
+  #screen-form{padding-bottom:96px;}   /* V2.84: mais espaço no fim, acima dos botões */
   #screen-talhoes{padding-bottom:84px;}
   .talhoes-resumo{font-size:13px; color:#555; margin:4px 2px 14px; cursor:pointer;}
   .talhoes-resumo b{color:var(--teal);}
@@ -1999,7 +2001,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.83</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.84</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3796,7 +3798,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.83</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.84</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4332,7 +4334,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.83', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.84', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4549,7 +4551,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.83',
+    versao: 'V2.84',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
