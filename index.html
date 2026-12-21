@@ -8677,16 +8677,20 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     if(s2 && ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas){
       const Z = s2.camadas[cam].zonas; let x = pad;
-      for(let j = Z.niveis - 1; j >= 0; j--){
-        ctx.font = 'bold 22px Arial'; const wn = ctx.measureText(NOME_Z[Z.niveis][j]).width;
-        const ha = Z.ha[j].toFixed(1).replace('.', ',') + ' ha'; ctx.font = '20px Arial'; const wh = ctx.measureText(ha).width;
-        const w = 36 + wn + 7 + wh + 26;
-        if(x > pad && x + w > pad + largMapa){ x = pad; ly += 40; }
-        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(x, ly - 14, 28, 28); ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(x + .5, ly - 13.5, 27, 27);
-        ctx.fillStyle = '#222'; ctx.font = 'bold 22px Arial'; ctx.fillText(NOME_Z[Z.niveis][j], x + 36, ly + 1);
-        ctx.fillStyle = '#555'; ctx.font = '20px Arial'; ctx.fillText(ha, x + 36 + wn + 7, ly + 1);
-        x += w;
-      }
+      // V2.82: legenda das zonas sempre numa linha só (diminui a letra só se não couber)
+      const itensZ = []; for(let j = Z.niveis - 1; j >= 0; j--) itensZ.push(j);
+      const larguraZ = f => { let t = 0; itensZ.forEach((j, i) => { ctx.font = 'bold ' + f + 'px Arial'; const wn = ctx.measureText(NOME_Z[Z.niveis][j]).width;
+        ctx.font = (f - 2) + 'px Arial'; const wh = ctx.measureText(Z.ha[j].toFixed(1).replace('.', ',') + ' ha').width; t += f * 1.25 + 8 + wn + 6 + wh + (i < itensZ.length - 1 ? f : 0); }); return t; };
+      let fz = 22; while(fz > 12 && larguraZ(fz) > largMapa) fz--;
+      const qz = Math.round(fz * 1.25);
+      itensZ.forEach(j => {
+        ctx.font = 'bold ' + fz + 'px Arial'; const wn = ctx.measureText(NOME_Z[Z.niveis][j]).width;
+        const ha = Z.ha[j].toFixed(1).replace('.', ',') + ' ha'; ctx.font = (fz - 2) + 'px Arial'; const wh = ctx.measureText(ha).width;
+        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(x, ly - qz / 2, qz, qz); ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(x + .5, ly - qz / 2 + .5, qz - 1, qz - 1);
+        ctx.fillStyle = '#222'; ctx.font = 'bold ' + fz + 'px Arial'; ctx.fillText(NOME_Z[Z.niveis][j], x + qz + 8, ly + 1);
+        ctx.fillStyle = '#555'; ctx.font = (fz - 2) + 'px Arial'; ctx.fillText(ha, x + qz + 8 + wn + 6, ly + 1);
+        x += qz + 8 + wn + 6 + wh + fz;
+      });
       ly += 36;
     } else if(s2 && !fc){
       const bw = 560, bh = 20, bx = pad, by = ly - 10;
