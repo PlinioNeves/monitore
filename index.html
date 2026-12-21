@@ -1470,6 +1470,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .editor-rico ul{ margin:0; padding-left:20px; }
   /* neste projeto o Resumo da área é maior (pedido anterior) */
   .dw-resumo-text.editor-rico{ min-height:45vh; }
+  /* V2.85: ficha do IQA */
+  .iqa-box{border:1.5px solid var(--border); border-radius:10px; overflow:hidden; margin:0 0 12px; background:#fff;}
+  .iqa-h{background:var(--dark); color:#fff; font-weight:800; font-size:12px; letter-spacing:.03em; text-transform:uppercase; padding:9px 12px; display:flex; justify-content:space-between; align-items:center;}
+  .iqa-h button{background:none; border:none; color:#fff; font-size:16px; cursor:pointer; padding:0 2px;}
+  .iqa-leg{display:flex; gap:3px; padding:8px; font-size:9px; font-weight:700; white-space:nowrap; border-bottom:1px solid #e3e6e3;}
+  .iqa-leg span{flex:1; text-align:center; padding:3px 2px; border-radius:4px;}
+  .iqa-c0{background:#c62828 !important; color:#fff !important; border-color:#c62828 !important;}
+  .iqa-c3{background:#d9845a !important; color:#fff !important; border-color:#d9845a !important;}
+  .iqa-c5{background:#e6c92c !important; color:#333 !important; border-color:#e6c92c !important;}
+  .iqa-c7{background:#7fb26b !important; color:#fff !important; border-color:#7fb26b !important;}
+  .iqa-c10{background:#1f7a33 !important; color:#fff !important; border-color:#1f7a33 !important;}
+  .iqa-pt{border:1.5px solid var(--dark); border-radius:10px; margin:10px 8px; overflow:hidden; background:#fff;}
+  .iqa-pth{display:flex; align-items:center; gap:8px; background:var(--dark); color:#fff; padding:6px 6px 6px 10px; font-weight:800; font-size:12px; letter-spacing:.03em; text-transform:uppercase; cursor:pointer;}
+  .iqa-bol{width:22px; height:22px; border-radius:50%; border:2px solid #fff; color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .iqa-seta{width:34px; height:34px; border-radius:8px; border:1px solid var(--border); background:var(--field-bg); color:var(--dark); display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; flex-shrink:0;}
+  .iqa-seta.ab{background:var(--dark); color:#fff; border-color:#5d6b69;}
+  .iqa-ptb{padding:6px 10px 10px;}
+  .iqa-it{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:#333; padding:3px 0;}
+  .iqa-q{width:44px !important; height:34px; cursor:pointer; font-family:inherit; color:#333; border:1.5px solid #c9cec9; border-radius:6px; text-align:center; font-weight:800; font-size:15px; background:#fafafa; padding:0 !important; flex-shrink:0;}
+  .iqa-sn{display:flex; gap:4px;}
+  .iqa-sn button, .iqa-ter button{border:1.5px solid #c9cec9; border-radius:6px; background:#fff; color:#333; font-weight:700; font-size:12px; padding:5px 10px; cursor:pointer; font-family:inherit;}
+  .iqa-sn button.on, .iqa-ter button.on{background:var(--dark); color:#fff; border-color:var(--dark);}
+  .iqa-sub{font-size:10px; color:#777; font-weight:700; text-transform:uppercase; margin-top:6px;}
+  .iqa-ter{display:flex; gap:4px; margin:4px 0;}
+  .iqa-ter button{flex:1;}
+  .iqa-nut, .iqa-obs{width:100%; box-sizing:border-box; border:1.5px solid #c9cec9; border-radius:6px; padding:7px; font-size:13px; font-family:inherit; margin-top:4px; background:#fafafa;}
+  .iqa-obs{min-height:44px; resize:vertical;}
+  .iqa-rm{margin-top:8px; background:none; border:1px solid var(--danger); color:var(--danger); border-radius:8px; font-size:10px; font-weight:700; text-transform:uppercase; padding:6px 10px; cursor:pointer;}
+  .iqa-add{display:block; width:calc(100% - 16px); margin:4px 8px 10px; background:#fff; border:1.5px dashed var(--dark); border-radius:20px; padding:8px; font-weight:800; font-size:11px; color:var(--dark); letter-spacing:.03em; text-transform:uppercase; cursor:pointer; font-family:inherit;}
+
 
   /* ============================================================
      4) BARRA FLUTUANTE DE FORMATAÇÃO (aparece acima do teclado)
@@ -3278,12 +3308,119 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="dw-resumo" style="margin-top:0; padding-top:0; border-top:none;">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
           <label style="display:inline-block; background:var(--green); border:1.5px solid var(--green); color:var(--dark); font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px;">Resumo da área</label>
-          <button type="button" class="btn-iqa-v285" data-iqa-v285 style="background:var(--dark); border:1.5px solid var(--dark); color:#fff; font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px; cursor:pointer; font-family:inherit;">+ IQA</button>
+          <button type="button" class="btn-iqa-v285" data-iqa-btn="${t.id}" style="background:var(--dark); border:1.5px solid var(--dark); color:#fff; font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px; cursor:pointer; font-family:inherit;">${t.iqa && t.iqa.on ? '− IQA' : '+ IQA'}</button>
           </div>
+          <div data-iqa-box="${t.id}">${iqaHtmlV285(t)}</div>
           <div class="dw-resumo-text editor-rico" data-dw-resumo data-editor-rico contenteditable="true" data-placeholder="Escreva um resumo da área...">${d.resumo || ''}</div>
         </div>
       </div>`;
   }
+
+  // ---- V2.85: ficha do IQA (Índice de Qualidade Agronômica) dentro do talhão ----
+  const IQA_ITENS_V285 = ['Distrib. de sólidos','Dessecações','Estabelecimento inicial','Pragas e doenças de solo','Nodulação','Pós-emergente','Compactação','Nematoides','Doenças','Insetos praga'];
+  const IQA_NOTAS_V285 = ['0','3','5','7','10'];
+  function iqaEscV285(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function iqaDadosV285(t){
+    if(!t.iqa) t.iqa = {on:false, aberto:null, extra:[], dados:{}};
+    if(!t.iqa.extra) t.iqa.extra = [];
+    if(!t.iqa.dados) t.iqa.dados = {};
+    return t.iqa;
+  }
+  // pontos da ficha: os da visita guiada (aba Satélite) + os criados aqui pelo GPS; sem nenhum, "Talhão inteiro"
+  function iqaPontosV285(t){
+    const q = iqaDadosV285(t), nm = String(t.nome || '').trim().toLowerCase();
+    let guia = [];
+    try{ if(window.__mapa && nm) guia = (window.__mapa.getState().pontos || []).filter(p => String(p.talhao || '').trim().toLowerCase() === nm).sort((a, b) => (a.num || 0) - (b.num || 0)); }catch(_){}
+    const lista = guia.map(p => ({key: p.id, titulo: 'Ponto ' + p.num, num: p.num, cor: p.tipo === 'ref' ? '#1b6b2e' : '#b71c1c'}));
+    let n = lista.reduce((m, p) => Math.max(m, p.num || 0), 0);
+    q.extra.forEach(e => { lista.push({key: e.id, titulo: 'Ponto ' + (++n) + ' (GPS)', num: n, cor: '#5d6b69'}); });
+    const temTodo = q.dados.__todo__ && iqaTemDadoV285(q.dados.__todo__);
+    if(!lista.length || temTodo) lista.unshift({key: '__todo__', titulo: 'Talhão inteiro', num: null, cor: null});
+    return lista;
+  }
+  function iqaTemDadoV285(d){ return !!d && (Object.keys(d.n || {}).length || d.def || d.col || d.nut || d.obs || (d.terc && d.terc.length)); }
+  function iqaCorV285(n){ return n === '' || n == null ? '' : ' iqa-c' + n; }
+  function iqaHtmlV285(t){
+    const q = iqaDadosV285(t);
+    if(!q.on) return '';
+    const pts = iqaPontosV285(t);
+    if(!pts.some(p => p.key === q.aberto)) q.aberto = pts[0] ? pts[0].key : null;
+    const seta = (aberto) => aberto
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg);"><path d="M6 9l6 6 6-6"/></svg>';
+    const sn = (campo, val, k) => `<div class="iqa-sn"><button type="button" class="${val === 'S' ? 'on' : ''}" data-iqa-sn="${campo}" data-iqa-v="S" data-iqa-k="${k}">S</button><button type="button" class="${val === 'N' ? 'on' : ''}" data-iqa-sn="${campo}" data-iqa-v="N" data-iqa-k="${k}">N</button></div>`;
+    const cards = pts.map(p => {
+      const ab = q.aberto === p.key, d = q.dados[p.key] || {};
+      const bol = p.num != null ? `<span class="iqa-bol" style="background:${p.cor}">${p.num}</span>` : '';
+      const tit = p.titulo;
+      let h = `<div class="iqa-pt"><div class="iqa-pth" data-iqa-abrir="${p.key}">${bol}<span class="iqa-ptn">${iqaEscV285(tit)}</span><span style="flex:1"></span><button type="button" class="iqa-seta${ab ? ' ab' : ''}" aria-label="${ab ? 'Fechar ponto' : 'Abrir ponto'}">${seta(ab)}</button></div>`;
+      if(ab){
+        h += '<div class="iqa-ptb">';
+        IQA_ITENS_V285.forEach((nome, i) => { const v = (d.n || {})[i]; h += `<div class="iqa-it"><span>${nome}</span><button type="button" class="iqa-q${iqaCorV285(v)}" data-iqa-nota="${i}" data-iqa-k="${p.key}">${v == null ? '' : v}</button></div>`; });
+        h += `<div class="iqa-it"><span>Defic. nutricional</span>${sn('def', d.def, p.key)}</div>`;
+        if(d.def === 'S'){
+          const tc = d.terc || [];
+          h += `<div class="iqa-sub">Terço da planta (pode marcar mais de um)</div><div class="iqa-ter">${['Inferior','Médio','Superior'].map(x => `<button type="button" class="${tc.includes(x) ? 'on' : ''}" data-iqa-ter="${x}" data-iqa-k="${p.key}">${x}</button>`).join('')}</div>`
+             + `<input class="iqa-nut" placeholder="Qual nutriente?" value="${iqaEscV285(d.nut || '')}" data-iqa-campo="nut" data-iqa-k="${p.key}">`;
+        }
+        h += `<div class="iqa-it" style="margin-top:6px"><span>Coletou?</span>${sn('col', d.col, p.key)}</div>`;
+        h += `<textarea class="iqa-obs" placeholder="Observações..." data-iqa-campo="obs" data-iqa-k="${p.key}">${iqaEscV285(d.obs || '')}</textarea>`;
+        if(p.key.indexOf('iqx_') === 0) h += `<button type="button" class="iqa-rm" data-iqa-rm="${p.key}">Remover este ponto</button>`;
+        h += '</div>';
+      }
+      return h + '</div>';
+    }).join('');
+    return `<div class="iqa-box"><div class="iqa-h">Índice de Qualidade Agronômica<button type="button" data-iqa-fechar aria-label="Fechar">✕</button></div>
+      <div class="iqa-leg"><span class="iqa-c0">0 Crítico</span><span class="iqa-c3">3 Regular</span><span class="iqa-c5">5 Razoável</span><span class="iqa-c7">7 Bom</span><span class="iqa-c10">10 Excelente</span></div>
+      ${cards}<button type="button" class="iqa-add" data-iqa-add>+ Ponto (GPS)</button></div>`;
+  }
+  function iqaTalhaoV285(el){ const c = el.closest('[data-talhao-card]'); return c ? talhoes.find(x => x.id === c.dataset.talhaoCard) : null; }
+  function iqaRedesenharV285(t){
+    const box = document.querySelector(`[data-iqa-box="${t.id}"]`); if(box) box.innerHTML = iqaHtmlV285(t);
+    const b = document.querySelector(`[data-iqa-btn="${t.id}"]`); if(b) b.textContent = t.iqa && t.iqa.on ? '− IQA' : '+ IQA';
+  }
+  function iqaPontoDadosV285(t, k){ const q = iqaDadosV285(t); return q.dados[k] || (q.dados[k] = {}); }
+  document.addEventListener('click', e => {
+    const nq = e.target.closest('[data-iqa-nota]');
+    if(nq){   // cada toque passa para a próxima nota: vazio → 0 → 3 → 5 → 7 → 10 → vazio
+      const tq = iqaTalhaoV285(nq); if(!tq) return;
+      const d = iqaPontoDadosV285(tq, nq.dataset.iqaK); d.n = d.n || {};
+      const atual = d.n[nq.dataset.iqaNota], i = atual == null ? -1 : IQA_NOTAS_V285.indexOf(String(atual));
+      const prox = IQA_NOTAS_V285[i + 1];
+      if(prox == null) delete d.n[nq.dataset.iqaNota]; else d.n[nq.dataset.iqaNota] = prox;
+      nq.textContent = prox == null ? '' : prox;
+      nq.className = 'iqa-q' + iqaCorV285(prox == null ? '' : prox);
+      markDirty(); return;
+    }
+    const el = e.target.closest('[data-iqa-btn],[data-iqa-fechar],[data-iqa-abrir],[data-iqa-sn],[data-iqa-ter],[data-iqa-add],[data-iqa-rm]');
+    if(!el) return;
+    const t = iqaTalhaoV285(el); if(!t) return;
+    const q = iqaDadosV285(t);
+    if(el.matches('[data-iqa-btn]')) q.on = !q.on;
+    else if(el.matches('[data-iqa-fechar]')) q.on = false;
+    else if(el.matches('[data-iqa-abrir]')) q.aberto = q.aberto === el.dataset.iqaAbrir ? '__nenhum__' : el.dataset.iqaAbrir;
+    else if(el.matches('[data-iqa-sn]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK), c = el.dataset.iqaSn; d[c] = d[c] === el.dataset.iqaV ? '' : el.dataset.iqaV; }
+    else if(el.matches('[data-iqa-ter]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK); d.terc = d.terc || []; const x = el.dataset.iqaTer; d.terc = d.terc.includes(x) ? d.terc.filter(y => y !== x) : d.terc.concat(x); }
+    else if(el.matches('[data-iqa-rm]')){ askConfirm('Remover este ponto e as notas dele?', 'Remover ponto', () => { q.extra = q.extra.filter(x => x.id !== el.dataset.iqaRm); delete q.dados[el.dataset.iqaRm]; iqaRedesenharV285(t); markDirty(); }); return; }
+    else if(el.matches('[data-iqa-add]')){
+      const novo = (lat, lng) => { const id = 'iqx_' + Math.random().toString(36).slice(2, 9); q.extra.push({id, lat, lng, quando: new Date().toISOString()}); q.aberto = id; iqaRedesenharV285(t); markDirty(); };
+      if(!navigator.geolocation){ showToast('Sem GPS neste aparelho: ponto criado sem localização.'); novo(null, null); return; }
+      showToast('Pegando o GPS...');
+      navigator.geolocation.getCurrentPosition(pos => { novo(pos.coords.latitude, pos.coords.longitude); showToast('Ponto criado onde você está.'); },
+        () => { novo(null, null); showToast('Não peguei o GPS: ponto criado sem localização.', 3500); }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 30000});
+      return;
+    }
+    iqaRedesenharV285(t); markDirty();
+  });
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if(el.matches && el.matches('[data-iqa-campo]')){
+      const t = iqaTalhaoV285(el); if(!t) return;
+      if(el.dataset.iqaCampo === 'nut'){ const pos = el.selectionStart; el.value = el.value.toUpperCase(); try{ el.setSelectionRange(pos, pos); }catch(_){} }
+      iqaPontoDadosV285(t, el.dataset.iqaK)[el.dataset.iqaCampo] = el.value; markDirty();
+    }
+  });
+
 
   // ---- Talhões (cada um com sua própria lista independente de registros) ----
   function itemsHtmlForTalhao(t){
