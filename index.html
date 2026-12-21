@@ -1999,7 +1999,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.81</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.82</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3796,7 +3796,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.81</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.82</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4080,7 +4080,9 @@ document.addEventListener('DOMContentLoaded', function(){
   // sobre a mídia, e a legenda embaixo.
   async function desenharRegistro(pdf, it, nomeTalhao, num, x, y, cellW, cellH, captionPt, maxLines){
     const lineH = captionPt * 0.3528 * 1.2;
-    const capReserve = maxLines * lineH + 3;
+    // V2.82: sem legenda (mapas do satélite), a imagem usa o espaço todo da célula
+    const semLegV282 = !pdfTexto(it.caption) && !(it.gps && !it.mapaTalhao) && (it.mapaTalhao || it.luzPagina);
+    const capReserve = semLegV282 ? 2 : maxLines * lineH + 3;
     const seloH = 8.5;   // faixa do nome do talhão ACIMA da imagem (não cobre o título dos mapas)
     const mediaMaxH = cellH - capReserve - seloH;
 
@@ -4205,6 +4207,7 @@ document.addEventListener('DOMContentLoaded', function(){
         // ---- 1ª página do talhão: METADE DE CIMA só com o Resumo da área,
         //      METADE DE BAIXO com a 1ª e a 2ª foto ----
         const el = block.hasDaninhas ? document.getElementById(block.daninhasElId) : null;
+        let sobraPrimeiraV282 = null;
         faixaPendente = el ? null : (block.nome || (registros[0] && registros[0].nome) || '');
         if(el){
           novaPaginaRetrato();
@@ -4214,7 +4217,9 @@ document.addEventListener('DOMContentLoaded', function(){
           let w = usableW, h = canvas.height * w / canvas.width;
           if(h > cellH){ h = cellH; w = canvas.width * h / canvas.height; } // resumo longo é reduzido pra caber na metade de cima
           pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', mL + (usableW - w) / 2, mT, w, h);
+          sobraPrimeiraV282 = {y: mT + h + 6};   // V2.82: espaço livre abaixo do resumo (usado pelos mapas da visão geral)
           const primeiras = registros.splice(0, 2);
+          if(primeiras.length) sobraPrimeiraV282 = null;
           for(let i = 0; i < primeiras.length; i++) await desenharNaCelula(primeiras[i], i, 1);
           await pausa();
         }
@@ -4238,7 +4243,32 @@ document.addEventListener('DOMContentLoaded', function(){
           pdf.setTextColor(255, 255, 255); pdf.text(selo, px + 2.5, mT + off + 4.4);
           await pausa();
         };
-        for(const r of outrasInteiras) await desenharInteira(r);   // mapas da visão geral
+        // V2.82: mapas da visão geral, 2 por folha (um em cima, outro embaixo), do maior tamanho que couber;
+        //        o primeiro aproveita o espaço abaixo do resumo da área
+        const mapasVgV282 = outrasInteiras.filter(r => r.it.mapaTalhao && r.nome === 'VISÃO GERAL');
+        for(const r of outrasInteiras.filter(r => !mapasVgV282.includes(r))) await desenharInteira(r);
+        const fimUtilV282 = pageHeight - mB - footerReserve;
+        const meiaV282 = async (r, y, hDisp) => {
+          const uw = pageWidth - mL - mR, sz = await tamanhoDaImagem(r.it.dataUrl);
+          let w = uw, h = w * sz.h / sz.w; if(h > hDisp - 9){ h = hDisp - 9; w = h * sz.w / sz.h; }
+          const px = mL + (uw - w) / 2;
+          pdf.addImage(r.it.dataUrl, 'JPEG', px, y + 9, w, h);
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8);
+          const selo = String(r.num).padStart(2, '0') + ' · ' + (pdfTexto(r.nome) || 'VISÃO GERAL');
+          pdf.setFillColor(38, 54, 52); pdf.roundedRect(px, y, pdf.getTextWidth(selo) + 5, 6.5, 1.2, 1.2, 'F');
+          pdf.setTextColor(255, 255, 255); pdf.text(selo, px + 2.5, y + 4.4);
+        };
+        let filaVg = mapasVgV282.slice();
+        if(filaVg.length && sobraPrimeiraV282 && fimUtilV282 - sobraPrimeiraV282.y >= 70){
+          await meiaV282(filaVg.shift(), sobraPrimeiraV282.y, fimUtilV282 - sobraPrimeiraV282.y); await pausa();
+        }
+        while(filaVg.length){
+          novaPaginaRetrato();
+          const off = faixaTalhao(), topoV = mT + off, meiaH = (fimUtilV282 - topoV - gap) / 2;
+          const par = filaVg.splice(0, 2);
+          for(let i = 0; i < par.length; i++) await meiaV282(par[i], topoV + i * (meiaH + gap), meiaH);
+          await pausa();
+        }
         // ---- Demais fotos: 4 por página (grade 2x2) ----
         for(const grupo of chunk(registros, 4)){
           novaPaginaRetrato();
@@ -4300,7 +4330,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.81', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.82', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4517,7 +4547,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.81',
+    versao: 'V2.82',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -8577,7 +8607,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const s2 = S.ndvi[nomeTalhao] && S.ndvi[nomeTalhao].fonte === 'sentinel' ? S.ndvi[nomeTalhao] : null;
     // área do mapa: título em cima, escala embaixo, barra de cores à direita (Sentinel)
     const cam = s2 ? (s2.camada || 'ndvi') : null, fc = camadaRgb(cam), rotCam = cam ? CAMADAS[cam].titulo : 'NDVI';
-    const W = 1000, pad = 40, topo = 92, cbW = 0;
+    const W = 1000, pad = 40, topo = 108, cbW = 0;   // V2.82: topo maior para o título maior
     const largMapa = W - 2*pad - cbW;
     const k = (foco || t) ? largMapa / wM : Math.min(largMapa / wM, 1150 / hM);
     const altMapa = foco ? Math.round(hM * k) : Math.round(hM * k);
@@ -8616,16 +8646,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(pad + .5, topo + .5, largMapa - 1, altMapa - 1);
     // V2.80: selo da cultura e DAP no canto de baixo à direita, dentro do quadro (não vai nas zonas)
     const seloTx = s2 && !ehZona(cam) ? seloTextoV280(nomeTalhao, s2.data) : '';
-    if(seloTx){ ctx.save(); ctx.font = 'bold 17px Arial'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      const tw = ctx.measureText(seloTx).width, bx = pad + largMapa - 8, by = topo + altMapa - 22;
-      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(bx - tw - 16, by - 15, tw + 16, 30);
-      ctx.strokeStyle = '#3b7a2a'; ctx.lineWidth = 1.2; ctx.strokeRect(bx - tw - 16 + .5, by - 15 + .5, tw + 15, 29);
+    if(seloTx){ ctx.save(); ctx.font = 'bold 22px Arial'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      const tw = ctx.measureText(seloTx).width, bx = pad + largMapa - 8, by = topo + altMapa - 26;
+      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(bx - tw - 16, by - 18, tw + 16, 36);
+      ctx.strokeStyle = '#3b7a2a'; ctx.lineWidth = 1.2; ctx.strokeRect(bx - tw - 16 + .5, by - 18 + .5, tw + 15, 35);
       ctx.fillStyle = '#2f5d22'; ctx.fillText(seloTx, bx - 8, by + 1); ctx.restore(); }
     // título (2 linhas)
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
-    ctx.font = '24px Arial'; ctx.fillText(tit, ox, 38);
-    if(s2){ ctx.font = '20px Arial'; ctx.fillText((ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''), ox, 68); }
+    const cabeV282 = (txt, px, peso) => { let f = px; do { ctx.font = (peso || '') + f + 'px Arial'; } while(ctx.measureText(txt).width > W - 2*pad && --f > 14); };
+    cabeV282(tit, 34, 'bold '); ctx.fillText(tit, ox, 44);
+    if(s2){ const subV282 = (ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''); cabeV282(subV282, 26); ctx.fillText(subV282, ox, 84); }
     // (legenda de cores vai embaixo do mapa, depois da escala)
     // norte
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(pad + largMapa - 46, topo + 8, 38, 56);
@@ -8633,44 +8664,44 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.beginPath(); ctx.moveTo(pad + largMapa - 27, topo + 32); ctx.lineTo(pad + largMapa - 35, topo + 56); ctx.lineTo(pad + largMapa - 19, topo + 56); ctx.closePath(); ctx.fill();
     // escala e legenda dos pontos
     const escalaM = [10, 20, 50, 100, 200, 500, 1000].find(m => m * k > 120) || 1000;
-    const ey = topo + altMapa + 34;
+    const ey = topo + altMapa + 44;
     ctx.fillStyle = '#263634'; ctx.fillRect(pad, ey, escalaM * k, 6);
-    ctx.font = '15px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM + ' m', pad, ey - 12);
-    if(s2 && s2.nuvem > 0 && cam !== 'tc' && !ehZona(cam)){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 400, ey - 6, 16, 16); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 378, ey + 3); }
-    [['#c0392b', 'Mancha', pad + largMapa - 230], ['#2471a3', 'Referência', pad + largMapa - 120]].forEach(([cor, txt, x]) => {
-      ctx.beginPath(); ctx.arc(x, ey + 2, 8, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill();
-      ctx.fillStyle = '#333'; ctx.fillText(txt, x + 14, ey + 3);
+    ctx.font = '22px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM + ' m', pad, ey - 16);
+    if(s2 && s2.nuvem > 0 && cam !== 'tc' && !ehZona(cam)){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 500, ey - 8, 20, 20); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 472, ey + 3); }
+    [['#c0392b', 'Mancha', pad + largMapa - 290], ['#2471a3', 'Referência', pad + largMapa - 140]].forEach(([cor, txt, x]) => {
+      ctx.beginPath(); ctx.arc(x, ey + 2, 10, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill();
+      ctx.fillStyle = '#333'; ctx.fillText(txt, x + 18, ey + 3);
     });
     // legenda de cores, menor, embaixo
-    let ly = ey + 40;
+    let ly = ey + 52;
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     if(s2 && ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas){
       const Z = s2.camadas[cam].zonas; let x = pad;
       for(let j = Z.niveis - 1; j >= 0; j--){
-        ctx.font = 'bold 16px Arial'; const wn = ctx.measureText(NOME_Z[Z.niveis][j]).width;
-        const ha = Z.ha[j].toFixed(1).replace('.', ',') + ' ha'; ctx.font = '15px Arial'; const wh = ctx.measureText(ha).width;
-        const w = 30 + wn + 6 + wh + 24;
-        if(x > pad && x + w > pad + largMapa){ x = pad; ly += 32; }
-        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(x, ly - 11, 22, 22); ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(x + .5, ly - 10.5, 21, 21);
-        ctx.fillStyle = '#222'; ctx.font = 'bold 16px Arial'; ctx.fillText(NOME_Z[Z.niveis][j], x + 30, ly + 1);
-        ctx.fillStyle = '#555'; ctx.font = '15px Arial'; ctx.fillText(ha, x + 30 + wn + 6, ly + 1);
+        ctx.font = 'bold 22px Arial'; const wn = ctx.measureText(NOME_Z[Z.niveis][j]).width;
+        const ha = Z.ha[j].toFixed(1).replace('.', ',') + ' ha'; ctx.font = '20px Arial'; const wh = ctx.measureText(ha).width;
+        const w = 36 + wn + 7 + wh + 26;
+        if(x > pad && x + w > pad + largMapa){ x = pad; ly += 40; }
+        ctx.fillStyle = 'rgb(' + COR_Z[Z.niveis][j].join(',') + ')'; ctx.fillRect(x, ly - 14, 28, 28); ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(x + .5, ly - 13.5, 27, 27);
+        ctx.fillStyle = '#222'; ctx.font = 'bold 22px Arial'; ctx.fillText(NOME_Z[Z.niveis][j], x + 36, ly + 1);
+        ctx.fillStyle = '#555'; ctx.font = '20px Arial'; ctx.fillText(ha, x + 36 + wn + 7, ly + 1);
         x += w;
       }
-      ly += 30;
+      ly += 36;
     } else if(s2 && !fc){
-      const bw = 520, bh = 16, bx = pad, by = ly - 8;
+      const bw = 560, bh = 20, bx = pad, by = ly - 10;
       for(let i = 0; i < bw; i++){ const [r, g, bl] = corNdvi(i / (bw - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx + i, by, 1, bh); }
       ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
       const passo = [0.01, 0.02, 0.05, 0.1, 0.2].find(x => (s2.vmax - s2.vmin) / x <= 7) || 0.2;
-      ctx.fillStyle = '#222'; ctx.font = '14px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillStyle = '#222'; ctx.font = '20px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for(let v = Math.ceil(s2.vmin / passo) * passo; v <= s2.vmax + 1e-9; v += passo){
         const x = bx + (v - s2.vmin) / (s2.vmax - s2.vmin) * bw;
         ctx.fillRect(x - .5, by + bh, 1, 5); ctx.fillText(v.toFixed(2).replace('.', ','), x, by + bh + 7);
       }
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 15px Arial'; ctx.fillText(rotCam, bx + bw + 16, by + bh / 2);
-      ly += 44;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 22px Arial'; ctx.fillText(rotCam, bx + bw + 18, by + bh / 2);
+      ly += 62;
     }
-    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(Math.max(ly, ey + 86));
+    const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(Math.max(ly, ey + 100));
     const oc = out.getContext('2d'); oc.fillStyle = '#fff'; oc.fillRect(0, 0, W, out.height); oc.drawImage(c, 0, 0);
     return out.toDataURL('image/jpeg', 0.9);
   }
