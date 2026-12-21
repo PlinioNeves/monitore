@@ -2002,7 +2002,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.84</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.85</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3276,7 +3276,10 @@ document.addEventListener('DOMContentLoaded', function(){
     return `
       <div class="dw-block">
         <div class="dw-resumo" style="margin-top:0; padding-top:0; border-top:none;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
           <label style="display:inline-block; background:var(--green); border:1.5px solid var(--green); color:var(--dark); font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px;">Resumo da área</label>
+          <button type="button" class="btn-iqa-v285" data-iqa-v285 style="background:var(--green); border:1.5px solid var(--green); color:var(--dark); font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px; cursor:pointer; font-family:inherit;">+ IQA</button>
+          </div>
           <div class="dw-resumo-text editor-rico" data-dw-resumo data-editor-rico contenteditable="true" data-placeholder="Escreva um resumo da área...">${d.resumo || ''}</div>
         </div>
       </div>`;
@@ -3799,7 +3802,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.84</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.85</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4335,7 +4338,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.84', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.85', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4552,7 +4555,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.84',
+    versao: 'V2.85',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
