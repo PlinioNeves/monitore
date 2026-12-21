@@ -1497,6 +1497,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .iqa-ter button{flex:1;}
   .iqa-nut, .iqa-obs{width:100%; box-sizing:border-box; border:1.5px solid #c9cec9; border-radius:6px; padding:7px; font-size:13px; font-family:inherit; margin-top:4px; background:#fafafa;}
   .iqa-obs{min-height:44px; resize:vertical;}
+  .iqa-ic{position:relative; width:34px; height:34px; border-radius:8px; border:1px solid #5d6b69; background:transparent; color:#fff; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; flex-shrink:0;}
+  .iqa-ic-rm{color:#ffb4ab;}
+  .iqa-nf{position:absolute; top:-5px; right:-5px; background:var(--green); color:var(--dark); font-style:normal; font-size:9px; font-weight:800; border-radius:8px; min-width:15px; height:15px; line-height:15px; text-align:center; padding:0 3px;}
+  .iqa-nome{display:flex; align-items:center; gap:6px; flex:1; min-width:0;}
+  .iqa-lap{flex-shrink:0; width:26px; height:26px; border-radius:6px; border:1px solid #d6dbd6; background:#fff; color:#9aa29f; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;}
+  .iqa-lap.tem{background:var(--green); border-color:var(--green); color:var(--dark);}
+  .iqa-lap.ab{border-color:var(--dark); color:var(--dark);}
+  .iqa-com{width:100%; box-sizing:border-box; border:1.5px solid var(--green); border-radius:6px; padding:7px; font-size:13px; font-family:inherit; margin:2px 0 6px; min-height:40px; resize:vertical; background:#fff;}
   .iqa-rm{margin-top:8px; background:none; border:1px solid var(--danger); color:var(--danger); border-radius:8px; font-size:10px; font-weight:700; text-transform:uppercase; padding:6px 10px; cursor:pointer;}
   .iqa-vazio{margin:12px 10px 4px; padding:12px; border:1.5px dashed #c9cec9; border-radius:8px; text-align:center; font-size:12px; color:#777;}
   .iqa-bts{display:flex; flex-direction:column; gap:8px; padding:8px 8px 10px;}
@@ -2034,7 +2042,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.87</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.88</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2987,12 +2995,14 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   $('btnFabFoto').addEventListener('click', ()=>{
+    window.__iqaFotoV288 = null;
     const id = fabTargetTalhaoId();
     if(!id){ showToast(fabNoTargetMessage()); return; }
     activeTalhaoId = id;
     abrirSeletorFoto('camera');
   });
   $('btnFabGaleria').addEventListener('click', ()=>{
+    window.__iqaFotoV288 = null;
     const id = fabTargetTalhaoId();
     if(!id){ showToast(fabNoTargetMessage()); return; }
     activeTalhaoId = id;
@@ -3202,6 +3212,12 @@ document.addEventListener('DOMContentLoaded', function(){
       if(!novo.caption && ponto.nota) novo.caption = ponto.nota;   // a anotação do ponto vira a legenda
       else if(novo.caption && window.__mapa && window.__mapa.notaPonto) window.__mapa.notaPonto(ponto.id, novo.caption);
     }
+    const iqaCtx = window.__iqaFotoV288; window.__iqaFotoV288 = null;   // V2.88: foto tirada pela câmera do ponto do IQA
+    if(iqaCtx && iqaCtx.tid === t.id){
+      novo.iqa = {ponto: iqaCtx.key, rotulo: iqaCtx.rotulo};
+      novo.caption = 'IQA · ' + iqaCtx.rotulo + (novo.caption ? ': ' + novo.caption : '');
+      if(iqaCtx.lat != null && !novo.gps) novo.gps = {lat: iqaCtx.lat, lng: iqaCtx.lng, acc: null};
+    }
     t.items.push(novo);
     renderTalhoes();
     markDirty();
@@ -3354,14 +3370,20 @@ document.addEventListener('DOMContentLoaded', function(){
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'
       : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg);"><path d="M6 9l6 6 6-6"/></svg>';
     const sn = (campo, val, k) => `<div class="iqa-sn"><button type="button" class="${val === 'S' ? 'on' : ''}" data-iqa-sn="${campo}" data-iqa-v="S" data-iqa-k="${k}">S</button><button type="button" class="${val === 'N' ? 'on' : ''}" data-iqa-sn="${campo}" data-iqa-v="N" data-iqa-k="${k}">N</button></div>`;
+    const fotosPt = {}; (t.items || []).forEach(it => { if(it.iqa && it.iqa.ponto) fotosPt[it.iqa.ponto] = (fotosPt[it.iqa.ponto] || 0) + 1; });
+    const lapis = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
     const cards = pts.map(p => {
       const ab = q.aberto === p.key, d = q.dados[p.key] || {};
       const bol = p.num != null ? `<span class="iqa-bol" style="background:${p.cor}">${p.num}</span>` : '';
       const tit = p.titulo;
-      let h = `<div class="iqa-pt"><div class="iqa-pth" data-iqa-abrir="${p.key}">${bol}<span class="iqa-ptn">${iqaEscV285(tit)}</span><span style="flex:1"></span><button type="button" class="iqa-seta${ab ? ' ab' : ''}" aria-label="${ab ? 'Fechar ponto' : 'Abrir ponto'}">${seta(ab)}</button></div>`;
+      let h = `<div class="iqa-pt"><div class="iqa-pth" data-iqa-abrir="${p.key}">${bol}<span class="iqa-ptn">${iqaEscV285(tit)}</span><span style="flex:1"></span><button type="button" class="iqa-ic" data-iqa-foto="${p.key}" aria-label="Tirar foto deste ponto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>${fotosPt[p.key] ? `<i class="iqa-nf">${fotosPt[p.key]}</i>` : ''}</button>${p.rm ? `<button type="button" class="iqa-ic iqa-ic-rm" data-iqa-rm="${p.key}" aria-label="Remover este ponto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>` : ''}<button type="button" class="iqa-seta${ab ? ' ab' : ''}" aria-label="${ab ? 'Fechar ponto' : 'Abrir ponto'}">${seta(ab)}</button></div>`;
       if(ab){
         h += '<div class="iqa-ptb">';
-        IQA_ITENS_V285.forEach((nome, i) => { const v = (d.n || {})[i]; h += `<div class="iqa-it"><span>${nome}</span><button type="button" class="iqa-q${iqaCorV285(v)}" data-iqa-nota="${i}" data-iqa-k="${p.key}">${v == null ? '' : v}</button></div>`; });
+        IQA_ITENS_V285.forEach((nome, i) => {
+          const v = (d.n || {})[i], com = (d.c || {})[i] || '', abC = (d.cAb || []).includes(i);
+          h += `<div class="iqa-it"><span class="iqa-nome">${nome}<button type="button" class="iqa-lap${com.trim() ? ' tem' : ''}${abC ? ' ab' : ''}" data-iqa-lap="${i}" data-iqa-k="${p.key}" aria-label="Por que essa nota?">${lapis}</button></span><button type="button" class="iqa-q${iqaCorV285(v)}" data-iqa-nota="${i}" data-iqa-k="${p.key}">${v == null ? '' : v}</button></div>`;
+          if(abC) h += `<textarea class="iqa-com" placeholder="Por que essa nota?" data-iqa-com="${i}" data-iqa-k="${p.key}">${iqaEscV285(com)}</textarea>`;
+        });
         h += `<div class="iqa-it"><span>Defic. nutricional</span>${sn('def', d.def, p.key)}</div>`;
         if(d.def === 'S'){
           const tc = d.terc || [];
@@ -3370,7 +3392,6 @@ document.addEventListener('DOMContentLoaded', function(){
         }
         h += `<div class="iqa-it" style="margin-top:6px"><span>Coletou?</span>${sn('col', d.col, p.key)}</div>`;
         h += `<textarea class="iqa-obs" placeholder="Observações..." data-iqa-campo="obs" data-iqa-k="${p.key}">${iqaEscV285(d.obs || '')}</textarea>`;
-        if(p.rm) h += `<button type="button" class="iqa-rm" data-iqa-rm="${p.key}">Remover este ponto</button>`;
         h += '</div>';
       }
       return h + '</div>';
@@ -3398,12 +3419,27 @@ document.addEventListener('DOMContentLoaded', function(){
       nq.className = 'iqa-q' + iqaCorV285(prox == null ? '' : prox);
       markDirty(); return;
     }
-    const el = e.target.closest('[data-iqa-btn],[data-iqa-fechar],[data-iqa-abrir],[data-iqa-sn],[data-iqa-ter],[data-iqa-add],[data-iqa-imp],[data-iqa-rm]');
+    const el = e.target.closest('[data-iqa-btn],[data-iqa-fechar],[data-iqa-foto],[data-iqa-rm],[data-iqa-lap],[data-iqa-abrir],[data-iqa-sn],[data-iqa-ter],[data-iqa-add],[data-iqa-imp]');
     if(!el) return;
     const t = iqaTalhaoV285(el); if(!t) return;
     const q = iqaDadosV285(t);
     if(el.matches('[data-iqa-btn]')) q.on = !q.on;
     else if(el.matches('[data-iqa-fechar]')) q.on = false;
+    else if(el.matches('[data-iqa-foto]')){
+      const pt = iqaPontosV285(t).find(x => x.key === el.dataset.iqaFoto), ex = q.extra.find(x => x.id === el.dataset.iqaFoto) || {};
+      window.__iqaFotoV288 = {tid: t.id, key: el.dataset.iqaFoto, rotulo: pt ? pt.titulo : 'Ponto', lat: ex.lat, lng: ex.lng};
+      activeTalhaoId = t.id;
+      abrirSeletorFoto('camera');
+      return;
+    }
+    else if(el.matches('[data-iqa-lap]')){
+      const d = iqaPontoDadosV285(t, el.dataset.iqaK), i = Number(el.dataset.iqaLap);
+      d.cAb = d.cAb || [];
+      d.cAb = d.cAb.includes(i) ? d.cAb.filter(x => x !== i) : d.cAb.concat(i);
+      iqaRedesenharV285(t);
+      if(d.cAb.includes(i)){ const ta = document.querySelector(`[data-talhao-card="${t.id}"] [data-iqa-com="${i}"][data-iqa-k="${el.dataset.iqaK}"]`); if(ta) ta.focus(); }
+      return;
+    }
     else if(el.matches('[data-iqa-abrir]')) q.aberto = q.aberto === el.dataset.iqaAbrir ? '__nenhum__' : el.dataset.iqaAbrir;
     else if(el.matches('[data-iqa-sn]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK), c = el.dataset.iqaSn; d[c] = d[c] === el.dataset.iqaV ? '' : el.dataset.iqaV; }
     else if(el.matches('[data-iqa-ter]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK); d.terc = d.terc || []; const x = el.dataset.iqaTer; d.terc = d.terc.includes(x) ? d.terc.filter(y => y !== x) : d.terc.concat(x); }
@@ -3429,6 +3465,12 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   document.addEventListener('input', e => {
     const el = e.target;
+    if(el.matches && el.matches('[data-iqa-com]')){
+      const t = iqaTalhaoV285(el); if(!t) return;
+      const d = iqaPontoDadosV285(t, el.dataset.iqaK); d.c = d.c || {}; d.c[el.dataset.iqaCom] = el.value;
+      const lp = el.previousElementSibling && el.previousElementSibling.querySelector('.iqa-lap'); if(lp) lp.classList.toggle('tem', !!el.value.trim());
+      markDirty(); return;
+    }
     if(el.matches && el.matches('[data-iqa-campo]')){
       const t = iqaTalhaoV285(el); if(!t) return;
       if(el.dataset.iqaCampo === 'nut'){ const pos = el.selectionStart; el.value = el.value.toUpperCase(); try{ el.setSelectionRange(pos, pos); }catch(_){} }
@@ -3954,7 +3996,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.87</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.88</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4490,7 +4532,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.87', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.88', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4707,7 +4749,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.87',
+    versao: 'V2.88',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
