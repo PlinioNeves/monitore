@@ -1498,7 +1498,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .iqa-nut, .iqa-obs{width:100%; box-sizing:border-box; border:1.5px solid #c9cec9; border-radius:6px; padding:7px; font-size:13px; font-family:inherit; margin-top:4px; background:#fafafa;}
   .iqa-obs{min-height:44px; resize:vertical;}
   .iqa-rm{margin-top:8px; background:none; border:1px solid var(--danger); color:var(--danger); border-radius:8px; font-size:10px; font-weight:700; text-transform:uppercase; padding:6px 10px; cursor:pointer;}
-  .iqa-add{display:block; width:calc(100% - 16px); margin:4px 8px 10px; background:#fff; border:1.5px dashed var(--dark); border-radius:20px; padding:8px; font-weight:800; font-size:11px; color:var(--dark); letter-spacing:.03em; text-transform:uppercase; cursor:pointer; font-family:inherit;}
+  .iqa-vazio{margin:12px 10px 4px; padding:12px; border:1.5px dashed #c9cec9; border-radius:8px; text-align:center; font-size:12px; color:#777;}
+  .iqa-bts{display:flex; flex-direction:column; gap:8px; padding:8px 8px 10px;}
+  .iqa-add{display:block; width:100%; margin:0; background:#fff; border:1.5px dashed var(--dark); border-radius:20px; padding:8px; font-weight:800; font-size:11px; color:var(--dark); letter-spacing:.03em; text-transform:uppercase; cursor:pointer; font-family:inherit;}
 
 
   /* ============================================================
@@ -2032,7 +2034,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.86</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.87</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3326,17 +3328,20 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!t.iqa.dados) t.iqa.dados = {};
     return t.iqa;
   }
-  // pontos da ficha: os da visita guiada (aba Satélite) + os criados aqui pelo GPS; sem nenhum, "Talhão inteiro"
+  // V2.87: pontos da ficha = só os que você trouxe (importados da visita guiada ou criados pelo GPS); a ficha começa vazia
+  function iqaGuiaDisponiveisV287(t){
+    const nm = String(t.nome || '').trim().toLowerCase();
+    try{ if(window.__mapa && nm) return (window.__mapa.getState().pontos || []).filter(p => String(p.talhao || '').trim().toLowerCase() === nm).sort((a, b) => (a.num || 0) - (b.num || 0)); }catch(_){}
+    return [];
+  }
   function iqaPontosV285(t){
-    const q = iqaDadosV285(t), nm = String(t.nome || '').trim().toLowerCase();
-    let guia = [];
-    try{ if(window.__mapa && nm) guia = (window.__mapa.getState().pontos || []).filter(p => String(p.talhao || '').trim().toLowerCase() === nm).sort((a, b) => (a.num || 0) - (b.num || 0)); }catch(_){}
-    const lista = guia.map(p => ({key: p.id, titulo: 'Ponto ' + p.num, num: p.num, cor: p.tipo === 'ref' ? '#1b6b2e' : '#b71c1c'}));
-    let n = lista.reduce((m, p) => Math.max(m, p.num || 0), 0);
-    q.extra.forEach(e => { lista.push({key: e.id, titulo: 'Ponto ' + (++n) + ' (GPS)', num: n, cor: '#5d6b69'}); });
-    const temTodo = q.dados.__todo__ && iqaTemDadoV285(q.dados.__todo__);
-    if(!lista.length || temTodo) lista.unshift({key: '__todo__', titulo: 'Talhão inteiro', num: null, cor: null});
-    return lista;
+    const q = iqaDadosV285(t);
+    let n = 0;
+    return q.extra.map(e => {
+      if(e.guia) return {key: e.id, titulo: 'Ponto ' + e.num, num: e.num, cor: e.tipo === 'ref' ? '#1b6b2e' : '#b71c1c', rm: true};
+      n++;
+      return {key: e.id, titulo: 'Ponto GPS ' + n, num: n, cor: '#5d6b69', rm: true};
+    });
   }
   function iqaTemDadoV285(d){ return !!d && (Object.keys(d.n || {}).length || d.def || d.col || d.nut || d.obs || (d.terc && d.terc.length)); }
   function iqaCorV285(n){ return n === '' || n == null ? '' : ' iqa-c' + n; }
@@ -3365,14 +3370,15 @@ document.addEventListener('DOMContentLoaded', function(){
         }
         h += `<div class="iqa-it" style="margin-top:6px"><span>Coletou?</span>${sn('col', d.col, p.key)}</div>`;
         h += `<textarea class="iqa-obs" placeholder="Observações..." data-iqa-campo="obs" data-iqa-k="${p.key}">${iqaEscV285(d.obs || '')}</textarea>`;
-        if(p.key.indexOf('iqx_') === 0) h += `<button type="button" class="iqa-rm" data-iqa-rm="${p.key}">Remover este ponto</button>`;
+        if(p.rm) h += `<button type="button" class="iqa-rm" data-iqa-rm="${p.key}">Remover este ponto</button>`;
         h += '</div>';
       }
       return h + '</div>';
     }).join('');
     return `<div class="iqa-box"><div class="iqa-h">Índice de Qualidade Agronômica<button type="button" data-iqa-fechar aria-label="Fechar">✕</button></div>
       <div class="iqa-leg"><span class="iqa-c0">0 Crítico</span><span class="iqa-c3">3 Regular</span><span class="iqa-c5">5 Razoável</span><span class="iqa-c7">7 Bom</span><span class="iqa-c10">10 Excelente</span></div>
-      ${cards}<button type="button" class="iqa-add" data-iqa-add>+ Ponto (GPS)</button></div>`;
+      ${cards || '<div class="iqa-vazio">Nenhum ponto ainda. Importe os pontos da visita guiada ou crie um ponto onde você está.</div>'}
+      <div class="iqa-bts"><button type="button" class="iqa-add" data-iqa-imp>Importar pontos da visita guiada${(() => { const k = iqaGuiaDisponiveisV287(t).filter(g => !q.extra.some(e => e.guia === g.id)).length; return k ? ' (' + k + ')' : ''; })()}</button><button type="button" class="iqa-add" data-iqa-add>+ Ponto (GPS)</button></div></div>`;
   }
   function iqaTalhaoV285(el){ const c = el.closest('[data-talhao-card]'); return c ? talhoes.find(x => x.id === c.dataset.talhaoCard) : null; }
   function iqaRedesenharV285(t){
@@ -3392,7 +3398,7 @@ document.addEventListener('DOMContentLoaded', function(){
       nq.className = 'iqa-q' + iqaCorV285(prox == null ? '' : prox);
       markDirty(); return;
     }
-    const el = e.target.closest('[data-iqa-btn],[data-iqa-fechar],[data-iqa-abrir],[data-iqa-sn],[data-iqa-ter],[data-iqa-add],[data-iqa-rm]');
+    const el = e.target.closest('[data-iqa-btn],[data-iqa-fechar],[data-iqa-abrir],[data-iqa-sn],[data-iqa-ter],[data-iqa-add],[data-iqa-imp],[data-iqa-rm]');
     if(!el) return;
     const t = iqaTalhaoV285(el); if(!t) return;
     const q = iqaDadosV285(t);
@@ -3402,6 +3408,15 @@ document.addEventListener('DOMContentLoaded', function(){
     else if(el.matches('[data-iqa-sn]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK), c = el.dataset.iqaSn; d[c] = d[c] === el.dataset.iqaV ? '' : el.dataset.iqaV; }
     else if(el.matches('[data-iqa-ter]')){ const d = iqaPontoDadosV285(t, el.dataset.iqaK); d.terc = d.terc || []; const x = el.dataset.iqaTer; d.terc = d.terc.includes(x) ? d.terc.filter(y => y !== x) : d.terc.concat(x); }
     else if(el.matches('[data-iqa-rm]')){ askConfirm('Remover este ponto e as notas dele?', 'Remover ponto', () => { q.extra = q.extra.filter(x => x.id !== el.dataset.iqaRm); delete q.dados[el.dataset.iqaRm]; iqaRedesenharV285(t); markDirty(); }); return; }
+    else if(el.matches('[data-iqa-imp]')){
+      const disp = iqaGuiaDisponiveisV287(t);
+      if(!disp.length){ showToast('Este talhão não tem pontos da visita guiada.', 3000); return; }
+      const novos = disp.filter(g => !q.extra.some(e => e.guia === g.id));
+      if(!novos.length){ showToast('Os pontos da visita guiada já estão na ficha.'); return; }
+      novos.forEach(g => q.extra.push({id: 'iqg_' + g.id, guia: g.id, num: g.num, tipo: g.tipo, lat: g.lat, lng: g.lng}));
+      q.aberto = q.extra.find(e => e.guia === novos[0].id).id;
+      showToast(novos.length + (novos.length === 1 ? ' ponto importado.' : ' pontos importados.'));
+    }
     else if(el.matches('[data-iqa-add]')){
       const novo = (lat, lng) => { const id = 'iqx_' + Math.random().toString(36).slice(2, 9); q.extra.push({id, lat, lng, quando: new Date().toISOString()}); q.aberto = id; iqaRedesenharV285(t); markDirty(); };
       if(!navigator.geolocation){ showToast('Sem GPS neste aparelho: ponto criado sem localização.'); novo(null, null); return; }
@@ -3939,7 +3954,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.86</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.87</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4475,7 +4490,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.86', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.87', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4692,7 +4707,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.86',
+    versao: 'V2.87',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
