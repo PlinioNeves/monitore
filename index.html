@@ -1476,9 +1476,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .iqa-h button{background:none; border:none; color:#fff; font-size:16px; cursor:pointer; padding:0 2px;}
   .iqa-leg{display:flex; gap:3px; padding:8px; font-size:9px; font-weight:700; white-space:nowrap; border-bottom:1px solid #e3e6e3;}
   .iqa-leg span{flex:1; text-align:center; padding:3px 2px; border-radius:4px;}
-  .iqa-c0{background:#c62828 !important; color:#fff !important; border-color:#c62828 !important;}
-  .iqa-c3{background:#d9845a !important; color:#fff !important; border-color:#d9845a !important;}
-  .iqa-c5{background:#e6c92c !important; color:#333 !important; border-color:#e6c92c !important;}
+  .iqa-c0{background:#e10600 !important; color:#fff !important; border-color:#e10600 !important;}
+  .iqa-c3{background:#ff7a00 !important; color:#fff !important; border-color:#ff7a00 !important;}
+  .iqa-c5{background:#ffd600 !important; color:#333 !important; border-color:#ffd600 !important;}
   .iqa-c7{background:#7fb26b !important; color:#fff !important; border-color:#7fb26b !important;}
   .iqa-c10{background:#1f7a33 !important; color:#fff !important; border-color:#1f7a33 !important;}
   .iqa-pt{border:1.5px solid var(--dark); border-radius:10px; margin:10px 8px; overflow:hidden; background:#fff;}
@@ -2042,7 +2042,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.88</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.89</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3996,7 +3996,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.88</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.89</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4532,7 +4532,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.88', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.89', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4749,7 +4749,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.88',
+    versao: 'V2.89',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
