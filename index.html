@@ -2042,7 +2042,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.89</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.90</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3397,7 +3397,7 @@ document.addEventListener('DOMContentLoaded', function(){
       return h + '</div>';
     }).join('');
     return `<div class="iqa-box"><div class="iqa-h">Índice de Qualidade Agronômica<button type="button" data-iqa-fechar aria-label="Fechar">✕</button></div>
-      <div class="iqa-leg"><span class="iqa-c0">0 Crítico</span><span class="iqa-c3">3 Regular</span><span class="iqa-c5">5 Razoável</span><span class="iqa-c7">7 Bom</span><span class="iqa-c10">10 Excelente</span></div>
+      <div class="iqa-leg"><span class="iqa-c0">0 Crítico</span><span class="iqa-c3">3 Ruim</span><span class="iqa-c5">5 Razoável</span><span class="iqa-c7">7 Bom</span><span class="iqa-c10">10 Muito bom</span></div>
       ${cards || '<div class="iqa-vazio">Nenhum ponto ainda. Importe os pontos da visita guiada ou crie um ponto onde você está.</div>'}
       <div class="iqa-bts"><button type="button" class="iqa-add" data-iqa-imp>Importar pontos da visita guiada${(() => { const k = iqaGuiaDisponiveisV287(t).filter(g => !q.extra.some(e => e.guia === g.id)).length; return k ? ' (' + k + ')' : ''; })()}</button><button type="button" class="iqa-add" data-iqa-add>+ Ponto (GPS)</button></div></div>`;
   }
@@ -3996,7 +3996,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.89</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.90</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4532,7 +4532,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.89', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.90', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4749,7 +4749,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.89',
+    versao: 'V2.90',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
