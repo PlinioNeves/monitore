@@ -2096,7 +2096,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.97</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.98</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3407,13 +3407,25 @@ document.addEventListener('DOMContentLoaded', function(){
     try{ if(window.__mapa && nm) return (window.__mapa.getState().pontos || []).filter(p => String(p.talhao || '').trim().toLowerCase() === nm).sort((a, b) => (a.num || 0) - (b.num || 0)); }catch(_){}
     return [];
   }
+  // V2.98: número do próximo ponto in loco = maior número do talhão + 1 (conta os da visita guiada ainda não importados e os que ficaram em fotos)
+  function iqaProxNumV298(t){
+    const ns = iqaDadosV285(t).extra.map(e => Number(e.num)).concat(iqaGuiaDisponiveisV287(t).map(p => Number(p.num)),
+      (t.items || []).map(it => { const m = it.iqa && /^P(\d+) in loco/.exec(it.iqa.rotulo || ''); return m ? Number(m[1]) : 0; }));
+    return Math.max(0, ...ns.filter(x => x > 0)) + 1;
+  }
   function iqaPontosV285(t){
     const q = iqaDadosV285(t);
-    let n = 0;
     return q.extra.map(e => {
-      if(e.guia) return {key: e.id, titulo: 'Ponto ' + e.num, num: e.num, cor: e.tipo === 'ref' ? '#1b6b2e' : '#b71c1c', rm: true};
-      n++;
-      return {key: e.id, titulo: 'Ponto GPS ' + n, num: n, cor: '#5d6b69', rm: true};
+      if(e.guia) return {key: e.id, titulo: 'P' + e.num, num: e.num, cor: e.tipo === 'ref' ? '#1b6b2e' : '#b71c1c', rm: true};
+      if(e.num == null){   // ponto criado antes da V2.98: ganha número fixo e a legenda das fotos dele acompanha
+        e.num = iqaProxNumV298(t);
+        (t.items || []).forEach(it => { if(it.iqa && it.iqa.ponto === e.id){
+          const novo = 'P' + e.num + ' in loco', velho = it.iqa.rotulo || '';
+          if(velho && String(it.caption || '').startsWith('IQA · ' + velho)) it.caption = 'IQA · ' + novo + it.caption.slice(('IQA · ' + velho).length);
+          it.iqa.rotulo = novo;
+        } });
+      }
+      return {key: e.id, titulo: 'P' + e.num + ' in loco', num: e.num, cor: '#5d6b69', rm: true};
     });
   }
   function iqaTemDadoV285(d){ return !!d && (Object.keys(d.n || {}).length || d.def || d.col || d.nut || d.obs || (d.terc && d.terc.length)); }
@@ -3456,7 +3468,7 @@ document.addEventListener('DOMContentLoaded', function(){
     return `<div class="iqa-box"><div class="iqa-h">Índice de Qualidade Agronômica<button type="button" data-iqa-fechar aria-label="Fechar">✕</button></div>
       <div class="iqa-leg"><span class="iqa-c0">0 Crítico</span><span class="iqa-c3">3 Ruim</span><span class="iqa-c5">5 Razoável</span><span class="iqa-c7">7 Bom</span><span class="iqa-c10">10 Muito bom</span></div>
       ${cards || '<div class="iqa-vazio">Nenhum ponto ainda. Importe os pontos da visita guiada ou crie um ponto onde você está.</div>'}
-      <div class="iqa-bts"><button type="button" class="iqa-add" data-iqa-imp>Importar pontos da visita guiada${(() => { const k = iqaGuiaDisponiveisV287(t).filter(g => !q.extra.some(e => e.guia === g.id)).length; return k ? ' (' + k + ')' : ''; })()}</button><button type="button" class="iqa-add" data-iqa-add>+ Ponto (GPS)</button></div></div>`;
+      <div class="iqa-bts"><button type="button" class="iqa-add" data-iqa-imp>Importar pontos da visita guiada${(() => { const k = iqaGuiaDisponiveisV287(t).filter(g => !q.extra.some(e => e.guia === g.id)).length; return k ? ' (' + k + ')' : ''; })()}</button><button type="button" class="iqa-add" data-iqa-add>+ Ponto in loco</button></div></div>`;
   }
   function iqaTalhaoV285(el){ const c = el.closest('[data-talhao-card]'); return c ? talhoes.find(x => x.id === c.dataset.talhaoCard) : null; }
   function iqaRedesenharV285(t){
@@ -3511,7 +3523,7 @@ document.addEventListener('DOMContentLoaded', function(){
       showToast(novos.length + (novos.length === 1 ? ' ponto importado.' : ' pontos importados.'));
     }
     else if(el.matches('[data-iqa-add]')){
-      const novo = (lat, lng) => { const id = 'iqx_' + Math.random().toString(36).slice(2, 9); q.extra.push({id, lat, lng, quando: new Date().toISOString()}); q.aberto = id; iqaRedesenharV285(t); markDirty(); };
+      const novo = (lat, lng) => { const id = 'iqx_' + Math.random().toString(36).slice(2, 9); q.extra.push({id, num: iqaProxNumV298(t), lat, lng, quando: new Date().toISOString()}); q.aberto = id; iqaRedesenharV285(t); markDirty(); };
       if(!navigator.geolocation){ showToast('Sem GPS neste aparelho: ponto criado sem localização.'); novo(null, null); return; }
       showToast('Pegando o GPS...');
       navigator.geolocation.getCurrentPosition(pos => { novo(pos.coords.latitude, pos.coords.longitude); showToast('Ponto criado onde você está.'); },
@@ -4051,7 +4063,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.97</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.98</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4401,11 +4413,11 @@ document.addEventListener('DOMContentLoaded', function(){
       const d = (t.iqa.dados || {})[p.key] || {}, n = [], c = [];
       IQA_ITENS_V285.forEach((_, i) => { const v = (d.n || {})[i]; n.push(v == null || v === '' ? null : String(v)); c.push(pdfTexto((d.c || {})[i])); });
       const nut = pdfTexto(d.nut), terc = d.def === 'S' ? (d.terc || []) : [];
-      return {rot: p.titulo, curto: p.titulo.replace(/^Ponto GPS /, 'GPS ').replace(/^Ponto /, 'P'), n, c,
+      return {rot: p.titulo, curto: p.titulo, num: Number(p.num) || 0, n, c,
         def: d.def === 'S' ? 'Sim' + (nut || terc.length ? ': ' + [nut, terc.join('/').toLowerCase()].filter(Boolean).join(' · ') : '') : d.def === 'N' ? 'Não' : '–',
         col: d.col === 'S' ? 'Sim' : d.col === 'N' ? 'Não' : '–', obs: pdfTexto(d.obs),
         tem: n.some(x => x != null) || c.some(Boolean) || !!(d.def || d.col || nut || (d.obs || '').trim())};
-    }).filter(p => p.tem);
+    }).filter(p => p.tem).sort((a, b) => a.num - b.num);
   }
   // área, cultura e DAP (até a data da visita), do cadastro
   function iqaInfoTalhaoV297(nome){
@@ -4446,7 +4458,7 @@ document.addEventListener('DOMContentLoaded', function(){
     F.linha = (x, y, x2, forte) => { pdf.setDrawColor(...(forte ? [38, 54, 52] : [217, 222, 214])); pdf.setLineWidth(forte ? .4 : .25); pdf.line(x, y, x2, y); };
     // grade de notas: linhas = [{grupo, sub, rot, p}]
     F.grade = (linhas, geral) => {
-      const wT = geral ? 38 : 0, wP = geral ? 13 : 27, wC = 15, wD = 34, wI = (F.w - wT - wP - wC - wD) / 10;
+      const wT = geral ? 36 : 0, wP = geral ? 17 : 27, wC = 15, wD = 32, wI = (F.w - wT - wP - wC - wD) / 10;
       const xP = F.x0 + wT, xI = xP + wP, xD = xI + wI * 10, xC = xD + wD;
       const cab = () => {
         pdf.setFillColor(38, 54, 52); pdf.rect(F.x0, F.y, F.w, 11.5, 'F'); F.fonte(7.8, true, [255, 255, 255]);
@@ -4473,7 +4485,7 @@ document.addEventListener('DOMContentLoaded', function(){
         if(F.y + h > F.fim){ fechaGrupo(); F.nova(F.titulo, true); F.y += 3; cab(); gIni = F.y; gNome = l.grupo; gSub = l.sub; }
         else if(l.grupo !== gNome){ fechaGrupo(); gIni = F.y; gNome = l.grupo; gSub = l.sub; }
         const my = F.y + h / 2;
-        if(geral){ F.fonte(7.8, false); pdf.text(l.rot, xP + wP / 2, my + 1, {align: 'center'}); } else { F.fonte(8.6, true); pdf.text(l.rot.toUpperCase(), F.x0 + 1.5, my + 1.1); }
+        if(geral){ F.fonte(7.8, false); pdf.text(l.rot, xP + wP / 2, my + 1, {align: 'center'}); } else { F.fonte(8.6, true); pdf.text(l.rot, F.x0 + 1.5, my + 1.1); }
         l.p.n.forEach((v, i) => F.nota(v, xI + wI * i + (wI - 12) / 2, my - 2.7, 12, 5.4));
         F.fonte(7.8, l.p.def.startsWith('Sim')); pdf.text(ld, xD + wD / 2, my + 1 - (ld.length - 1) * 1.65, {align: 'center'});
         F.fonte(7.8, l.p.col === 'Sim'); pdf.text(l.p.col, xC + wC / 2, my + 1, {align: 'center'});
@@ -4495,31 +4507,31 @@ document.addEventListener('DOMContentLoaded', function(){
       return {p, its};
     }).filter(b => b.its.length || b.p.obs);
     if(!blocos.length) return;
-    const wP = 27, wN = 16, wI = 50, xN = F.x0 + wP, xI = xN + wN, xM = xI + wI, wM = F.x1 - xM - 2;
+    const wP = 27, wN = 18, wI = 48, xI = F.x0 + wP, xN = xI + wI, xM = xN + wN, wM = F.x1 - xM - 2;   // V2.98: item antes da nota
     const cab = () => { pdf.setFillColor(38, 54, 52); pdf.rect(F.x0, F.y, F.w, 6, 'F'); F.fonte(8.5, true, [255, 255, 255]); const y = F.y + 4.1; pdf.text('Ponto', F.x0 + wP / 2, y, {align: 'center'}); pdf.text('Nota', xN + wN / 2, y, {align: 'center'}); pdf.text('Item', xI + 2, y); pdf.text('Por que essa nota', xM, y); F.y += 6; };
     const tit = () => { F.y += 3; F.fonte(11, true, [23, 94, 98]); pdf.text('Pontos de atenção e motivo de cada nota', F.x0, F.y + 4); pdf.setDrawColor(168, 194, 86); pdf.setLineWidth(.6); pdf.line(F.x0, F.y + 5.8, F.x1, F.y + 5.8); F.y += 8; };
     if(F.y + 11 + 6 + 14 > F.fim) F.nova(F.titulo, true);
     tit(); cab();
     blocos.forEach(b => {
       let ini = F.y;
-      const rotulo = () => { if(F.y - ini < 4) return; F.fonte(9, true); pdf.text(b.p.rot.toUpperCase(), F.x0 + wP / 2, (ini + F.y) / 2 + 1.1, {align: 'center'}); F.linha(F.x0, F.y, F.x1, true); };
+      const rotulo = () => { if(F.y - ini < 4) return; F.fonte(9, true); pdf.text(b.p.rot, F.x0 + wP / 2, (ini + F.y) / 2 + 1.1, {align: 'center'}); F.linha(F.x0, F.y, F.x1, true); };
       const quebra = h => { if(F.y + h > F.fim){ rotulo(); F.nova(F.titulo, true); F.y += 3; cab(); ini = F.y; } };
       b.its.forEach(o => {
         F.fonte(9, false); const ls = pdf.splitTextToSize(b.p.c[o.i] || '–', wM), h = Math.max(6, ls.length * 3.85 + 2.2);
         quebra(h);
-        F.nota(o.v, xN + 3.5, F.y + (h - 4.8) / 2, 9, 4.8);
+        F.nota(o.v, xN + (wN - 9) / 2, F.y + (h - 4.8) / 2, 9, 4.8);
         F.fonte(9, false); pdf.text(IQA_ITENS_V285[o.i], xI + 2, F.y + h / 2 + 1.1); F.fonte(9, false, [51, 67, 58]); pdf.text(ls, xM, F.y + h / 2 + 1.1 - (ls.length - 1) * 1.9);
-        F.y += h; F.linha(xN, F.y, F.x1);
+        F.y += h; F.linha(xI, F.y, F.x1);
       });
       if(b.p.obs){
-        F.fonte(9, false); const ls = pdf.splitTextToSize(b.p.obs, F.x1 - xN - 42);
+        F.fonte(9, false); const ls = pdf.splitTextToSize(b.p.obs, F.x1 - xI - 42);
         let resto = ls.slice(), prim = true;
         while(resto.length){
           quebra(6);
           const cabem = Math.max(1, Math.floor((F.fim - F.y - 2.2) / 3.85)), pg = resto.splice(0, cabem), h = pg.length * 3.85 + 2.2;
-          pdf.setFillColor(243, 245, 239); pdf.rect(xN, F.y, F.x1 - xN, h, 'F');
-          if(prim){ F.fonte(9, true); pdf.text('Observação do ponto:', xN + 2, F.y + 4.1); prim = false; }
-          F.fonte(9, false); pdf.text(pg, xN + 38, F.y + 4.1); F.y += h;
+          pdf.setFillColor(243, 245, 239); pdf.rect(xI, F.y, F.x1 - xI, h, 'F');
+          if(prim){ F.fonte(9, true); pdf.text('Observação do ponto:', xI + 2, F.y + 4.1); prim = false; }
+          F.fonte(9, false); pdf.text(pg, xI + 38, F.y + 4.1); F.y += h;
         }
       }
       rotulo();
@@ -4532,7 +4544,7 @@ document.addEventListener('DOMContentLoaded', function(){
     F.nova('VISÃO GERAL · IQA DE TODOS OS TALHÕES');
     F.sub([pdfTexto($('f_fazenda').value), fmtDate($('f_data').value), lista.length + ' talhões', linhas.length + ' pontos avaliados'].filter(Boolean).join(' · '));
     F.legenda(); F.grade(linhas, true);
-    const wT = 48, wP = 16, wI = 50, wC = 20, xP = F.x0 + wT, xI = xP + wP, xM = xI + wI, xC = F.x1 - wC;
+    const wT = 48, wP = 20, wI = 50, wC = 20, xP = F.x0 + wT, xI = xP + wP, xM = xI + wI, xC = F.x1 - wC;
     const nivel = [['0', 'Nota 0 · Crítico'], ['3', 'Nota 3 · Ruim'], ['5', 'Nota 5 · Razoável']].map(([v, r]) => {
       const rows = [];
       linhas.forEach(l => {
@@ -4782,7 +4794,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.97', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.98', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5038,7 +5050,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.97',
+    versao: 'V2.98',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
