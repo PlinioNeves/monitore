@@ -2042,7 +2042,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.90</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.91</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3996,7 +3996,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.90</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.91</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4532,7 +4532,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.90', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.91', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -4656,7 +4656,19 @@ document.addEventListener('DOMContentLoaded', function(){
       if(!ativo) return;
       const r = ativo.getBoundingClientRect();
       const w = barra.offsetWidth || 70, h = barra.offsetHeight || 32;
-      barra.style.left = (window.scrollX + r.right - w) + 'px';
+      // V2.91: no meio da tela, na linha do título da caixa (entre "Resumo da área" e o "+ IQA")
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      let x = (vw - w) / 2;
+      let linha = ativo.previousElementSibling;
+      while(linha && linha.hasAttribute && linha.hasAttribute('data-iqa-box')) linha = linha.previousElementSibling;   // pula a ficha do IQA
+      if(linha && linha.children && linha.children.length){
+        const ch = [...linha.children].map(c => c.getBoundingClientRect()).filter(q => q.width);
+        const esq = ch.filter(q => q.left < vw / 2).reduce((m, q) => Math.max(m, q.right), -1);
+        const dir = ch.filter(q => q.left >= vw / 2).reduce((m, q) => Math.min(m, q.left), vw + 1);
+        if(esq > 0 && x < esq + 6) x = esq + 6;            // não encosta no "Resumo da área"
+        if(dir <= vw && x + w > dir - 6) x = Math.max(esq + 6, dir - 6 - w);   // nem no "+ IQA"
+      }
+      barra.style.left = (window.scrollX + x) + 'px';
       barra.style.top = (window.scrollY + r.top - h - 4) + 'px';
     }
     // acende o botão quando a formatação está ligada onde está o cursor
@@ -4749,7 +4761,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.90',
+    versao: 'V2.91',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
