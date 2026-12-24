@@ -1477,6 +1477,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .sb296::-webkit-search-cancel-button,.sb296::-webkit-search-decoration{-webkit-appearance:none;display:none}
   .nv294::placeholder{text-transform:none}
   .nv294::-webkit-search-cancel-button,.nv294::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .fen299{display:flex; align-items:center; gap:6px; background:#eef3e0; border-radius:8px; padding:0 0 0 9px; margin-bottom:8px;}
+  .fen299-t{flex:1; min-width:0; font-size:12.5px; font-weight:700; color:var(--dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .fen299-t b{font-weight:700;} .fen299-t.vazio{font-weight:600; color:#5b6b5e;}
+  .fen299-b{flex:0 0 auto; background:none; border:0; padding:7px 6px 7px 4px; margin:0; font-family:inherit; cursor:pointer;}
+  .fen299-b span{display:block; background:#ffd600; color:#333; border-radius:20px; padding:5px 8px; font-size:10px; font-weight:700; white-space:nowrap;}
+  .fen299-b.ok span{background:var(--dark); color:#fff; padding:5px 10px; font-size:11.5px; font-weight:800; max-width:130px; overflow:hidden; text-overflow:ellipsis;}
+  .fen299-m .nv293-cx{max-height:92vh; overflow:auto;}
+  .fen299-h{margin:9px 16px 5px; font-size:12px; font-weight:800; color:#1b5e5a; text-transform:uppercase;}
+  .fen299-g{display:grid; gap:6px; margin:0 14px;}
+  .fen299-g button{border:1.5px solid #cfd5cb; background:#fff; border-radius:10px; padding:7px 2px; min-height:40px; font-family:inherit; color:var(--dark); cursor:pointer; min-width:0;}
+  .fen299-g button.on{background:#a8c256; border-color:#a8c256;}
+  .fen299-g b{display:block; font-size:14px;} .fen299-g small{display:block; font-size:10px; line-height:1.15; color:#4a5a4f; margin-top:2px;} .fen299-g[style*="repeat(6"] small{font-size:8.5px; letter-spacing:-.2px;}
+  .rd-fen299{background:#eef3e0; color:var(--dark); font-size:12px; font-weight:700; line-height:1.5; padding:8px 12px; text-transform:uppercase;}
+  .rd-fen299 span{display:inline-block; max-width:100%;} .rd-fen299 i{font-style:normal; white-space:pre;}
   .nv293{position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; z-index:300;}
   .nv293-cx{background:#eef0ec; width:100%; max-width:560px; border-radius:18px 18px 0 0; padding:6px 0 18px;}
   .nv293 h3{margin:12px 16px 4px; font-size:17px; color:var(--dark);}
@@ -2096,7 +2110,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.98</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.99</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3375,6 +3389,82 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>`;
   }
 
+  // ---- V2.99: estádio fenológico no Resumo da área — sempre escolhido à mão (o app não calcula) ----
+  const FEN_V299 = {
+    soja: {nome: 'soja', rot: 'SOJA', grupos: [['Vegetativo', 6, [['VE','emergência'],['VC','cotilédone'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10+']]],
+      ['Reprodutivo', 4, [['R1','início da floração'],['R2','floração plena'],['R3','início da vagem'],['R4','vagem formada'],['R5','enchimento de grão'],['R6','grão cheio'],['R7','início da maturação'],['R8','maturação plena']]]]},
+    milho: {nome: 'milho', rot: 'MILHO', grupos: [['Vegetativo', 6, [['VE','emergência'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10'],['V11'],['V12'],['V13'],['V14'],['V15'],['V16+'],['VT','pendão']]],
+      ['Reprodutivo', 3, [['R1','embonecamento'],['R2','bolha d\'água'],['R3','grão leitoso'],['R4','grão pastoso'],['R5','formação do dente'],['R6','maturidade fisiológica']]]]},
+    sorgo: {nome: 'sorgo', rot: 'SORGO', grupos: [['Escala de 0 a 9', 3, [['E0','emergência'],['E1','3 folhas'],['E2','5 folhas'],['E3','diferenciação do ponto de crescimento'],['E4','folha bandeira'],['E5','emborrachamento'],['E6','meia floração'],['E7','grão leitoso'],['E8','grão pastoso'],['E9','maturidade fisiológica']]]]}
+  };
+  const fenListaV299 = k => FEN_V299[k] ? FEN_V299[k].grupos.flatMap(g => g[2]) : [];
+  const fenChaveV299 = c => { const s = String(c || '').trim().toLowerCase(); return ['soja','milho','sorgo'].find(k => s.includes(k)) || ''; };
+  // dados da faixa: cultura, variedade e DAP do cadastro + o estádio escolhido
+  function fenDadosV299(t){
+    const inf = iqaInfoTalhaoV297(t.nome), f = t.fen || {}, doCad = inf.cultura || '';
+    const chave = doCad ? fenChaveV299(doCad) : (f.cult || ''), cultura = doCad || (FEN_V299[f.cult] ? FEN_V299[f.cult].rot : '');
+    let est = '', expl = '';
+    if(chave){
+      const sel = fenListaV299(chave).filter(x => (f.est || []).includes(x[0]) && f.cult === chave);
+      est = sel.map(x => x[0]).join('/'); expl = sel.map(x => x[1]).filter(Boolean).join(' / ');
+    } else est = pdfTexto(f.txt);
+    return {chave, cultura, variedade: inf.variedade || '', dap: inf.dap, est, expl, livre: !!doCad && !chave};
+  }
+  // linha do relatório: [cultura · variedade · DAP] e [estádio], para quebrar inteiro se não couber
+  function fenRelatorioV299(t){
+    if(!t || ehGeralV297(t)) return [];
+    const d = fenDadosV299(t);
+    return [[d.cultura, d.variedade, d.dap != null ? d.dap + ' DAP' : ''].filter(Boolean).join(' · '),
+      d.est ? 'ESTÁDIO FENOLÓGICO: ' + d.est + (d.expl ? ' (' + d.expl.toLocaleUpperCase('pt-BR') + ')' : '') : ''].filter(Boolean);
+  }
+  function fenLinhaHtmlV299(t){
+    const p = fenRelatorioV299(t); if(!p.length) return '';
+    return `<div class="rd-fen299"><span>${p.map(escHtmlText).join('</span><i> · </i><span>')}</span></div>`;
+  }
+  function fenFaixaHtmlV299(t){
+    if(ehGeralV297(t)) return '';
+    const d = fenDadosV299(t), p = [d.cultura, d.variedade, d.dap != null ? d.dap + ' DAP' : ''].filter(Boolean);
+    const meio = d.variedade ? `${escHtmlText(d.cultura)}&nbsp;·&nbsp;<b>${escHtmlText(d.variedade)}</b>${d.dap != null ? '&nbsp;·&nbsp;' + d.dap + ' DAP' : ''}` : escHtmlText(p.join(' · ') || 'Sem plantio cadastrado');
+    return `<div class="fen299" data-fen-faixa="${t.id}"><span class="fen299-t${p.length ? '' : ' vazio'}">${meio}</span><button type="button" class="fen299-b${d.est ? ' ok' : ''}" data-fen-abrir="${t.id}" aria-label="Escolher o estádio fenológico"><span>${d.est ? escHtmlText(d.est) : 'Estádio fenológico'}</span></button></div>`;
+  }
+  // variedade de nome comprido: a letra encolhe um pouco para caber inteira
+  function fenAjustarV299(){
+    document.querySelectorAll('.fen299-t').forEach(e => { e.style.fontSize = ''; if(!e.clientWidth) return; let f = 12.5; while(e.scrollWidth > e.clientWidth && f > 10){ f -= .5; e.style.fontSize = f + 'px'; } });
+  }
+  function fenAtualizarV299(){
+    document.querySelectorAll('[data-fen-faixa]').forEach(e => { const t = talhoes.find(x => x.id === e.dataset.fenFaixa); if(t) e.outerHTML = fenFaixaHtmlV299(t); });
+    fenAjustarV299();
+  }
+  window.addEventListener('resize', fenAjustarV299);
+  document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.tab, [data-talhao-toggle]')) setTimeout(fenAjustarV299, 60); });   // só dá para medir com a aba visível
+  function fenEscolherV299(t){
+    const d0 = fenDadosV299(t); let chave = d0.chave, sel = t.fen && t.fen.cult === chave ? (t.fen.est || []).slice() : [];
+    const m = document.createElement('div'); m.className = 'nv293 fen299-m'; document.body.appendChild(m);
+    const pintar = () => {
+      const c = FEN_V299[chave];
+      const sub = [pdfTexto(t.nome), d0.dap != null ? d0.dap + ' DAP' : ''].filter(Boolean).join(' · ');
+      let h = `<div class="nv293-cx"><h3>Estádio fenológico${c ? ' ' + (chave === 'soja' ? 'da ' : 'do ') + c.nome : ''}</h3><div class="nv293-sub">${escHtmlText(sub)}${sub && !d0.livre ? ' · ' : ''}${d0.livre ? '' : c ? 'toque em um, ou em dois se estiver desuniforme' : 'escolha a cultura'}</div>`;
+      if(!d0.cultura || !d0.chave && !d0.livre || (!iqaInfoTalhaoV297(t.nome).cultura)) h += `<div class="fen299-g" style="grid-template-columns:repeat(3,1fr)">${Object.keys(FEN_V299).map(k => `<button type="button" data-fc="${k}" class="${k === chave ? 'on' : ''}"><b>${FEN_V299[k].rot}</b></button>`).join('')}</div>`;
+      if(d0.livre) h += `<div class="nv293-card"><label>Estádio (${escHtmlText(d0.cultura)})</label><input type="search" enterkeyhint="done" class="nv294" autocomplete="off" maxlength="40" placeholder="Ex.: florescimento" value="${iqaEscV285((t.fen || {}).txt || '')}"></div>`;
+      else if(c) h += c.grupos.map(g => `<div class="fen299-h">${g[0]}</div><div class="fen299-g" style="grid-template-columns:repeat(${g[1]},1fr)">${g[2].map(x => `<button type="button" data-fe="${x[0]}" class="${sel.includes(x[0]) ? 'on' : ''}"><b>${x[0]}</b>${x[1] ? `<small>${x[1]}</small>` : ''}</button>`).join('')}</div>`).join('');
+      h += `<button type="button" class="nv293-ok">Pronto</button><button type="button" class="nv293-x">Cancelar</button></div>`;
+      const topo = m.firstChild ? m.firstChild.scrollTop : 0; m.innerHTML = h; m.firstChild.scrollTop = topo;
+      m.querySelector('.nv293-x').onclick = () => m.remove();
+      m.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { if(chave !== b.dataset.fc){ chave = b.dataset.fc; sel = []; } pintar(); });
+      m.querySelectorAll('[data-fe]').forEach(b => b.onclick = () => { const k = b.dataset.fe; sel = sel.includes(k) ? sel.filter(x => x !== k) : sel.concat(k).slice(-2); pintar(); });
+      m.querySelector('.nv293-ok').onclick = () => {
+        const i = m.querySelector('input'), ord = fenListaV299(chave).map(x => x[0]);
+        t.fen = d0.livre ? {txt: i.value.trim().toLocaleUpperCase('pt-BR')} : {cult: chave, est: ord.filter(x => sel.includes(x))};
+        m.remove(); fenAtualizarV299(); markDirty();
+      };
+    };
+    m.addEventListener('click', e => { if(e.target === m) m.remove(); });
+    pintar();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fen-abrir]'); if(!b) return; const t = talhoes.find(x => x.id === b.dataset.fenAbrir); if(t) fenEscolherV299(t); });
+  $('f_data').addEventListener('change', fenAtualizarV299);   // o DAP é contado até a data da visita
+  const fenTemV299 = t => !!(t && t.fen && fenDadosV299(t).est);
+
   function daninhasFormHtml(t){
     if(!t.daninhas || !t.daninhas.linhas) t.daninhas = defaultDaninhas();
     const d = t.daninhas;
@@ -3386,6 +3476,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <button type="button" class="btn-iqa-v285" data-iqa-btn="${t.id}" style="background:var(--dark); border:1.5px solid var(--dark); color:#fff; font-size:11px; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; padding:7px 14px; border-radius:20px; cursor:pointer; font-family:inherit;">${t.iqa && t.iqa.on ? '− IQA' : '+ IQA'}</button>
           </div>
           <div data-iqa-box="${t.id}">${iqaHtmlV285(t)}</div>
+          ${fenFaixaHtmlV299(t)}
           <div class="dw-resumo-text editor-rico" data-dw-resumo data-editor-rico contenteditable="true" data-placeholder="Escreva um resumo da área...">${d.resumo || ''}</div>
         </div>
       </div>`;
@@ -3410,22 +3501,20 @@ document.addEventListener('DOMContentLoaded', function(){
   // V2.98: número do próximo ponto in loco = maior número do talhão + 1 (conta os da visita guiada ainda não importados e os que ficaram em fotos)
   function iqaProxNumV298(t){
     const ns = iqaDadosV285(t).extra.map(e => Number(e.num)).concat(iqaGuiaDisponiveisV287(t).map(p => Number(p.num)),
-      (t.items || []).map(it => { const m = it.iqa && /^P(\d+) in loco/.exec(it.iqa.rotulo || ''); return m ? Number(m[1]) : 0; }));
+      (t.items || []).map(it => { const m = it.iqa && /^P(\d+) /.exec(it.iqa.rotulo || ''); return m ? Number(m[1]) : 0; }));
     return Math.max(0, ...ns.filter(x => x > 0)) + 1;
   }
   function iqaPontosV285(t){
     const q = iqaDadosV285(t);
     return q.extra.map(e => {
-      if(e.guia) return {key: e.id, titulo: 'P' + e.num, num: e.num, cor: e.tipo === 'ref' ? '#1b6b2e' : '#b71c1c', rm: true};
-      if(e.num == null){   // ponto criado antes da V2.98: ganha número fixo e a legenda das fotos dele acompanha
-        e.num = iqaProxNumV298(t);
-        (t.items || []).forEach(it => { if(it.iqa && it.iqa.ponto === e.id){
-          const novo = 'P' + e.num + ' in loco', velho = it.iqa.rotulo || '';
-          if(velho && String(it.caption || '').startsWith('IQA · ' + velho)) it.caption = 'IQA · ' + novo + it.caption.slice(('IQA · ' + velho).length);
-          it.iqa.rotulo = novo;
-        } });
-      }
-      return {key: e.id, titulo: 'P' + e.num + ' in loco', num: e.num, cor: '#5d6b69', rm: true};
+      if(!e.guia && e.num == null) e.num = iqaProxNumV298(t);   // ponto criado antes da V2.98: ganha número fixo
+      const titulo = 'P' + e.num + (e.guia ? ' guiado' : ' in loco');
+      (t.items || []).forEach(it => { if(it.iqa && it.iqa.ponto === e.id && it.iqa.rotulo !== titulo){   // fotos já tiradas acompanham o nome do ponto
+        const velho = it.iqa.rotulo || '';
+        if(velho && String(it.caption || '').startsWith('IQA · ' + velho)) it.caption = 'IQA · ' + titulo + it.caption.slice(('IQA · ' + velho).length);
+        it.iqa.rotulo = titulo;
+      } });
+      return {key: e.id, titulo, num: e.num, cor: !e.guia ? '#5d6b69' : e.tipo === 'ref' ? '#1b6b2e' : '#b71c1c', rm: true};
     });
   }
   function iqaTemDadoV285(d){ return !!d && (Object.keys(d.n || {}).length || d.def || d.col || d.nut || d.obs || (d.terc && d.terc.length)); }
@@ -3620,7 +3709,9 @@ document.addEventListener('DOMContentLoaded', function(){
         markDirty();
       });
     });
+    fenAjustarV299();
     list.querySelectorAll('[data-talhao-name]').forEach(inp=>{
+      inp.addEventListener('change', fenAtualizarV299);
       inp.addEventListener('input', ()=>{
         const t = talhoes.find(x=>x.id===inp.dataset.talhaoName);
         if(t){ t.nome = inp.value; markDirty(); }
@@ -4055,7 +4146,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div><div class="k">Município</div><div class="v">${escHtmlText(d.f_municipio) || '—'}</div></div>
         <div><div class="k">Técnico</div><div class="v">${escHtmlText(d.f_responsavel) || '—'}</div></div>
         <div><div class="k">Data</div><div class="v">${fmtDate(d.f_data)}</div></div>
-        <div><div class="k">Talhões</div><div class="v">${talhoes.filter(t => !t.geral && ((t.items || []).length || daninhaTemFilhoPreenchido(t) || (window.__mapa && window.__mapa.talhoesComPontos().includes(t.nome)))).length}</div></div>
+        <div><div class="k">Talhões</div><div class="v">${talhoes.filter(t => !ehGeralV297(t) && ((t.items || []).length || daninhaTemFilhoPreenchido(t) || iqaPreenchidosV297(t).length || fenTemV299(t) || (window.__mapa && window.__mapa.talhoesComPontos().includes(t.nome)))).length}</div></div>
       </div>
       ${richTemTexto(d.f_resumo_geral) ? `<div class="report-geral"><div class="rg-title">Resumo geral da visita</div><div class="rg-body">${d.f_resumo_geral.trim()}</div></div>` : ''}
       </div>
@@ -4063,7 +4154,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.98</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.99</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4154,7 +4245,10 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   function daninhasReportHtml(t, blockId){
-    if(!daninhaTemFilhoPreenchido(t)) return '';
+    if(!daninhaTemFilhoPreenchido(t)){   // V2.99: talhão só com o estádio (sem resumo, fotos, pontos ou IQA) também sai
+      const soFen = fenTemV299(t) && !t.items.length && !iqaPreenchidosV297(t).length && !(window.__mapa && window.__mapa.itensPontos && window.__mapa.itensPontos(t.nome, t.items).length);
+      return soFen ? `<div class="report-daninhas" id="${blockId}"><div class="rd-talhao-name">${talhaoLabel(t)}</div>${fenLinhaHtmlV299(t)}</div>` : '';
+    }
     const rows = []; // levantamento de plantas daninhas removido — só o resumo da área entra no relatório
     const resumo = richTemTexto(t.daninhas.resumo) ? t.daninhas.resumo.trim() : '';
     const locLabelMap = {isoladas:'Isoladas', reboleiras:'Reboleiras', carreadores:'Carreadores', bordaduras:'Bordaduras', espalhada:'Espalhada', area_total:'Área Total'};
@@ -4184,6 +4278,7 @@ document.addEventListener('DOMContentLoaded', function(){
     return `
       <div class="report-daninhas" id="${blockId}">
         <div class="rd-talhao-name">${talhaoLabel(t)}</div>
+        ${fenLinhaHtmlV299(t)}
         <div class="rd-title">Resumo da área</div>
         ${rows.length ? `
         <table class="rd-table">
@@ -4208,7 +4303,7 @@ document.addEventListener('DOMContentLoaded', function(){
     // Ordem de visita: o 1º talhão criado vem primeiro (na tela o mais novo fica em cima)
     const ordemVisita = [...talhoes].sort((a,b)=> (a.seq && b.seq) ? a.seq - b.seq : 0);
     const temPonto = t => window.__mapa && window.__mapa.itensPontos && window.__mapa.itensPontos(t.nome, t.items).length > 0;
-    const talhoesRelevantes = ordemVisita.filter(t => t.items.length || daninhaTemFilhoPreenchido(t) || temPonto(t) || iqaPreenchidosV297(t).length);
+    const talhoesRelevantes = ordemVisita.filter(t => t.items.length || daninhaTemFilhoPreenchido(t) || temPonto(t) || iqaPreenchidosV297(t).length || fenTemV299(t));
     if(!talhoesRelevantes.length) return '<p style="color:#8a876f;">Nenhum registro adicionado ainda.</p>';
     return talhoesRelevantes.map((t, tIdx)=>{
       const daninhasElId = `reportDaninhas${tIdx}`;
@@ -4241,7 +4336,7 @@ document.addEventListener('DOMContentLoaded', function(){
         itemEnd: reportFlatItems.length
       });
       return `
-        ${daninhasHtml ? '' : `<div class="report-talhao-title" style="font-size:12px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 8px; padding-bottom:6px; border-bottom:2px solid var(--green);">${talhaoLabel(t)}</div>`}
+        ${daninhasHtml ? '' : `<div class="report-talhao-title" style="font-size:12px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 8px; padding-bottom:6px; border-bottom:2px solid var(--green);">${talhaoLabel(t)}</div>${fenLinhaHtmlV299(t)}`}
         ${daninhasHtml}
         ${itemsHtml}
         ${(k => k ? `<div style="margin:8px 0 14px; padding:10px 12px; border:1px solid var(--border); border-left:4px solid var(--green); border-radius:8px; font-size:13px;"><b>IQA</b> · ${k} ${k === 1 ? 'ponto avaliado' : 'pontos avaliados'}. A ficha sai no PDF.</div>` : '')(iqaPreenchidosV297(t).length)}
@@ -4429,7 +4524,7 @@ document.addEventListener('DOMContentLoaded', function(){
       const sf = t.safra || {}, data = $('f_data').value;
       let dap = null;
       if(sf.plantio && data){ const k = Math.round((new Date(data + 'T12:00:00') - new Date(sf.plantio + 'T12:00:00')) / 864e5); if(k >= 0) dap = k; }
-      return {ha: t.area ? Number(t.area).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' ha' : '', cultura: pdfTexto(sf.cultura), dap};
+      return {ha: t.area ? Number(t.area).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' ha' : '', cultura: pdfTexto(sf.cultura), variedade: pdfTexto(sf.variedade), dap};
     }catch(_){ return {}; }
   }
   // desenhista de uma folha deitada; quebra de página repete o título e o cabeçalho
@@ -4496,10 +4591,10 @@ document.addEventListener('DOMContentLoaded', function(){
     return F;
   }
   // folha(s) do IQA de um talhão: notas (uma linha por ponto) e, embaixo, o motivo de cada nota por ponto
-  function iqaPdfTalhaoV297(pdf, m, nome, pts){
+  function iqaPdfTalhaoV297(pdf, m, nome, pts, t){
     const F = iqaFolhaV297(pdf, m), inf = iqaInfoTalhaoV297(nome), rotNome = pdfTexto(nome) || 'TALHÃO';
     F.nova(rotNome + ' · IQA (Índice de Qualidade Agronômica)');
-    F.sub([inf.ha, fmtDate($('f_data').value), inf.cultura, inf.dap != null ? inf.dap + ' DAP' : '', pts.length + (pts.length === 1 ? ' ponto avaliado' : ' pontos avaliados')].filter(Boolean).join(' · '));
+    F.sub([inf.ha, fmtDate($('f_data').value), ...(t ? fenRelatorioV299(t) : []).map(pdfTexto), pts.length + (pts.length === 1 ? ' ponto avaliado' : ' pontos avaliados')].filter(Boolean).join(' · '));
     F.legenda();
     F.grade(pts.map(p => ({grupo: p.rot, rot: p.rot, p})), false);
     const blocos = pts.map(p => {
@@ -4606,13 +4701,19 @@ document.addEventListener('DOMContentLoaded', function(){
       const maxBlockHeight = pageHeight - mT - mB - footerReserve;
       // página inteira já pronta (clima, comparação): cabe dentro das margens, sem esticar
       // V2.75: faixa verde com o nome do talhão no começo de cada talhão (quando não há resumo da área)
-      let faixaPendente = null;
+      let faixaPendente = null, faixaTV299 = null;
       const faixaTalhao = () => {
         if(!faixaPendente) return 0;
         const nomeF = pdfTexto(faixaPendente) || 'TALHÃO'; faixaPendente = null;
         pdf.setFillColor(168, 194, 86); pdf.roundedRect(mL, mT, pageWidth - mL - mR, 9, 1.5, 1.5, 'F');
         pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.setTextColor(31, 43, 41); pdf.text(nomeF, mL + 4, mT + 6.2);
-        return 13;
+        const fen = (faixaTV299 ? fenRelatorioV299(faixaTV299) : []).map(pdfTexto).filter(Boolean); faixaTV299 = null;
+        if(!fen.length) return 13;
+        pdf.setFontSize(9); const larg = pageWidth - mL - mR - 8, junto = fen.join(' · ');
+        const ls = pdf.getTextWidth(junto) <= larg ? [junto] : fen.flatMap(x => pdf.splitTextToSize(x, larg)), h = ls.length * 4 + 2.6;
+        pdf.setFillColor(238, 243, 224); pdf.rect(mL, mT + 9, pageWidth - mL - mR, h, 'F'); pdf.setTextColor(38, 54, 52);
+        ls.forEach((x, i) => pdf.text(x, mL + 4, mT + 13.2 + i * 4));
+        return 13 + h;
       };
       const encaixarPagina = async (url) => {
         const off = faixaTalhao();
@@ -4664,6 +4765,7 @@ document.addEventListener('DOMContentLoaded', function(){
         const el = block.hasDaninhas ? document.getElementById(block.daninhasElId) : null;
         let sobraPrimeiraV282 = null;
         faixaPendente = el ? null : (block.nome || (registros[0] && registros[0].nome) || '');
+        faixaTV299 = el ? null : block.t;
         if(el){
           novaPaginaRetrato();
           const usableW = pageWidth - mL - mR;
@@ -4745,7 +4847,7 @@ document.addEventListener('DOMContentLoaded', function(){
         for(const r of luzInteiras) await desenharInteira(r);   // luminosidade por último
         // V2.97: IQA = última parte do talhão (ficha deitada + fotos do IQA, 4 por página)
         if(iqaPtsV297.length){
-          iqaPdfTalhaoV297(pdf, medV297, block.nome, iqaPtsV297); faixaPendente = null; await pausa();
+          iqaPdfTalhaoV297(pdf, medV297, block.nome, iqaPtsV297, block.t); faixaPendente = null; await pausa();
           for(const grupo of chunk(iqaFotosV297, 4)){ novaPaginaRetrato(); for(let i = 0; i < grupo.length; i++) await desenharNaCelula(grupo[i], i % 2, Math.floor(i / 2)); await pausa(); }
         }
         if(!iqaGeralFeitoV297 && ehGeralV297(block.t)){ iqaPdfGeralV297(pdf, medV297, iqaTodosV297); iqaGeralFeitoV297 = true; await pausa(); }
@@ -4794,7 +4896,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.98', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.99', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5050,7 +5152,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.98',
+    versao: 'V2.99',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
