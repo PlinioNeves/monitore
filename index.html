@@ -2110,7 +2110,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.99</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.100</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -3395,7 +3395,7 @@ document.addEventListener('DOMContentLoaded', function(){
       ['Reprodutivo', 4, [['R1','início da floração'],['R2','floração plena'],['R3','início da vagem'],['R4','vagem formada'],['R5','enchimento de grão'],['R6','grão cheio'],['R7','início da maturação'],['R8','maturação plena']]]]},
     milho: {nome: 'milho', rot: 'MILHO', grupos: [['Vegetativo', 6, [['VE','emergência'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10'],['V11'],['V12'],['V13'],['V14'],['V15'],['V16+'],['VT','pendão']]],
       ['Reprodutivo', 3, [['R1','embonecamento'],['R2','bolha d\'água'],['R3','grão leitoso'],['R4','grão pastoso'],['R5','formação do dente'],['R6','maturidade fisiológica']]]]},
-    sorgo: {nome: 'sorgo', rot: 'SORGO', grupos: [['Escala de 0 a 9', 3, [['E0','emergência'],['E1','3 folhas'],['E2','5 folhas'],['E3','diferenciação do ponto de crescimento'],['E4','folha bandeira'],['E5','emborrachamento'],['E6','meia floração'],['E7','grão leitoso'],['E8','grão pastoso'],['E9','maturidade fisiológica']]]]}
+    sorgo: {nome: 'sorgo', rot: 'SORGO', grupos: [['Escala de 0 a 9', 3, [['E0','emergência'],['E1','3 folhas'],['E2','5 folhas'],['E3','diferenciação do ponto de crescimento'],['E4','folha bandeira'],['E5','emborrachamento'],['E6','meia floração'],['E7','grão pastoso mole'],['E8','grão pastoso duro'],['E9','maturidade fisiológica']]]]}
   };
   const fenListaV299 = k => FEN_V299[k] ? FEN_V299[k].grupos.flatMap(g => g[2]) : [];
   const fenChaveV299 = c => { const s = String(c || '').trim().toLowerCase(); return ['soja','milho','sorgo'].find(k => s.includes(k)) || ''; };
@@ -4154,7 +4154,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.99</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.100</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4896,7 +4896,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.99', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.100', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5152,7 +5152,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.99',
+    versao: 'V2.100',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
