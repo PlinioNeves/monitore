@@ -1488,7 +1488,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .fen299-g{display:grid; gap:6px; margin:0 14px;}
   .fen299-g button{border:1.5px solid #cfd5cb; background:#fff; border-radius:10px; padding:7px 2px; min-height:40px; font-family:inherit; color:var(--dark); cursor:pointer; min-width:0;}
   .fen299-g button.on{background:#a8c256; border-color:#a8c256;}
-  .fen299-g b{display:block; font-size:14px;} .fen299-g small{display:block; font-size:10px; line-height:1.15; color:#4a5a4f; margin-top:2px;} .fen299-g[style*="repeat(6"] small{font-size:8.5px; letter-spacing:-.2px;}
+  .fen299-g b{display:block; font-size:14px;}
+  .fen299-tit{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .fen299-q{flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:2px solid var(--dark); background:#fff; color:var(--dark); font-weight:800; font-size:16px; font-family:inherit; cursor:pointer;}
+  .fen299-q.on{background:var(--dark); color:#fff;}
+  .fen299-aj{display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin:7px 14px 0; background:#fff; border-radius:10px; padding:9px 12px; font-size:12px; line-height:1.3; color:#33433a;}
+  .fen299-aj b{color:var(--dark);} .fen299-aj .n{grid-column:1/-1; color:#5b6b5e;}
   .rd-fen299{background:#eef3e0; color:var(--dark); font-size:12px; font-weight:700; line-height:1.5; padding:8px 12px; text-transform:uppercase;}
   .rd-fen299 span{display:inline-block; max-width:100%;} .rd-fen299 i{font-style:normal; white-space:pre;}
   .nv293{position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; z-index:300;}
@@ -3391,14 +3396,16 @@ document.addEventListener('DOMContentLoaded', function(){
 
   // ---- V2.99: estádio fenológico no Resumo da área — sempre escolhido à mão (o app não calcula) ----
   const FEN_V299 = {
-    soja: {nome: 'soja', rot: 'SOJA', grupos: [['Vegetativo', 6, [['VE','emergência'],['VC','cotilédone'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10+']]],
+    soja: {nota: 'V1, V2, V3…: número de nós com a folha aberta', nome: 'soja', rot: 'SOJA', grupos: [['Vegetativo', 6, [['VE','emergência'],['VC','cotilédone'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10+']]],
       ['Reprodutivo', 4, [['R1','início da floração'],['R2','floração plena'],['R3','início da vagem'],['R4','vagem formada'],['R5','enchimento de grão'],['R6','grão cheio'],['R7','início da maturação'],['R8','maturação plena']]]]},
-    milho: {nome: 'milho', rot: 'MILHO', grupos: [['Vegetativo', 6, [['VE','emergência'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10'],['V11'],['V12'],['V13'],['V14'],['V15'],['V16+'],['VT','pendão']]],
-      ['Reprodutivo', 3, [['R1','embonecamento'],['R2','bolha d\'água'],['R3','grão leitoso'],['R4','grão pastoso'],['R5','formação do dente'],['R6','maturidade fisiológica']]]]},
-    sorgo: {nome: 'sorgo', rot: 'SORGO', grupos: [['Escala de 0 a 9', 3, [['E0','emergência'],['E1','3 folhas'],['E2','5 folhas'],['E3','diferenciação do ponto de crescimento'],['E4','folha bandeira'],['E5','emborrachamento'],['E6','meia floração'],['E7','grão pastoso mole'],['E8','grão pastoso duro'],['E9','maturidade fisiológica']]]]}
+    milho: {nota: 'V1, V2, V3…: número de folhas desenvolvidas', nome: 'milho', rot: 'MILHO', grupos: [['Vegetativo', 6, [['VE','emergência'],['V1'],['V2'],['V3'],['V4'],['V5'],['V6'],['V7'],['V8'],['V9'],['V10'],['V11'],['V12'],['V13'],['V14'],['V15'],['V16+'],['VT','pendão']]],
+      ['Reprodutivo', 6, [['R1','embonecamento'],['R2','grão bolha d\'água'],['R3','grão leitoso'],['R4','grão pastoso'],['R5','formação do dente'],['R6','maturidade fisiológica']]]]},
+    feijao: {nome: 'feijão', rot: 'FEIJÃO', grupos: [['Vegetativo', 5, [['V0','germinação'],['V1','emergência'],['V2','folhas primárias abertas'],['V3','1º trifólio aberto'],['V4','3º trifólio aberto']]],
+      ['Reprodutivo', 5, [['R5','pré-floração'],['R6','floração'],['R7','formação das vagens'],['R8','enchimento das vagens'],['R9','maturidade fisiológica']]]]},   // escala CIAT (Fernández et al., 1986), usada pela Embrapa
+    sorgo: {nome: 'sorgo', rot: 'SORGO', grupos: [['Escala de 0 a 9', 5, [['E0','emergência'],['E1','3 folhas'],['E2','5 folhas'],['E3','diferenciação do ponto de crescimento'],['E4','folha bandeira'],['E5','emborrachamento'],['E6','meia floração'],['E7','grão pastoso mole'],['E8','grão pastoso duro'],['E9','maturidade fisiológica']]]]}
   };
   const fenListaV299 = k => FEN_V299[k] ? FEN_V299[k].grupos.flatMap(g => g[2]) : [];
-  const fenChaveV299 = c => { const s = String(c || '').trim().toLowerCase(); return ['soja','milho','sorgo'].find(k => s.includes(k)) || ''; };
+  const fenChaveV299 = c => { const s = String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); return Object.keys(FEN_V299).find(k => s.includes(k)) || ''; };
   // dados da faixa: cultura, variedade e DAP do cadastro + o estádio escolhido
   function fenDadosV299(t){
     const inf = iqaInfoTalhaoV297(t.nome), f = t.fen || {}, doCad = inf.cultura || '';
@@ -3406,7 +3413,7 @@ document.addEventListener('DOMContentLoaded', function(){
     let est = '', expl = '';
     if(chave){
       const sel = fenListaV299(chave).filter(x => (f.est || []).includes(x[0]) && f.cult === chave);
-      est = sel.map(x => x[0]).join('/'); expl = sel.map(x => x[1]).filter(Boolean).join(' / ');
+      est = sel.map(x => x[0]).join('/') || pdfTexto(f.txt); expl = sel.map(x => x[1]).filter(Boolean).join(' / ');
     } else est = pdfTexto(f.txt);
     return {chave, cultura, variedade: inf.variedade || '', dap: inf.dap, est, expl, livre: !!doCad && !chave};
   }
@@ -3438,18 +3445,19 @@ document.addEventListener('DOMContentLoaded', function(){
   window.addEventListener('resize', fenAjustarV299);
   document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.tab, [data-talhao-toggle]')) setTimeout(fenAjustarV299, 60); });   // só dá para medir com a aba visível
   function fenEscolherV299(t){
-    const d0 = fenDadosV299(t); let chave = d0.chave, sel = t.fen && t.fen.cult === chave ? (t.fen.est || []).slice() : [];
+    const d0 = fenDadosV299(t); let chave = d0.chave, sel = t.fen && t.fen.cult === chave ? (t.fen.est || []).slice() : [], ajuda = false;
     const m = document.createElement('div'); m.className = 'nv293 fen299-m'; document.body.appendChild(m);
     const pintar = () => {
       const c = FEN_V299[chave];
       const sub = [pdfTexto(t.nome), d0.dap != null ? d0.dap + ' DAP' : ''].filter(Boolean).join(' · ');
-      let h = `<div class="nv293-cx"><h3>Estádio fenológico${c ? ' ' + (chave === 'soja' ? 'da ' : 'do ') + c.nome : ''}</h3><div class="nv293-sub">${escHtmlText(sub)}${sub && !d0.livre ? ' · ' : ''}${d0.livre ? '' : c ? 'toque em um, ou em dois se estiver desuniforme' : 'escolha a cultura'}</div>`;
-      if(!d0.cultura || !d0.chave && !d0.livre || (!iqaInfoTalhaoV297(t.nome).cultura)) h += `<div class="fen299-g" style="grid-template-columns:repeat(3,1fr)">${Object.keys(FEN_V299).map(k => `<button type="button" data-fc="${k}" class="${k === chave ? 'on' : ''}"><b>${FEN_V299[k].rot}</b></button>`).join('')}</div>`;
+      let h = `<div class="nv293-cx"><h3 class="fen299-tit"><span>Estádio fenológico${c ? ' ' + (chave === 'soja' ? 'da ' : 'do ') + c.nome : ''}</span>${c && !d0.livre ? `<button type="button" class="fen299-q${ajuda ? ' on' : ''}" aria-label="O que é cada estádio">?</button>` : ''}</h3><div class="nv293-sub">${escHtmlText(sub)}${sub && !d0.livre ? ' · ' : ''}${d0.livre ? '' : c ? 'toque em um, ou em dois se estiver desuniforme' : 'escolha a cultura'}</div>`;
+      if(!d0.cultura || !d0.chave && !d0.livre || (!iqaInfoTalhaoV297(t.nome).cultura)) h += `<div class="fen299-g" style="grid-template-columns:repeat(4,1fr)">${Object.keys(FEN_V299).map(k => `<button type="button" data-fc="${k}" class="${k === chave ? 'on' : ''}"><b>${FEN_V299[k].rot}</b></button>`).join('')}</div>`;
       if(d0.livre) h += `<div class="nv293-card"><label>Estádio (${escHtmlText(d0.cultura)})</label><input type="search" enterkeyhint="done" class="nv294" autocomplete="off" maxlength="40" placeholder="Ex.: florescimento" value="${iqaEscV285((t.fen || {}).txt || '')}"></div>`;
-      else if(c) h += c.grupos.map(g => `<div class="fen299-h">${g[0]}</div><div class="fen299-g" style="grid-template-columns:repeat(${g[1]},1fr)">${g[2].map(x => `<button type="button" data-fe="${x[0]}" class="${sel.includes(x[0]) ? 'on' : ''}"><b>${x[0]}</b>${x[1] ? `<small>${x[1]}</small>` : ''}</button>`).join('')}</div>`).join('');
+      else if(c) h += c.grupos.map(g => `<div class="fen299-h">${g[0]}</div><div class="fen299-g" style="grid-template-columns:repeat(${g[1]},1fr)">${g[2].map(x => `<button type="button" data-fe="${x[0]}" class="${sel.includes(x[0]) ? 'on' : ''}"><b>${x[0]}</b></button>`).join('')}</div>${ajuda ? `<div class="fen299-aj">${g[2].filter(x => x[1]).map(x => `<div><b>${x[0]}</b> ${x[1]}</div>`).join('')}${c.nota && g[0] === 'Vegetativo' ? `<div class="n">${c.nota}</div>` : ''}</div>` : ''}`).join('');
       h += `<button type="button" class="nv293-ok">Pronto</button><button type="button" class="nv293-x">Cancelar</button></div>`;
       const topo = m.firstChild ? m.firstChild.scrollTop : 0; m.innerHTML = h; m.firstChild.scrollTop = topo;
       m.querySelector('.nv293-x').onclick = () => m.remove();
+      const bq = m.querySelector('.fen299-q'); if(bq) bq.onclick = () => { ajuda = !ajuda; pintar(); };   // V2.100: significado só quando pede
       m.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { if(chave !== b.dataset.fc){ chave = b.dataset.fc; sel = []; } pintar(); });
       m.querySelectorAll('[data-fe]').forEach(b => b.onclick = () => { const k = b.dataset.fe; sel = sel.includes(k) ? sel.filter(x => x !== k) : sel.concat(k).slice(-2); pintar(); });
       m.querySelector('.nv293-ok').onclick = () => {
