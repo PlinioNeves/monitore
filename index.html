@@ -1785,7 +1785,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cl-sel-top{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em;}
   /* V2.108: título do período e botão de levantar em destaque */
   .cl-sel-top span{color:var(--teal); font-size:13px; border-left:4px solid #a8c256; padding-left:8px; line-height:1.25;}
-  #mpBtnClima{background:var(--dark); color:#fff; padding:12px 8px; font-size:14px;}
+  #mpBtnClima{background:var(--teal); border-color:var(--teal); color:#fff; padding:12px 8px; font-size:14px;}
+  .cl-sel-top:has(+ #mpClimaPer){margin:10px -8px 0 !important; padding:8px 8px 6px; background:#e3ebd3; border-radius:12px 12px 0 0;}
+  .cl-sel-top:has(+ #mpClimaPer) span{border:0; padding:0; color:var(--dark);}
+  #mpClimaPer{margin:0 -8px; padding:0 8px 10px; background:#e3ebd3; border-radius:0 0 12px 12px;}
   /* V2.108: segurar o ponto no mapa abre Mover / Excluir */
   #mpMap .leaflet-marker-icon{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
   .menu108 .leaflet-popup-content-wrapper{background:var(--dark); color:#fff; border-radius:14px; padding:0; box-shadow:0 4px 16px rgba(0,0,0,.4);}
