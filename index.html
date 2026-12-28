@@ -1920,8 +1920,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-camadas{display:flex; flex-wrap:nowrap; gap:4px; margin:4px 0 8px;}
   .mp-camadas button{flex:1 1 0; min-width:0; min-height:40px; line-height:1.15; white-space:normal !important; display:flex; align-items:center; justify-content:center; text-align:center; padding:4px 2px; border:2px solid var(--dark); border-radius:8px; background:#fff; color:var(--dark); font-size:11px; letter-spacing:-.2px; overflow:hidden; text-overflow:ellipsis; font-weight:800; cursor:pointer; white-space:nowrap;}
   .mp-camadas button.on{background:var(--green); border-color:var(--green);}
-  .mp-camadas.com-zonas{gap:3px;}
-  .mp-camadas.com-zonas button{font-size:10px !important; letter-spacing:-.4px; padding:3px 1px !important; min-height:44px;}
+  /* V2.110: camadas em duas linhas de 5; o "?" ocupa a 10ª casa */
+  .mp-camadas.com-zonas{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px;}
+  .mp-camadas-row{position:relative;}
+  .mp-camadas-row > .mp-q{position:absolute; right:calc(10% - 14px); bottom:16px; margin:0;}
+  .mp-camadas.com-zonas button{font-size:11px !important; letter-spacing:-.2px; padding:3px 2px !important; min-height:40px;}
   .mp-leg-zonas{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:11.5px; margin:4px 0 2px; color:#1f2b29;}
   .mp-leg-zonas.hidden{display:none;}
   .mp-leg-zonas i{display:inline-block; width:12px; height:12px; border:1px solid #555; border-radius:2px; vertical-align:-2px; margin-right:4px;}
@@ -2377,6 +2380,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <dt>NDRE</dt><dd>Usa a banda <i>red-edge</i>. Mais sensível ao <b>teor de clorofila/nitrogênio</b> e continua diferenciando quando o NDVI já saturou. Bom para lavoura no fechamento.</dd>
               <dt>NDMI (umidade)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
               <dt>RVI (radar)</dt><dd><i>Radar Vegetation Index</i>, do satélite de <b>radar</b>: <b>enxerga através das nuvens</b>. Mostra vigor e biomassa pela forma como a lavoura devolve o sinal do radar (verde = mais biomassa). Vem da passagem mais próxima da data escolhida (até 6 dias), por isso tem <b>data própria</b>. Use quando a imagem vier com nuvem. A imagem é mais "granulada" que as outras imagens. <b>Toque de novo no botão RVI</b> para alternar para o <b>RVI 30m</b> (média de 3×3 pixels): sem o granulado, mais fácil de ler, mas com menos detalhe. Com a lavoura ainda aberta, o radar mostra mais o <b>solo</b> (umidade, rugosidade) do que a planta.</dd>
+              <dt>Relevo</dt><dd>Mostra a <b>altitude</b> dentro do talhão: <b>azul = baixada</b>, <b>marrom = parte alta</b>. As <b>setinhas</b> apontam para onde a água escorre e a <b>linha azul</b> é o caminho por onde ela se junta. <b>Toque de novo</b> para ver só a altimetria. Use para ver se a mancha do NDVI cai na baixada (botão de comparar). O dado é de 30 em 30 metros: serve para o desenho geral do terreno, <b>não para curva de nível, terraço ou drenagem</b>. Em talhão muito plano o caminho da água pode sair errado, e onde tem mata ele mede a copa. Não muda com a data. Precisa de internet só na primeira vez. Fonte: Copernicus DEM (© DLR e Airbus, União Europeia/ESA), via Mapterhorn.</dd>
               <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI de 1º de novembro a 31 de dezembro</b>, fase inicial da lavoura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>Zonas NDRE</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDRE de dezembro a janeiro</b>, com a lavoura já fechada, quando o NDVI satura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (vigor no pico, nitrogênio); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>False Color (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
@@ -6391,6 +6395,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
   CAMADAS.zr  = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (5 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
   CAMADAS.zr3 = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (3 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
+  CAMADAS.rel  = {curto: 'Relevo', titulo: 'Relevo e caminho da água', dica: 'azul = baixada, marrom = parte alta; setas = para onde a água escorre; linha azul = por onde ela se junta'};
+  CAMADAS.rel2 = {curto: 'Relevo', titulo: 'Relevo (altimetria)', dica: 'azul = baixada, marrom = parte alta'};
+  const ehRel = k => k === 'rel' || k === 'rel2';
+  const COR_REL = [[10,45,150],[30,135,225],[120,215,235],[255,238,110],[245,140,25],[115,40,5]];
+  function corRel(t){ t = Math.max(0, Math.min(.99999, t)) * (COR_REL.length - 1); const i = t | 0, f = t - i, a = COR_REL[i], b = COR_REL[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  const corCamada = (k, t) => ehRel(k) ? corRel(t) : corNdvi(t);
+  const FUNDO_REL = 'linear-gradient(90deg,' + COR_REL.map(c => 'rgb(' + c.join(',') + ')').join(',') + ')';
+  const fmtAlt = (v, d) => v.toFixed(d ? 1 : 0).replace('.', ',');
+  const txtRel = R => { const d = R.max - R.min < 10; return {min: fmtAlt(R.min, d) + ' m', max: fmtAlt(R.max, d) + ' m', des: fmtAlt(R.max - R.min, d) + ' m'}; };
+  const relDe = o => { const L = o && o.camadas && (o.camadas.rel || o.camadas.rel2); return L ? L.rel : null; };
+  const botaoRelevo = atual => `<button type="button" data-rel="1" class="${ehRel(atual) ? 'on' : ''}" title="Toque de novo para tirar ou voltar as setinhas da água">Relevo</button>`;
   const ehZona = k => k === 'zn' || k === 'zn3' || k === 'zr' || k === 'zr3';
   const COR_Z = {5: [[215,48,39],[252,141,89],[254,224,139],[145,207,96],[26,152,80]], 3: [[215,48,39],[254,224,139],[26,152,80]]};
   const NOME_Z = {5: ['Muito baixa','Baixa','Média','Alta','Muito alta'], 3: ['Baixa','Média','Alta']};
@@ -6402,7 +6417,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }).join('');
   }
   const ORDEM_CAMADAS = ['tc', 'ndvi', 'ndre', 'ndmi', 'fc', 'rad'];
-  const ORDEM_TODAS = ORDEM_CAMADAS.concat(['rad30', 'zn', 'zn3', 'zr', 'zr3']);   // para listas (comparar, marcados)
+  const ORDEM_TODAS = ORDEM_CAMADAS.concat(['rad30', 'rel', 'rel2', 'zn', 'zn3', 'zr', 'zr3']);   // para listas (comparar, marcados)
   const ehRadar = k => k === 'rad' || k === 'rad30';
   // botão RVI: mostra a versão em uso (RVI ou RVI 30m); tocar de novo alterna
   function botaoCamada(k, atual, tem){
@@ -6721,6 +6736,139 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       }
       n++;
     });
+    return n;
+  }
+  // ---------- V2.110: relevo do talhão (Copernicus DEM 30 m) ----------
+  // blocos públicos no formato Terrarium: 1º Mapterhorn (Copernicus GLO-30), reserva AWS Terrain Tiles (SRTM). As duas malhas têm o mesmo pixel (~18 m)
+  const FONTES_REL = [{url: 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp', z: 12, ts: 512, nome: 'Copernicus DEM 30 m'},
+                      {url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png', z: 13, ts: 256, nome: 'SRTM 30 m'}];
+  const MUNDO_REL = 2097152, VER_REL = 1;
+  const pxRel = lng => (lng + 180) / 360 * MUNDO_REL;
+  const pyRel = lat => (0.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI)) * MUNDO_REL;
+  const lngRel = x => x / MUNDO_REL * 360 - 180;
+  const latRel = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / MUNDO_REL))) * 180 / Math.PI;
+  const blocosRel = {};
+  function blocoRel(F, x, y){
+    const u = F.url.replace('{z}', F.z).replace('{x}', x).replace('{y}', y);
+    if(!blocosRel[u]) blocosRel[u] = (async () => {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+      try{
+        const r = await fetch(u, {signal: ctl.signal}); if(!r.ok) throw new Error('erro ' + r.status);
+        const bm = await createImageBitmap(await r.blob(), {premultiplyAlpha: 'none', colorSpaceConversion: 'none'});
+        const c = document.createElement('canvas'); c.width = c.height = F.ts;
+        const cx = c.getContext('2d', {willReadFrequently: true}); cx.imageSmoothingEnabled = false; cx.drawImage(bm, 0, 0, F.ts, F.ts);
+        const d = cx.getImageData(0, 0, F.ts, F.ts).data, v = new Float32Array(F.ts * F.ts);
+        for(let i = 0; i < v.length; i++) v[i] = d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768;
+        return v;
+      } finally { clearTimeout(tm); }
+    })().catch(e => { delete blocosRel[u]; throw e; });
+    return blocosRel[u];
+  }
+  async function gradeRel(bb){
+    const la = (bb.n + bb.s) / 2, fy = 300 / mLat, fx = 300 / mLng(la);   // 300 m de folga: a água que vem de fora também conta
+    const x0 = Math.floor(pxRel(bb.w - fx)), x1 = Math.ceil(pxRel(bb.e + fx)), y0 = Math.floor(pyRel(bb.n + fy)), y1 = Math.ceil(pyRel(bb.s - fy));
+    const W = x1 - x0, H = y1 - y0; if(W * H > 1500000) throw new Error('área grande demais para o relevo');
+    let erro = null;
+    for(const F of FONTES_REL){
+      try{
+        const Z = new Float64Array(W * H), ts = F.ts, js = [];
+        for(let ty = Math.floor(y0 / ts); ty <= Math.floor((y1 - 1) / ts); ty++) for(let tx = Math.floor(x0 / ts); tx <= Math.floor((x1 - 1) / ts); tx++)
+          js.push(blocoRel(F, tx, ty).then(v => {
+            for(let y = Math.max(y0, ty * ts); y < Math.min(y1, (ty + 1) * ts); y++) for(let x = Math.max(x0, tx * ts); x < Math.min(x1, (tx + 1) * ts); x++) Z[(y - y0) * W + x - x0] = v[(y - ty * ts) * ts + x - tx * ts];
+          }));
+        await Promise.all(js);
+        for(let i = 0; i < Z.length; i++) if(!(Z[i] > -500 && Z[i] < 9000)) throw new Error('relevo sem dado neste lugar');
+        // suaviza (2 passadas) para tirar o degrau do dado e o granulado
+        const K = [1, 4, 6, 4, 1], T = new Float64Array(W * H);
+        for(let p = 0; p < 2; p++){
+          for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ let s = 0; for(let k = -2; k <= 2; k++) s += K[k + 2] * Z[y * W + Math.max(0, Math.min(W - 1, x + k))]; T[y * W + x] = s / 16; }
+          for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ let s = 0; for(let k = -2; k <= 2; k++) s += K[k + 2] * T[Math.max(0, Math.min(H - 1, y + k)) * W + x]; Z[y * W + x] = s / 16; }
+        }
+        return {Z, W, H, x0, y0, m: 40075016.7 * Math.cos(la * Math.PI / 180) / MUNDO_REL, fonte: F.nome};
+      }catch(e){ erro = e; }
+    }
+    throw erro;
+  }
+  // caminho da água: preenche as covas do dado, manda cada quadradinho para o vizinho mais baixo e soma a área que chega
+  function aguaRel(G){
+    const {Z, W, H} = G, N = W * H, F = Float64Array.from(Z), vis = new Uint8Array(N), ord = new Int32Array(N), hp = [];
+    const sobe = i => { hp.push(i); let k = hp.length - 1; while(k){ const p = (k - 1) >> 1; if(F[hp[p]] <= F[i]) break; hp[k] = hp[p]; k = p; } hp[k] = i; };
+    const tira = () => { const r = hp[0], u = hp.pop(); if(hp.length){ let k = 0; for(;;){ let c = 2 * k + 1; if(c >= hp.length) break; if(c + 1 < hp.length && F[hp[c + 1]] < F[hp[c]]) c++; if(F[hp[c]] >= F[u]) break; hp[k] = hp[c]; k = c; } hp[k] = u; } return r; };
+    const viz = (i, fn) => { const x = i % W, y = (i / W) | 0; for(let b = -1; b <= 1; b++) for(let a = -1; a <= 1; a++) if((a || b) && x + a >= 0 && y + b >= 0 && x + a < W && y + b < H) fn(i + b * W + a, a && b ? 1.41421 : 1); };
+    for(let i = 0; i < N; i++){ const x = i % W, y = (i / W) | 0; if(!x || !y || x === W - 1 || y === H - 1){ vis[i] = 1; sobe(i); } }
+    let n = 0;
+    while(hp.length){ const i = tira(); ord[n++] = i; viz(i, j => { if(!vis[j]){ vis[j] = 1; F[j] = Math.max(F[j], F[i] + 1e-5); sobe(j); } }); }
+    const para = new Int32Array(N).fill(-1), A = new Float64Array(N).fill(1);
+    for(let i = 0; i < N; i++){ const x = i % W, y = (i / W) | 0; if(!x || !y || x === W - 1 || y === H - 1) continue; let best = 0; viz(i, (j, d) => { const q = (F[i] - F[j]) / d; if(q > best){ best = q; para[i] = j; } }); }
+    for(let k = N - 1; k >= 0; k--){ const i = ord[k]; if(para[i] >= 0) A[para[i]] += A[i]; }
+    return {para, A};
+  }
+  function camadasRel(t, o, G){
+    const {Z, W, H, x0, y0} = G;
+    const em = (X, Y) => { const a = Math.max(0, Math.min(W - 1.001, X - x0 - .5)), b = Math.max(0, Math.min(H - 1.001, Y - y0 - .5)), j = a | 0, i = b | 0, f = a - j, g = b - i, p = i * W + j; return (Z[p] * (1 - f) + Z[p + 1] * f) * (1 - g) + (Z[p + W] * (1 - f) + Z[p + W + 1] * f) * g; };
+    const noT = (la, lo) => t.rings.some(r => dentro([la, lo], r));
+    const vs = []; let nT = 0;
+    for(let i = 0; i < Z.length; i++) if(noT(latRel(y0 + ((i / W) | 0) + .5), lngRel(x0 + i % W + .5))){ vs.push(Z[i]); nT++; }
+    if(vs.length < 9){ const b = bboxDe(t.rings); vs.length = 0; for(let a = 0; a <= 6; a++) for(let c = 0; c <= 6; c++) vs.push(em(pxRel(b.w + (b.e - b.w) * a / 6), pyRel(b.s + (b.n - b.s) * c / 6))); }
+    vs.sort((a, b) => a - b);
+    const mn = vs[0], mx = vs[vs.length - 1], des = mx - mn, meio = (mn + mx) / 2;
+    const c0 = des < 2 ? meio - 1 : mn, c1 = des < 2 ? meio + 1 : mx;   // talhão quase plano: não exagera a cor
+    const w = Math.max(8, Math.round(640 * Math.min(1, o.wM / o.hM))), h = Math.max(8, Math.round(640 * Math.min(1, o.hM / o.wM)));
+    const n = o.cLat + o.hM / 2 / mLat, s = o.cLat - o.hM / 2 / mLat, oe = o.cLng - o.wM / 2 / mLng(o.cLat), le = o.cLng + o.wM / 2 / mLng(o.cLat);
+    const XS = Array.from({length: w}, (_, i) => pxRel(oe + (le - oe) * (i + .5) / w)), YS = Array.from({length: h}, (_, i) => pyRel(n - (n - s) * (i + .5) / h));
+    const v = new Float32Array(w * h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) v[y * w + x] = em(XS[x], YS[y]);
+    const passo = [0.5, 1, 2, 5, 10, 20, 50].find(p => des / p <= 8) || 100;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'), id = cx.createImageData(w, h);
+    for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+      const i = y * w + x, c = corRel((v[i] - c0) / (c1 - c0)), q = Math.floor(v[i] / passo);
+      const curva = (x + 1 < w && Math.floor(v[i + 1] / passo) !== q) || (y + 1 < h && Math.floor(v[i + w] / passo) !== q), k = curva ? .6 : 1;
+      id.data[i * 4] = c[0] * k; id.data[i * 4 + 1] = c[1] * k; id.data[i * 4 + 2] = c[2] * k; id.data[i * 4 + 3] = 255;
+    }
+    cx.putImageData(id, 0, 0);
+    const base = {vmin: c0, vmax: c1, med: vs[vs.length >> 1], rel: {min: mn, max: mx, passo, fonte: G.fonte, v: VER_REL}};
+    const alt = Object.assign({img: cv.toDataURL('image/jpeg', .88)}, base);
+    // setinhas e caminho da água
+    const {para, A} = G.agua || (G.agua = aguaRel(G)), haPx = G.m * G.m / 10000, lim = Math.max(3, nT * haPx * .04) / haPx;
+    const ux = X => (X - XS[0]) / (XS[w - 1] - XS[0]) * (w - 1) + .5, uy = Y => (Y - YS[0]) / (YS[h - 1] - YS[0]) * (h - 1) + .5;
+    const pos = i => [ux(x0 + i % W + .5), uy(y0 + ((i / W) | 0) + .5)];
+    const dx = 2, seta = (cor, lw) => { cx.strokeStyle = cor; cx.lineWidth = lw; cx.lineCap = 'round'; cx.lineJoin = 'round';
+      const e = 72; for(let Y = e / 2; Y < h; Y += e) for(let X = e / 2; X < w; X += e){
+        const gx0 = XS[Math.min(w - 1, X | 0)], gy0 = YS[Math.min(h - 1, Y | 0)];
+        if(!noT(latRel(gy0), lngRel(gx0))) continue;
+        const cel = Math.max(0, Math.min(H - 1, Math.floor(gy0 - y0))) * W + Math.max(0, Math.min(W - 1, Math.floor(gx0 - x0))); if(A[cel] > lim * .7) continue;
+        const gx = (em(gx0 + dx, gy0) - em(gx0 - dx, gy0)) / (2 * dx * G.m), gy = (em(gx0, gy0 + dx) - em(gx0, gy0 - dx)) / (2 * dx * G.m);
+        if(Math.hypot(gx, gy) < .002) continue;   // plano: sem direção certa
+        cx.save(); cx.translate(X, Y); cx.rotate(Math.atan2(-gy, -gx)); cx.beginPath(); cx.moveTo(-14, 0); cx.lineTo(14, 0); cx.moveTo(6, -7); cx.lineTo(14, 0); cx.lineTo(6, 7); cx.stroke(); cx.restore(); } };
+    seta('#fff', 8); seta('#111', 3.5);
+    const temAntes = new Uint8Array(A.length), feito = new Uint8Array(A.length), linhas = [];
+    for(let i = 0; i < A.length; i++) if(A[i] >= lim && para[i] >= 0) temAntes[para[i]] = 1;
+    for(let i = 0; i < A.length; i++) if(A[i] >= lim && !temAntes[i]){ const l = []; let k = i; while(k >= 0){ l.push(k); if(feito[k]) break; feito[k] = 1; k = para[k]; } if(l.length > 2) linhas.push(l); }
+    [['#fff', 5], ['#0b3f9c', 0]].forEach(([cor, mais]) => linhas.forEach(l => { cx.strokeStyle = cor; cx.lineCap = 'round';
+      const P = l.map(pos), md = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      for(let k = 0; k < P.length; k++){ const a = k ? md(P[k - 1], P[k]) : P[0], b = k < P.length - 1 ? md(P[k], P[k + 1]) : P[k];
+        cx.lineWidth = (A[l[k]] > lim * 5 ? 7 : 4.5) + mais; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(P[k][0], P[k][1], b[0], b[1]); cx.stroke(); } }));
+    return {rel: Object.assign({img: cv.toDataURL('image/jpeg', .88)}, base), rel2: alt};
+  }
+  const relServe = (r, o) => r && r.v === VER_REL && Math.abs(r.wM - o.wM) < 2 && Math.abs(r.hM - o.hM) < 2 && Math.abs(r.cLat - o.cLat) < 1e-5 && Math.abs(r.cLng - o.cLng) < 1e-5;
+  // deixa o relevo pronto nos talhões (guardado no celular; internet só na 1ª vez). quieto = sem aviso na tela
+  async function garantirRelevo(nomes, quieto){
+    let n = 0, erro = '', rodando = false;
+    try{
+      for(const nome of nomes){
+        const o = S.ndvi[nome], t = S.talhoes.find(x => x.nome === nome);
+        if(!o || o.fonte !== 'sentinel' || !o.camadas || !t) continue;
+        if(o.camadas.rel && o.camadas.rel2){ n++; continue; }
+        const rec = await cachePegarZ(nome, 'rel');
+        if(relServe(rec, o)){ o.camadas.rel = rec.a; o.camadas.rel2 = rec.b; n++; continue; }
+        if(!quieto){ processando('Montando o relevo de ' + nome + '...'); rodando = true; await umQuadro(); }
+        try{
+          const L = camadasRel(t, o, await gradeRel(bboxDe(t.rings)));
+          o.camadas.rel = L.rel; o.camadas.rel2 = L.rel2; n++;
+          cacheGuardarZ(nome, 'rel', {a: L.rel, b: L.rel2, v: VER_REL, wM: o.wM, hM: o.hM, cLat: o.cLat, cLng: o.cLng});
+        }catch(e){ erro = e.message || 'erro'; }
+      }
+    } finally { if(rodando) fimProcessando(); }
+    if(!n && erro && !quieto) toast(/fetch|network|abort|internet/i.test(erro) ? 'Não consegui buscar o relevo. Ele precisa de internet na primeira vez; depois fica guardado no celular.' : 'Não consegui montar o relevo: ' + erro, 4500);
     return n;
   }
   // ---------- nuvem e chuva no talhão (Sentinel-2 + Open-Meteo) ----------
@@ -8293,7 +8441,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ndmi: 'Umidade na folha (estresse hídrico).',
     fc: 'Rosa = vigor; claro = solo; branco = nuvem.',
     rad: 'Vigor pelo radar: passa pela nuvem.',
-    rad30: 'Radar suavizado em 30 m.'
+    rad30: 'Radar suavizado em 30 m.',
+    rel: 'Azul = baixada, marrom = alto; setas = água.',
+    rel2: 'Azul = baixada, marrom = alto.'
   };
   function explicaCamada(k, P){
     if(ehZona(k)){
@@ -8302,7 +8452,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     return EXPLICA[k] || (CAMADAS[k] ? CAMADAS[k].dica : '');
   }
-  const GUIA_DT = {tc: 'True Color', ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', fc: 'False Color', rad: 'RVI', rad30: 'RVI', zn: 'Zonas NDVI', zn3: 'Zonas NDVI', zr: 'Zonas NDRE', zr3: 'Zonas NDRE'};
+  const GUIA_DT = {tc: 'True Color', ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', fc: 'False Color', rad: 'RVI', rad30: 'RVI', rel: 'Relevo', rel2: 'Relevo', zn: 'Zonas NDVI', zn3: 'Zonas NDVI', zr: 'Zonas NDRE', zr3: 'Zonas NDRE'};
   function detalheCamada(k){
     const alvo = GUIA_DT[k]; if(!alvo) return '';
     const dt = Array.from(document.querySelectorAll('#mpCamadasAjuda dt')).find(x => x.textContent.trim().toUpperCase().startsWith(alvo.toUpperCase()));
@@ -8319,14 +8469,14 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const linhas = L.layerGroup().addTo(m);
     const P = {m, canvas, linhas, sel: $(idSel), dt: $(idSel.replace('Sel', 'Data'))};
     m.on('move zoom resize viewreset', () => cmpDesenhar(P));
-    P.sel.addEventListener('change', () => { cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1)); });
+    P.sel.addEventListener('change', async () => { if(ehRel(P.sel.value) && !relDe(S.ndvi[S.sel])){ if(await garantirRelevo([S.sel])) mudou(); else cmpCamadas(P, 'ndvi'); } cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1)); });
     const Lq = idSel.slice(-1), bq = document.querySelector('[data-cmpq="' + Lq + '"]');
     if(bq) bq.addEventListener('click', () => { const box = $('cmpExp' + Lq); const abre = box.classList.contains('hidden'); box.classList.toggle('hidden', !abre); bq.classList.toggle('on', abre); if(abre) box.innerHTML = htmlAjuda(P.sel.value, P); });
     P.dt.addEventListener('change', () => { cmpCamadas(P, P.sel.value); cmpDesenhar(P); });
     return P;
   }
   function cmpDesenhar(P){
-    if(P && P.dt && P.sel){ const z = ehZona(P.sel.value); P.dt.style.display = z ? 'none' : ''; }
+    if(P && P.dt && P.sel){ const z = ehZona(P.sel.value) || ehRel(P.sel.value); P.dt.style.display = z ? 'none' : ''; }
     const m = P.m, size = m.getSize(), dpr = window.devicePixelRatio || 1;
     const cv = P.canvas;
     cv.width = size.x * dpr; cv.height = size.y * dpr; cv.style.width = size.x + 'px'; cv.style.height = size.y + 'px';
@@ -8351,14 +8501,16 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.drawImage(im, -w/2, -h/2, w, h);
     ctx.restore();
   }
-  function cmpImagem(P){ const e = datasDe(S.sel).find(x => x.data === P.dt.value); return e ? e.o : null; }
+  // o relevo não tem data: vem sempre da imagem atual do talhão
+  function cmpImagem(P){ return ehRel(P.sel.value) ? S.ndvi[S.sel] : cmpDaData(P); }
+  function cmpDaData(P){ const e = datasDe(S.sel).find(x => x.data === P.dt.value); return e ? e.o : null; }
   // preenche as camadas que a data escolhida tem, mantendo a escolhida se existir
   function cmpCamadas(P, quer){
-    const o = cmpImagem(P);
+    const o = cmpDaData(P);
     if(o && o.camadas && o.camadas.ndvi && !o.camadas.ndvif) garantirNdviFixo(o);
-    const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k]) : [];
+    const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k] || ehRel(k)) : [];
     const ndv = disp.indexOf('ndvi'); if(ndv >= 0 && o.camadas.ndvif && !disp.includes('ndvif')) disp.splice(ndv + 1, 0, 'ndvif');
-    const rotC = k => k === 'ndvi' ? 'NDVI contrastado' : k === 'ndvif' ? 'NDVI escala fixa (0–1)' : ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto;
+    const rotC = k => k === 'ndvi' ? 'NDVI contrastado' : k === 'ndvif' ? 'NDVI escala fixa (0–1)' : ehRel(k) ? (k === 'rel' ? 'Relevo com a água' : 'Relevo (altimetria)') : ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto;
     P.sel.innerHTML = disp.map(k => `<option value="${k}">${rotC(k)}</option>`).join('');
     P.sel.value = disp.includes(quer) ? quer : (disp.includes('ndvi') ? 'ndvi' : disp[0] || '');
   }
@@ -8419,6 +8571,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     try{ return renderImagemMapa(S.sel, null); } finally { S.ndvi[S.sel] = salvo; }
   }
   function cmpRotulo(P){
+    if(ehRel(P.sel.value)) return CAMADAS[P.sel.value].titulo;
     if(ehZona(P.sel.value)){ const o = cmpImagem(P), L = o && o.camadas && o.camadas[P.sel.value]; return CAMADAS[P.sel.value].titulo + (L && L.zonas ? ' (safras ' + L.zonas.safras + ')' : ''); }
     return (P.sel.value === 'ndvi' ? 'NDVI contr.' : CAMADAS[P.sel.value].curto) + ' ' + P.dt.value; }
   // junta os dois lados numa imagem só, na disposição que está na tela
@@ -8609,11 +8762,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(!ims.length) return;
     const cams = ORDEM_CAMADAS.filter(k => ims.some(x => x.camadas[k]));
     const atual = ims.every(x => (x.camada || 'ndvi') === (ims[0].camada || 'ndvi')) ? (ims[0].camada || 'ndvi') : '';
-    $('mpCamadas').innerHTML = ORDEM_CAMADAS.map(k => botaoCamada(k, atual, cams.includes(k))).join('') + botoesZonas(atual);
+    $('mpCamadas').innerHTML = ORDEM_CAMADAS.map(k => botaoCamada(k, atual, cams.includes(k))).join('') + botaoRelevo(atual) + botoesZonas(atual);
     $('mpCamadas').classList.add('com-zonas');
     const rgb = camadaRgb(atual);
     $('mpLegBarra').classList.toggle('hidden', rgb || !atual);
-    $('mpLegMeio').textContent = rgb || !atual ? '' : 'cada talhão com o seu próprio contraste';
+    $('mpLegBarra').style.background = ehRel(atual) ? FUNDO_REL : '';
+    $('mpLegMeio').textContent = rgb || !atual ? '' : ehRel(atual) ? 'azul = baixada · marrom = alto, em cada talhão' : 'cada talhão com o seu próprio contraste';
     $('mpLegMin').textContent = ''; $('mpLegMax').textContent = '';
     $('mpGuiaAtual').textContent = 'Visão geral: ' + ims.length + (marcados().length ? ' talhões marcados' : ' talhões') + (atual ? ' · ' + CAMADAS[atual].curto : '') + '.';
     $('mpLegMapa').classList.remove('hidden');
@@ -8877,6 +9031,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       apiStatus(n ? 'Imagem de ' + d + '/' + m + '/' + a + ' aplicada ✓' + radarTxt + ' Ela fica guardada no celular para usar offline, também nas próximas visitas.' : 'A imagem baixou, mas não serviu para os talhões (veja o aviso).', n ? 'ok' : 'ruim');
       if(n) cacheGuardar(S.talhoes.map(x => x.nome).filter(nm => S.ndvi[nm] && S.ndvi[nm].data === d + '/' + m + '/' + a));
       if(n) $('mpAutoLista').innerHTML = '';
+      if(n) garantirRelevo(pediu.filter(nm => S.ndvi[nm] && S.ndvi[nm].data === d + '/' + m + '/' + a), true).then(q => { if(q) mudou(); });   // V2.110: o relevo já fica guardado para o campo
     }catch(err){
       if(usouCelular) apiStatus('Imagem aplicada a partir do celular em ' + usouCelular + (usouCelular === 1 ? ' talhão' : ' talhões') + ' ✓ Sem internet para baixar os que ainda não têm esta data.', 'aviso');
       else apiStatus(/fetch|network|internet/i.test(err.message) ? 'Sem internet. Use as imagens que já estão no celular (lista abaixo).' : 'Erro ao baixar a imagem: ' + err.message, 'ruim');
@@ -8919,6 +9074,16 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       alvos.forEach(n => { const x = S.ndvi[n]; if(x.camadas[k]) usarCamada(x, k); });
       renderAjuste(); desenharNdvi(); mudou();
       if(!faltam.length) toast(CAMADAS[k].titulo + ' · toque de novo para ' + (k.endsWith('3') ? '5' : '3') + ' níveis', 2200);
+      return;
+    }
+    if(e.target.closest('[data-rel]')){
+      const alvos = alvosVG().filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
+      if(!alvos.length){ toast('Baixe primeiro uma imagem do satélite deste talhão (Buscar imagens).', 3000); return; }
+      const k = S.ndvi[alvos[0]].camada === 'rel' ? 'rel2' : 'rel';   // 1º toque: com as setinhas; de novo: só a altimetria
+      if(!await garantirRelevo(alvos)) return;
+      alvos.forEach(n => { const x = S.ndvi[n]; if(x && x.camadas && x.camadas[k]) usarCamada(x, k); });
+      renderAjuste(); desenharNdvi(); mudou();
+      toast(k === 'rel' ? 'Relevo com o caminho da água · toque de novo para só a altimetria' : 'Só a altimetria · toque de novo para as setinhas da água', 2200);
       return;
     }
     const b = e.target.closest('[data-cam]'); const o = S.ndvi[S.sel];
@@ -9021,7 +9186,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     let txt = '', curto = '';
     if(o && o.fonte === 'sentinel'){
       const cam = CAMADAS[o.camada || 'ndvi'];
-      curto = (ehZona(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].zonas) ? 'safras ' + o.camadas[o.camada].zonas.safras : (ehRadar(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].data) ? o.camadas[o.camada].data : (o.data || 'Satélite');
+      curto = ehRel(o.camada) && relDe(o) ? (S.sel ? 'desnível ' + txtRel(relDe(o)).des : 'Altimetria') : (ehZona(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].zonas) ? 'safras ' + o.camadas[o.camada].zonas.safras : (ehRadar(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].data) ? o.camadas[o.camada].data : (o.data || 'Satélite');
       txt = '🛰 ' + curto + ' <small>· ' + (cam ? (cam === CAMADAS.ndvi ? 'NDVI contr.' : cam.curto) : 'NDVI') + '</small>';
     } else if(o){
       curto = o.fonte === 'kmz' ? 'KMZ' : 'print';
@@ -9029,7 +9194,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     selo.innerHTML = txt; selo.classList.toggle('hidden', !txt);
     const ehRvi = !!(o && o.fonte === 'sentinel' && ehRadar(o.camada) && o.camadas && o.camadas[o.camada] && o.camadas[o.camada].data);
-    $('mpTituloTxt').textContent = ehRvi ? 'Imagem ' + CAMADAS[o.camada].curto + ' do talhão' : 'Imagem NDVI do talhão';
+    $('mpTituloTxt').textContent = o && ehRel(o.camada) ? 'Relevo do talhão' : ehRvi ? 'Imagem ' + CAMADAS[o.camada].curto + ' do talhão' : 'Imagem NDVI do talhão';
     $('mpDataTitulo').textContent = ehRvi ? 'Radar ' + curto : curto;
     $('mpDataTitulo').classList.toggle('rvi', ehRvi);
     seloPlantioV256();
@@ -9164,7 +9329,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(s2) $('mpAjMan').classList.add('hidden');
     if(s2){
       const cam = o.camada || 'ndvi', C = CAMADAS[cam], fc = camadaRgb(cam);
-      $('mpCamadas').innerHTML = o.camadas ? ORDEM_CAMADAS.map(k => botaoCamada(k, cam, !!o.camadas[k])).join('') + botoesZonas(cam) : '';
+      $('mpCamadas').innerHTML = o.camadas ? ORDEM_CAMADAS.map(k => botaoCamada(k, cam, !!o.camadas[k])).join('') + botaoRelevo(cam) + botoesZonas(cam) : '';
       $('mpCamadas').classList.add('com-zonas');
       $('mpLegBarra').classList.toggle('hidden', fc);
       $('mpLegMeio').textContent = fc ? '' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão';
@@ -9175,6 +9340,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       $('mpGuiaAtual').textContent = 'Agora: ' + $('mpAjusteInfo').textContent;
       $('mpNuvem').textContent = nuvemTxt(o); $('mpNuvemAjuda').textContent = nuvemAjuda(o);
       $('mpNuvem').className = 'mp-nuvem' + (o.nuvem == null ? ' aviso' : (o.nuvem > LIMITE_NUVEM ? ' ruim' : (o.nuvem > 0 ? ' aviso' : ' ok')));
+      $('mpLegBarra').style.background = ehRel(cam) ? FUNDO_REL : '';
+      if(ehRel(cam) && relDe(o)){
+        const R = relDe(o), x = txtRel(R);
+        $('mpLegMin').textContent = 'baixada ' + x.min; $('mpLegMeio').textContent = 'desnível ' + x.des; $('mpLegMax').textContent = 'alto ' + x.max;
+        $('mpAjusteInfo').textContent = C.titulo + ': ' + C.dica + '. Desnível do talhão: ' + x.des + '. Linhas finas a cada ' + String(R.passo).replace('.', ',') + ' m. Fonte: ' + R.fonte + '.';
+        $('mpGuiaAtual').textContent = 'Agora: ' + $('mpAjusteInfo').textContent;
+      }
       const legZ = $('mpLegZonas');
       if(ehZona(cam) && o.camadas[cam] && o.camadas[cam].zonas){
         const Z = o.camadas[cam].zonas;
@@ -9452,7 +9624,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     // moldura fina da área do mapa
     ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(pad + .5, topo + .5, largMapa - 1, altMapa - 1);
     // V2.80: selo da cultura e DAP no canto de baixo à direita, dentro do quadro (não vai nas zonas)
-    const seloTx = s2 && !ehZona(cam) ? seloTextoV280(nomeTalhao, s2.data) : '';
+    const seloTx = s2 && !ehZona(cam) && !ehRel(cam) ? seloTextoV280(nomeTalhao, s2.data) : '';
     if(seloTx){ ctx.save(); ctx.font = 'bold 22px Arial'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       const tw = ctx.measureText(seloTx).width, bx = pad + largMapa - 8, by = topo + altMapa - 26;
       ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(bx - tw - 16, by - 18, tw + 16, 36);
@@ -9460,10 +9632,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       ctx.fillStyle = '#2f5d22'; ctx.fillText(seloTx, bx - 8, by + 1); ctx.restore(); }
     // título (2 linhas)
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
+    const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehRel(cam) ? '' : ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
     const cabeV282 = (txt, px, peso) => { let f = px; do { ctx.font = (peso || '') + f + 'px Arial'; } while(ctx.measureText(txt).width > W - 2*pad && --f > 14); };
     cabeV282(tit, 34, 'bold '); ctx.fillText(tit, ox, 44);
-    if(s2){ const subV282 = (ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''); cabeV282(subV282, 26); ctx.fillText(subV282, ox, 84); }
+    if(s2){ const subV282 = ehRel(cam) && relDe(s2) ? 'altitude de ' + txtRel(relDe(s2)).min + ' a ' + txtRel(relDe(s2)).max + ' · desnível ' + txtRel(relDe(s2)).des + ' · ' + relDe(s2).fonte : (ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''); cabeV282(subV282, 26); ctx.fillText(subV282, ox, 84); }
     // (legenda de cores vai embaixo do mapa, depois da escala)
     // norte
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(pad + largMapa - 46, topo + 8, 38, 56);
@@ -9474,7 +9646,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const ey = topo + altMapa + 44;
     ctx.fillStyle = '#263634'; ctx.fillRect(pad, ey, escalaM * k, 6);
     ctx.font = '22px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM + ' m', pad, ey - 16);
-    if(s2 && s2.nuvem > 0 && cam !== 'tc' && !ehZona(cam)){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 500, ey - 8, 20, 20); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 472, ey + 3); }
+    if(s2 && s2.nuvem > 0 && cam !== 'tc' && !ehZona(cam) && !ehRel(cam)){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 500, ey - 8, 20, 20); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 472, ey + 3); }
     [['#c0392b', 'Mancha', pad + largMapa - 290], ['#2471a3', 'Referência', pad + largMapa - 140]].forEach(([cor, txt, x]) => {
       ctx.beginPath(); ctx.arc(x, ey + 2, 10, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill();
       ctx.fillStyle = '#333'; ctx.fillText(txt, x + 18, ey + 3);
@@ -9501,15 +9673,15 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       ly += 36;
     } else if(s2 && !fc){
       const bw = 560, bh = 20, bx = pad, by = ly - 10;
-      for(let i = 0; i < bw; i++){ const [r, g, bl] = corNdvi(i / (bw - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx + i, by, 1, bh); }
+      for(let i = 0; i < bw; i++){ const [r, g, bl] = corCamada(cam, i / (bw - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx + i, by, 1, bh); }
       ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
-      const passo = [0.01, 0.02, 0.05, 0.1, 0.2].find(x => (s2.vmax - s2.vmin) / x <= 7) || 0.2;
+      const passo = (ehRel(cam) ? [0.5, 1, 2, 5, 10, 20, 50, 100] : [0.01, 0.02, 0.05, 0.1, 0.2]).find(x => (s2.vmax - s2.vmin) / x <= 7) || (ehRel(cam) ? 200 : 0.2);
       ctx.fillStyle = '#222'; ctx.font = '20px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for(let v = Math.ceil(s2.vmin / passo) * passo; v <= s2.vmax + 1e-9; v += passo){
         const x = bx + (v - s2.vmin) / (s2.vmax - s2.vmin) * bw;
-        ctx.fillRect(x - .5, by + bh, 1, 5); ctx.fillText(v.toFixed(2).replace('.', ','), x, by + bh + 7);
+        ctx.fillRect(x - .5, by + bh, 1, 5); ctx.fillText(ehRel(cam) ? fmtAlt(v, passo < 1) : v.toFixed(2).replace('.', ','), x, by + bh + 7);
       }
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 22px Arial'; ctx.fillText(rotCam, bx + bw + 18, by + bh / 2);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 22px Arial'; ctx.fillText(ehRel(cam) ? 'Altitude (m)' : rotCam, bx + bw + 18, by + bh / 2);
       ly += 62;
     }
     const out = document.createElement('canvas'); out.width = W; out.height = Math.ceil(Math.max(ly, ey + 100));
@@ -9630,7 +9802,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.restore();
     ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(pad + .5, topo + .5, largMapa - 1, altMapa - 1);
     const rotCam = cam ? CAMADAS[cam].titulo : 'Imagem';
-    const quando = o => { if(!o) return ''; const L = o.camadas && o.camadas[o.camada || 'ndvi'];
+    const quando = o => { if(!o || ehRel(o.camada)) return ''; const L = o.camadas && o.camadas[o.camada || 'ndvi'];
       if(ehZona(o.camada) && L && L.zonas) return 'safras ' + L.zonas.safras;
       if(ehRadar(o.camada) && L && L.data) return 'imagem de ' + L.data;
       return o.data ? 'imagem de ' + o.data : ''; };
@@ -9639,7 +9811,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const caber = (t, px, y, neg) => { let f = px; do { ctx.font = (neg ? 'bold ' : '') + f + 'px Arial'; f--; } while(ctx.measureText(t).width > W - 2*pad && f > 12); ctx.fillText(t, W/2, y); };
     caber('Visão geral – ' + nomes.length + ' talhões' + (cam ? ' – ' + rotCam : '') + (umQuando ? ' · ' + umQuando : ''), 24, 38);
-    caber(zona ? 'zonas em relação à média de cada talhão' : fixa ? 'escala fixa (0 a 1), igual para todos' : fc ? 'cores de composição (sem escala)' : cam ? 'cada talhão com o seu próprio contraste' : '', 20, 70);
+    caber(zona ? 'zonas em relação à média de cada talhão' : fixa ? 'escala fixa (0 a 1), igual para todos' : fc ? 'cores de composição (sem escala)' : ehRel(cam) ? 'azul = baixada · marrom = parte alta, dentro de cada talhão' : cam ? 'cada talhão com o seu próprio contraste' : '', 20, 70);
     // norte
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(pad + largMapa - 46, topo + 8, 38, 56);
     ctx.fillStyle = '#263634'; ctx.font = 'bold 20px Arial'; ctx.fillText('N', pad + largMapa - 27, topo + 22);
@@ -9666,11 +9838,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       ly += 40;
     } else if(cam && !fc){
       const bw = Math.min(360, limX - pad - 80), bh = 16, bx = pad, by = ly - 8;
-      for(let i = 0; i < bw; i++){ const [r, g, bl] = corNdvi(i / (bw - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx + i, by, 1, bh); }
+      for(let i = 0; i < bw; i++){ const [r, g, bl] = corCamada(cam, i / (bw - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx + i, by, 1, bh); }
       ctx.lineWidth = 1; ctx.strokeStyle = '#222'; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
       ctx.fillStyle = '#222'; ctx.font = '14px Arial'; ctx.textBaseline = 'top';
       if(fixa){ [0, 0.25, 0.5, 0.75, 1].forEach(v => { ctx.textAlign = v === 0 ? 'left' : v === 1 ? 'right' : 'center'; ctx.fillText(v.toFixed(2).replace('.', ','), bx + v * bw, by + bh + 4); }); }
-      else { ctx.textAlign = 'left'; ctx.fillText('baixo', bx, by + bh + 4); ctx.textAlign = 'right'; ctx.fillText('alto', bx + bw, by + bh + 4); }
+      else { ctx.textAlign = 'left'; ctx.fillText(ehRel(cam) ? 'baixada' : 'baixo', bx, by + bh + 4); ctx.textAlign = 'right'; ctx.fillText('alto', bx + bw, by + bh + 4); }
       ctx.textBaseline = 'middle'; ly += 50;
     }
     // talhões numerados, um ao lado do outro
@@ -9721,6 +9893,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.font = 'bold 64px Arial'; ctx.fillText((fz + ' · ' + (um ? nomes[0] : nomes.length + ' talhões')).slice(0, 48), pad, 92);
     ctx.fillStyle = '#c9d7b0'; ctx.font = '44px Arial';
     if(cam && ehZona(cam)){ const Lz = o1 && o1.camadas && o1.camadas[cam]; ctx.fillText(CAMADAS[cam].titulo + (Lz && Lz.zonas ? ' · safras ' + Lz.zonas.safras : ''), pad, 160); }
+    else if(ehRel(cam)){ const R = um && relDe(o1); ctx.fillText(CAMADAS[cam].titulo + (R ? ' · desnível ' + txtRel(R).des : ''), pad, 160); }
     else ctx.fillText('Imagem · ' + (datas.length === 1 ? datas[0] : datas.length ? datas.join(', ') : '') + ' · ' + (cam ? CAMADAS[cam].curto : 'camadas variadas'), pad, 160);
     // imagens dos talhões (sem transparência)
     const salvo = S.ndvi; S.ndvi = {}; nomes.forEach(n => { S.ndvi[n] = Object.assign({}, salvo[n], {op: 1}); });
@@ -9749,12 +9922,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     // barra de cores (um talhão: com valores)
     if(cbW && !ehZona(o1 && o1.camada)){
       const bx = W - pad - cbW + 50, bw = 48, by = topo + 40, bh = altMapa;
-      for(let i = 0; i < bh; i++){ const [r, g, bl] = corNdvi(1 - i / (bh - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx, by + i, bw, 1); }
+      for(let i = 0; i < bh; i++){ const [r, g, bl] = corCamada(cam, 1 - i / (bh - 1)); ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`; ctx.fillRect(bx, by + i, bw, 1); }
       ctx.lineWidth = 2; ctx.strokeStyle = '#222'; ctx.strokeRect(bx, by, bw, bh);
-      const passo = [0.01, 0.02, 0.05, 0.1, 0.2].find(x => (o1.vmax - o1.vmin) / x <= 7) || 0.2;
+      const passo = (ehRel(cam) ? [0.5, 1, 2, 5, 10, 20, 50, 100] : [0.01, 0.02, 0.05, 0.1, 0.2]).find(x => (o1.vmax - o1.vmin) / x <= 7) || (ehRel(cam) ? 200 : 0.2);
       ctx.fillStyle = '#222'; ctx.font = '30px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for(let v = Math.ceil(o1.vmin / passo) * passo; v <= o1.vmax + 1e-9; v += passo){
-        const y = by + (1 - (v - o1.vmin) / (o1.vmax - o1.vmin)) * bh; ctx.fillRect(bx + bw, y - 1, 10, 2); ctx.fillText(v.toFixed(2).replace('.', ','), bx + bw + 16, y);
+        const y = by + (1 - (v - o1.vmin) / (o1.vmax - o1.vmin)) * bh; ctx.fillRect(bx + bw, y - 1, 10, 2); ctx.fillText(ehRel(cam) ? fmtAlt(v, passo < 1) + ' m' : v.toFixed(2).replace('.', ','), bx + bw + 16, y);
       }
     }
     // rodapé: escala, explicação das cores e marca
@@ -9764,6 +9937,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.font = '30px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(escalaM >= 1000 ? (escalaM/1000) + ' km' : escalaM + ' m', pad, ey - 16);
     const leg = cam === 'tc' ? 'Cor natural: nuvem branca, sombra de nuvem escura.'
       : cam === 'fc' ? 'Vermelho forte = mais biomassa · verde-azulado = solo exposto ou palha.'
+      : ehRel(cam) ? 'Azul = baixada · marrom = parte alta' + (cam === 'rel' ? ' · linha azul = caminho da água' : '') + '. Fonte: ' + ((relDe(o1) || {}).fonte || '') + '.'
       : cam ? 'Vermelho = valor mais baixo · verde = mais alto' + (um ? '' : ' (cada talhão com o seu próprio contraste)') + '.' : '';
     ctx.fillStyle = '#333'; ctx.font = '32px Arial'; ctx.fillText(leg, pad, ey + 80);
     if(S.pontos.some(p => nomes.includes(p.talhao))){
