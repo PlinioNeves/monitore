@@ -1783,6 +1783,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .lz-leg i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px;}
   .lz-txt{margin-top:10px; font-size:13px; line-height:1.45; color:#2a3a30;}
   .cl-sel-top{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:uppercase; letter-spacing:.04em;}
+  /* V2.108: título do período e botão de levantar em destaque */
+  .cl-sel-top span{color:var(--teal); font-size:13px; border-left:4px solid #a8c256; padding-left:8px; line-height:1.25;}
+  #mpBtnClima{background:var(--dark); color:#fff; padding:12px 8px; font-size:14px;}
+  /* V2.108: segurar o ponto no mapa abre Mover / Excluir */
+  #mpMap .leaflet-marker-icon{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+  .menu108 .leaflet-popup-content-wrapper{background:var(--dark); color:#fff; border-radius:14px; padding:0; box-shadow:0 4px 16px rgba(0,0,0,.4);}
+  .menu108 .leaflet-popup-tip{background:var(--dark);}
+  .menu108 .leaflet-popup-content{margin:0; width:auto !important;}
+  .m108-t{text-align:center; font-size:11.5px; font-weight:700; color:#c9d7b0; padding:7px 10px 0;}
+  .m108-b{display:flex;}
+  .m108-b button{display:flex; align-items:center; gap:7px; min-height:44px; padding:6px 15px; border:0; background:transparent; color:#fff; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;}
+  .m108-b button + button{border-left:1px solid rgba(255,255,255,.22); color:#ffb3aa;}
+  .m108-b svg{width:19px; height:19px;}
   .cl-todos{border:1px solid #9aa79c; background:#fff; border-radius:14px; padding:4px 11px; font-size:12px; font-weight:800; color:#1f3d2b; text-transform:none; letter-spacing:0; font-family:inherit; cursor:pointer;}
   .cl-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; padding:10px; background:#f3f5f0; border:1px solid #dde3d8; border-radius:12px;}
   .cl-chips button{border:1.5px solid #1f3d2b; background:#fff; color:#1f3d2b; border-radius:16px; padding:6px 11px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer;}
@@ -2155,7 +2168,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.107</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.108</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -4202,7 +4215,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.107</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.108</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4944,7 +4957,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.107', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.108', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5200,7 +5213,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.107',
+    versao: 'V2.108',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -8170,6 +8183,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function iniciarMapa(){
     if(map) return;
     map = L.map('mpMap', {zoomAnimation:false, fadeAnimation:false, attributionControl:true, zoomControl:true, maxZoom:20, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
+    ligarSegurarV108();
     try{ map.attributionControl.setPrefix(false); }catch(_){}
     const Camada = L.TileLayer.extend({
       createTile(coords, done){
@@ -9247,20 +9261,49 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     });
   }
   function abrirRota(lat, lng){ window.open('https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng, '_blank'); }
+  function liberarMoverV108(p){
+    moverId = p.id; S.alvo = p.id;
+    if(p.talhao && p.talhao !== S.sel){ S.sel = p.talhao; renderSelect(); renderAjuste(); }
+    redesenharTudo(false); renderPontos(); atualizarStatus();
+    if(map) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17));
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    toast('Segure e arraste o Ponto ' + p.num + ' no mapa.', 3000);
+  }
+  // V2.108: segurar o dedo (ou botão direito do mouse) num ponto do mapa abre "Mover" e "Excluir"
+  function menuPontoV108(p){
+    const d = document.createElement('div');
+    d.innerHTML = `<div class="m108-t">${esc(rotuloPonto(p))}</div><div class="m108-b">
+      <button type="button" data-m="moverJa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Mover</button>
+      <button type="button" data-m="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Excluir</button></div>`;
+    const pop = L.popup({className: 'menu108', closeButton: false, offset: [0, p.id === S.alvo ? -34 : -24], autoPanPaddingTopLeft: [50, 12], autoPanPaddingBottomRight: [62, 12], minWidth: 10}).setLatLng([p.lat, p.lng]).setContent(d);
+    d.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { map.closePopup(pop); acaoPonto(p, b.dataset.m); }));
+    pop.openOn(map);
+  }
+  function ligarSegurarV108(){
+    const c = map.getContainer(); let tempo = null, x0 = 0, y0 = 0, abriu = false;
+    const pontoDe = e => { const el = e.target.closest && e.target.closest('.leaflet-marker-icon'); return el && S.pontos.find(p => marcadores[p.id] && marcadores[p.id]._icon === el); };
+    const parar = () => { clearTimeout(tempo); tempo = null; };
+    const abrir = p => { parar(); abriu = true; try{ navigator.vibrate && navigator.vibrate(15); }catch(_){} menuPontoV108(p); };
+    c.addEventListener('pointerdown', e => {
+      parar(); abriu = false;
+      const p = e.isPrimary && e.button === 0 && pontoDe(e); if(!p || p.id === moverId) return;   // ponto já liberado: segurar serve para arrastar
+      x0 = e.clientX; y0 = e.clientY; tempo = setTimeout(() => abrir(p), 500);
+    }, true);
+    c.addEventListener('pointerdown', e => { if(!e.isPrimary) parar(); }, true);
+    window.addEventListener('pointermove', e => { if(tempo && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) parar(); }, true);
+    ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, parar, true));
+    c.addEventListener('contextmenu', e => { const p = pontoDe(e); if(!p) return; e.preventDefault(); e.stopImmediatePropagation(); if(!abriu && p.id !== moverId) abrir(p); }, true);
+    // soltar o dedo depois do menu não conta como toque simples no ponto
+    c.addEventListener('click', e => { if(abriu && !e.target.closest('.menu108')){ abriu = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  }
   function acaoPonto(p, a){
     if(a === 'ir'){ S.alvo = p.id; if(map) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17)); renderPontos(); atualizarStatus(); window.scrollTo({top:0, behavior:'smooth'}); mudou(); }
     else if(a === 'rota') abrirRota(p.lat, p.lng);
     else if(a === 'mover'){
       if(moverId === p.id){ moverId = null; redesenharTudo(false); renderPontos(); toast('Ponto ' + p.num + ' travado de novo.'); return; }
-      window.__appConfirm('Liberar o Ponto ' + p.num + ' para mudar de lugar? Depois, segure e arraste o ponto no mapa.', 'Liberar', () => {
-        moverId = p.id; S.alvo = p.id;
-        if(p.talhao && p.talhao !== S.sel){ S.sel = p.talhao; renderSelect(); renderAjuste(); }
-        redesenharTudo(false); renderPontos(); atualizarStatus();
-        if(map) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17));
-        window.scrollTo({top: 0, behavior: 'smooth'});
-        toast('Segure e arraste o Ponto ' + p.num + ' no mapa.', 3000);
-      });
+      window.__appConfirm('Liberar o Ponto ' + p.num + ' para mudar de lugar? Depois, segure e arraste o ponto no mapa.', 'Liberar', () => liberarMoverV108(p));
     }
+    else if(a === 'moverJa') liberarMoverV108(p);
     else if(a === 'foto'){
       const tid = app().ensureTalhao(p.talhao || 'Sem talhão');
       app().setActive(tid);
