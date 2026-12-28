@@ -2292,7 +2292,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button type="button" class="mp-btn" id="lzBtn" style="width:100%">Levantar a luz do período</button>
       <div class="mp-small mp-auto-status" id="lzStatus"></div>
       <div id="lzRes"></div>
-      <div class="mp-row hidden" id="lzAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      <div class="mp-row hidden" id="lzAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzBtnPdf" style="flex:1 0 100%;">Baixar PDF</button><button type="button" class="mp-btn" id="lzBtnRel" style="flex:1 0 100%;">Enviar para o relatório</button></div>
       </div>
       <div id="lzNuv" class="hidden">
         <div class="cl-sel-top" style="margin-top:4px"><span>Período</span></div>
@@ -2304,7 +2304,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button type="button" class="mp-btn" id="lzNBtn" style="width:100%; margin-top:10px">Levantar nuvem e luz</button>
         <div class="mp-small mp-auto-status" id="lzNStatus"></div>
         <div id="lzNRes"></div>
-        <div class="mp-row hidden" id="lzNAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzNBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzNBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+        <div class="mp-row hidden" id="lzNAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzNBtnPdf" style="flex:1 0 100%;">Baixar PDF</button><button type="button" class="mp-btn" id="lzNBtnRel" style="flex:1 0 100%;">Enviar para o relatório</button></div>
       </div>
       <div id="lzCmp" class="hidden">
         <div class="cl-sel-top" style="margin-top:4px"><span>Período</span></div>
@@ -2319,7 +2319,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button type="button" class="mp-btn" id="lzCBtn" style="width:100%; margin-top:10px">Comparar</button>
         <div class="mp-small mp-auto-status" id="lzCStatus"></div>
         <div id="lzCRes"></div>
-        <div class="mp-row hidden" id="lzCAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzCBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="lzCBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+        <div class="mp-row hidden" id="lzCAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="lzCBtnPdf" style="flex:1 0 100%;">Baixar PDF</button><button type="button" class="mp-btn" id="lzCBtnRel" style="flex:1 0 100%;">Enviar para o relatório</button></div>
       </div>
     </div>
     <div class="section mp-sec hidden" id="lzVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a luminosidade.</p></div>
@@ -6963,7 +6963,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${fmt1(r.media)} MJ/m²</b>de PAR por dia, em média (radiação solar: ${fmt1(r.media / 0.48)} MJ/m²)</div>
         <div class="${r.baixos >= 5 ? 'ruim' : ''}"><b>${r.baixos} dias</b>de luz baixa${r.maxSeq >= 3 ? ' (até ' + r.maxSeq + ' seguidos)' : ''}</div></div>
       <div class="lz-graf">${graficoLuz(L)}<div class="lz-leg"><span><i style="background:#f2a900"></i>Luz do dia</span><span><i style="background:#9aa5a2"></i>Dia de luz baixa</span>${L.semMedia ? '' : '<span><i style="background:none;border-top:2px dashed #1f3d2b;height:0;width:16px;vertical-align:3px"></i>Média histórica (' + (L.dados.anoA ? L.dados.anoA + '–' + L.dados.anoB : '2020 em diante') + ')</span>'}${legPlHtmlV260(L.plantio, L.ini, L.fim)}</div></div>
-      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzTxt108" title="Resumo do período" aria-label="Resumo do período">?</button></div>
+      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzTxt108" title="Resumo do período" aria-label="Resumo do período">?</button><button type="button" class="bx109" style="margin-left:auto" data-lzimg="fase" title="Baixar esta imagem" aria-label="Baixar esta imagem"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
       <div class="lz-txt mp-ajuda${r.n < r.total ? ' show' : ''}" id="lzTxt108">${textoLuz(L, r)}</div>`;
   }
   // V2.83: dias que a NASA ainda não publicou (do último dia com dado até hoje) entram como estimativa do Open-Meteo (modelo), marcados est:true
@@ -7094,7 +7094,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${r.nAnos > 1 ? posTxt(C, r)[0] : r.menos + ' de ' + r.n}</b>${r.nAnos > 1 ? posTxt(C, r)[1] : 'dias com menos luz em ' + A}</div></div>
       <div class="lz-graf">${graficoCmp(C, r, 340, 170, 1, plantioIsoV259(t.nome))}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px">${legendaCmp(C, r)}${legPlHtmlV260(plantioIsoV259(t.nome), C.ini, C.fim)}</div></div>
       ${r.nAnos > 1 ? `<table class="lz-anos-t">${r.anos.map((x, j) => `<tr class="${x.atual ? 'atual' : ''}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.atual ? '#f2a900' : COR_ANOS[(j - 1) % COR_ANOS.length]}"></i>${x.rot}${x.atual ? ' (atual)' : ''}</td><td class="n">${Math.round(x.acc)} MJ/m²</td><td class="n">${x.atual ? '' : ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%'}</td></tr>`).join('')}</table><div class="mp-small" style="margin-top:4px">% = ${A} em relação a cada ano</div>` : ''}
-      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzCTxt108" title="Resumo do período" aria-label="Resumo do período">?</button></div>
+      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzCTxt108" title="Resumo do período" aria-label="Resumo do período">?</button><button type="button" class="bx109" style="margin-left:auto" data-lzimg="cmp" title="Baixar esta imagem" aria-label="Baixar esta imagem"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
       <div class="lz-txt mp-ajuda${r.n < r.total ? ' show' : ''}" id="lzCTxt108">${textoCmp(C, r)}</div>`;
   }
   async function baixarLuz(t, L){
@@ -7286,7 +7286,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     q.forEach((v, i) => { const x = mg + i * (bw + 16), y = 122;
       g.fillStyle = '#f6f9f0'; g.fillRect(x, y, bw, bh); g.strokeStyle = '#dfe6d4'; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
       g.textAlign = 'left'; g.fillStyle = (corDe && corDe(i)) || '#1f2b29'; g.font = 'bold 34px Arial'; g.fillText(v[0], x + 16, y + 44);
-      g.fillStyle = '#4a5a4f'; g.font = '18px Arial'; g.fillText(v[1], x + 16, y + 76); });
+      g.fillStyle = '#4a5a4f'; let tm = 18; g.font = '18px Arial'; while(g.measureText(v[1]).width > bw - 26 && tm > 12){ tm -= .5; g.font = tm + 'px Arial'; } g.fillText(v[1], x + 16, y + 76); });   // V2.109: texto comprido encolhe para caber no quadro
   }
   function textoPaisagem(g, W, mg, y, txt){
     g.fillStyle = '#2a3a30'; g.font = '19px Arial'; g.textAlign = 'left'; let li = '';
@@ -7397,7 +7397,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       <div class="lz-graf">${graficoNuv(r, plantioIsoV259(t.nome), N)}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px"><span><i style="background:#f2a900;height:3px;vertical-align:3px"></i>Luz (PAR, à esquerda)</span><span><i style="background:rgba(96,110,124,.8)"></i>Nuvem do dia (%, à direita)</span>${N.medLuz && N.dados.hist ? '<span><i style="background:repeating-linear-gradient(90deg,#1f3d2b 0 4px,transparent 4px 7px);height:2px;vertical-align:3px"></i>Média de luz (' + N.dados.hist.de + ' a ' + N.dados.hist.ate + ')</span>' : ''}${N.medNuv && N.dados.hist ? '<span><i style="background:repeating-linear-gradient(90deg,#4b5560 0 4px,transparent 4px 7px);height:2px;vertical-align:3px"></i>Média de nuvem (' + N.dados.hist.de + ' a ' + N.dados.hist.ate + ')</span>' : ''}${legPlHtmlV260(plantioIsoV259(t.nome), r.dias[0].d, r.dias[r.dias.length - 1].d)}</div></div>
       ${N.dados.hist ? `<label class="lz-chk"><input type="checkbox" data-nmed="medLuz" ${N.medLuz ? 'checked' : ''}> Mostrar média histórica de luz (${N.dados.hist.de} em diante)</label>
       <label class="lz-chk"><input type="checkbox" data-nmed="medNuv" ${N.medNuv ? 'checked' : ''}> Mostrar média histórica de nuvem (${N.dados.hist.de} em diante)</label>` : '<div class="mp-small" style="margin:4px 0">Para ver a média histórica de luz e de nuvem, toque em Levantar de novo.</div>'}
-      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzNTxt108" title="Resumo do período" aria-label="Resumo do período">?</button></div>
+      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="lzNTxt108" title="Resumo do período" aria-label="Resumo do período">?</button><button type="button" class="bx109" style="margin-left:auto" data-lzimg="nuv" title="Baixar esta imagem" aria-label="Baixar esta imagem"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
       <div class="lz-txt mp-ajuda${r.n < r.total ? ' show' : ''}" id="lzNTxt108">${textoNuv(N, r)}</div>`;
   }
   function renderNuvPaisagem(t, N, r){
@@ -7503,6 +7503,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', luzCmpPagina: true, luzPagina: true, paginaInteira: true, paisagem: true}, {aposMapas: true});
       fimProcessando(); toast('Comparação de luminosidade colocada ' + (t.nome === TODOS ? 'na visão geral, no fim do relatório' : 'no talhão "' + t.nome + '"') + ' (uma página no PDF).', 3500);
     }catch(err){ fimProcessando(); toast('Não consegui colocar no relatório: ' + err.message, 4000); }
+  });
+  // V2.109: baixa só a imagem da luminosidade que está na tela (a mesma página deitada do PDF)
+  $('luzSec').addEventListener('click', async e => {
+    const b = e.target.closest('[data-lzimg]'), t = b && talhaoLuz(); if(!t) return;
+    const m = b.dataset.lzimg, D = m === 'cmp' ? cmpDe(t.nome) : m === 'nuv' ? nuvDe(t.nome) : luzDe(t.nome), r = m === 'cmp' ? cmpResumo(D) : m === 'nuv' ? nuvResumo(D) : luzResumo(D);
+    if(!r || !r.n) return;
+    processando('Gerando a imagem...'); await umQuadro();
+    try{
+      const url = (m === 'cmp' ? renderCmpPaisagem : m === 'nuv' ? renderNuvPaisagem : renderLuzPaisagem)(t, D, r), nome = {fase: 'luz-periodo', cmp: 'luz-ano-a-ano', nuv: 'luz-nebulosidade'}[m];
+      fimProcessando(); await baixarJpg({toBlob: ok => fetch(url).then(x => x.blob()).then(ok)}, nomeArq('monitore-' + nome + '-' + rotT(t) + '-' + D.fim) + '.jpg');
+    }catch(err){ fimProcessando(); toast('Não consegui gerar a imagem: ' + err.message, 4000); }
   });
   function luzMudou(){ const t = talhaoLuz(); if(!t) return; const L = luzDe(t.nome);
     if(L.dados && (L.dados.ini > L.ini || L.dados.fim < L.fim)) L.dados = null;   // a nova fase sai do que foi baixado: levantar de novo
