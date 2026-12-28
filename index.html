@@ -2050,7 +2050,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-pin.alvo span{font-size:15px;}
   @keyframes mpPulso{0%{box-shadow:0 0 0 0 rgba(255,235,59,.9), 0 1px 4px rgba(0,0,0,.5);} 100%{box-shadow:0 0 0 14px rgba(255,235,59,0), 0 1px 4px rgba(0,0,0,.5);}}
   .mp-pin span{transform:rotate(45deg); color:#fff; font-size:12px; font-weight:800; font-family:Arial,sans-serif;}
-  .mp-foto-mk{width:12px; height:12px; background:#fff; border:2px solid var(--teal); border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  /* V2.110: camerazinha = tem foto (no canto do ponto, ou sozinha onde a foto foi tirada fora dos pontos) */
+  .mp-foto-mk{width:22px; height:22px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--dark); border:1.5px solid var(--dark); border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  .mp-pin-foto{position:absolute; left:-9px; top:-9px; width:18px; height:18px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--dark); border:1.5px solid var(--dark); border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  .mp-pin-foto.g{left:-9px; top:-8px; width:20px; height:20px;}
   .mp-gpsdot{width:16px; height:16px; background:#1e88e5; border:3px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(30,136,229,.4);}
   .item-gps{font-size:11px; color:var(--teal); font-weight:700; margin:4px 0 2px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
   .item-gps button{background:#eef5f4; border:1px solid #b9d3d0; color:var(--teal); border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;}
@@ -2184,7 +2187,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.109</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.110</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -4230,7 +4233,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.109</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.110</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4972,7 +4975,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.109', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.110', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5228,7 +5231,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.109',
+    versao: 'V2.110',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -8534,14 +8537,20 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
 
   const SELO_OK = '<i class="mp-pin-ok"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 10 18 20 6"/></svg></i>';
+  const CAM_V110 = t => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></svg>`;
+  // foto de verdade (o recorte do mapa que o app guarda sozinho não conta)
+  const ehFotoV110 = it => !!(it.gps && !it.mapaTalhao && !it.recortePonto);
+  const fotoNoPontoV110 = (it, p) => it.pontoId === p.id || (Math.abs(it.gps.lat - p.lat) < 1e-5 && Math.abs(it.gps.lng - p.lng) < 1e-5);
+  function pontoTemFotoV110(p){ return (app() ? app().getTalhoes() : []).some(t => (t.items || []).some(it => ehFotoV110(it) && fotoNoPontoV110(it, p))); }
   function iconePonto(p){
+    const cam = pontoTemFotoV110(p) ? `<i class="mp-pin-foto${p.id === S.alvo ? ' g' : ''}">${CAM_V110(p.id === S.alvo ? 13 : 11)}</i>` : '';
     const cor = p.tipo === 'ref' ? '#2471a3' : '#c0392b';
     const borda = p.status === 'confirmado' ? '#acc050' : (p.status === 'descartado' ? '#888' : '#fff');
     if(p.id === S.alvo)   // ponto selecionado: maior, borda amarela e pulsando
       return L.divIcon({className:'', iconSize:[36,36], iconAnchor:[18,36],
-        html:`<div class="mp-pin alvo" style="background:${cor}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK.replace('mp-pin-ok', 'mp-pin-ok g') : ''}`});
+        html:`<div class="mp-pin alvo" style="background:${cor}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK.replace('mp-pin-ok', 'mp-pin-ok g') : ''}${cam}`});
     return L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,26],
-      html:`<div class="mp-pin" style="background:${cor}; border-color:${borda}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK : ''}`});
+      html:`<div class="mp-pin" style="background:${cor}; border-color:${borda}"><span>${p.num}</span></div>${pontoFeito(p) ? SELO_OK : ''}${cam}`});
   }
   function redesenharTudo(enquadrar){ redesenharTudo0(enquadrar); rotaGuia(); }
   function redesenharTudo0(enquadrar){
@@ -8581,7 +8590,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       marcadores[p.id].addTo(pontosLayer);
     });
     (app() ? app().getTalhoes() : []).forEach(t => (t.items || []).forEach(it => {
-      if(it.gps && !it.mapaTalhao) L.marker([it.gps.lat, it.gps.lng], {icon: L.divIcon({className:'', iconSize:[12,12], html:'<div class="mp-foto-mk"></div>'}), interactive:false}).addTo(fotosLayer);
+      if(ehFotoV110(it) && !S.pontos.some(p => fotoNoPontoV110(it, p))) L.marker([it.gps.lat, it.gps.lng], {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[11,11], html:'<div class="mp-foto-mk">' + CAM_V110(13) + '</div>'}), interactive:false}).addTo(fotosLayer);
     }));
     desenharNdvi();
     if(enquadrar) enquadrarSel();
