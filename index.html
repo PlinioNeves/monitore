@@ -1900,6 +1900,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-mapa .leaflet-control-zoom{display:none;}
   .cmp-dica{color:#cfd8d6; font-size:11.5px; padding:0 10px 6px;}
   .cmp-dica:empty{display:none;}
+  /* V2.111: analisar as duas imagens */
+  .cmp-anal{position:absolute; left:50%; transform:translateX(-50%); width:calc(100% - 32px); max-width:420px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:950; height:50px; border:0; border-radius:14px; background:var(--green); color:var(--dark); font-size:16px; font-weight:800; box-shadow:0 3px 10px rgba(0,0,0,.45); cursor:pointer;}
+  .cmp-anal.hidden, .an-tela.hidden{display:none;}
+  .an-tela{position:absolute; inset:0; z-index:1000; background:#eef0ef; display:flex; flex-direction:column; color:#1f2b29;}
+  .an-tela .cmp-top{background:#1f2b29;}
+  .an-corpo{flex:1; overflow-y:auto; padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+  .an-corpo > *{max-width:560px; margin-left:auto; margin-right:auto;}
+  .an-duas{display:flex; background:#fff; padding:10px 8px 6px; gap:8px;}
+  .an-duas > div{flex:1; min-width:0; text-align:center; font-size:13px; font-weight:800;}
+  .an-duas canvas, .an-mapa canvas{display:block; width:100%; margin-top:4px;}
+  .an-cx{box-sizing:border-box; width:calc(100% - 20px); background:#fff; border-radius:14px; margin-top:10px; padding:12px 14px;}
+  .an-cx h3{margin:0 0 4px; font-size:15px; color:var(--teal);}
+  .an-frase{font-size:18px; font-weight:800; line-height:1.3; margin:2px 0 8px;}
+  .an-ha{display:flex; gap:8px; margin-top:10px;} .an-ha div{flex:1; min-width:0; background:#f3f6ef; border-radius:10px; padding:8px; font-size:12px; line-height:1.25; overflow-wrap:break-word;} .an-ha b{display:block; font-size:18px; white-space:nowrap;}
+  .an-bar{display:flex; align-items:center; gap:8px; font-size:14px; margin:7px 0;} .an-bar span{flex:0 0 74px;} .an-bar div{flex:1;} .an-bar i{display:block; height:20px; border-radius:4px;} .an-bar b{flex:0 0 42px;}
+  .an-obs{font-size:12.5px; color:#5f6b68; line-height:1.4; margin-top:10px;}
   .lagarta-ov{position:fixed; inset:0; z-index:2500; display:flex; align-items:center; justify-content:center; background:rgba(20,28,27,.35); pointer-events:auto;}
   .lagarta-ov.hidden{display:none;}
   .lagarta-card{background:#fff; border-radius:0; padding:14px 0 12px; box-shadow:0 6px 24px rgba(0,0,0,.35); text-align:center; width:100%;}
@@ -2567,6 +2583,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="cmp-area lado" id="cmpArea">
     <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapA"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataA" aria-label="Data da primeira imagem"></select><select class="cmp-sel" id="cmpSelA" aria-label="Camada da primeira imagem"></select><button type="button" class="cmp-q" data-cmpq="A" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpA"></div></div></div>
     <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapB"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataB" aria-label="Data da segunda imagem"></select><select class="cmp-sel" id="cmpSelB" aria-label="Camada da segunda imagem"></select><button type="button" class="cmp-q" data-cmpq="B" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpB"></div></div></div>
+  </div>
+  <button type="button" class="cmp-anal hidden" id="cmpAnalisar">Analisar as duas imagens</button>
+  <div class="an-tela hidden" id="anTela">
+    <div class="cmp-top"><div class="cmp-titulo" id="anTitulo"></div>
+    <button type="button" class="cmp-btn" id="anBaixar" title="Baixar a análise para a galeria" aria-label="Baixar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+    <button type="button" class="cmp-btn" id="anRelatorio" title="Colocar a análise no relatório (aba Talhões)" aria-label="Colocar no relatório"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg></button>
+    <button type="button" class="cmp-btn" id="anFechar" title="Voltar para as duas imagens" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    </div>
+    <div class="an-corpo" id="anCorpo"></div>
   </div>
 </div>
 
@@ -6742,7 +6767,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // blocos públicos no formato Terrarium: 1º Mapterhorn (Copernicus GLO-30), reserva AWS Terrain Tiles (SRTM). As duas malhas têm o mesmo pixel (~18 m)
   const FONTES_REL = [{url: 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp', z: 12, ts: 512, nome: 'Copernicus DEM 30 m'},
                       {url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png', z: 13, ts: 256, nome: 'SRTM 30 m'}];
-  const MUNDO_REL = 2097152, VER_REL = 1;
+  const MUNDO_REL = 2097152, VER_REL = 2;   // V2.111: 2 = guarda também a altitude (para analisar)
   const pxRel = lng => (lng + 180) / 360 * MUNDO_REL;
   const pyRel = lat => (0.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI)) * MUNDO_REL;
   const lngRel = x => x / MUNDO_REL * 360 - 180;
@@ -6826,7 +6851,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     cx.putImageData(id, 0, 0);
     const base = {vmin: c0, vmax: c1, med: vs[vs.length >> 1], rel: {min: mn, max: mx, passo, fonte: G.fonte, v: VER_REL}};
-    const alt = Object.assign({img: cv.toDataURL('image/jpeg', .88)}, base);
+    const aW = Math.max(4, Math.min(200, Math.round(o.wM / 15))), aH = Math.max(4, Math.min(200, Math.round(o.hM / 15))), aq = new Uint16Array(aW * aH), a0 = Math.floor(mn) - 200;
+    for(let y = 0; y < aH; y++) for(let x = 0; x < aW; x++) aq[y * aW + x] = Math.max(0, Math.min(65535, Math.round((em(pxRel(oe + (le - oe) * (x + .5) / aW), pyRel(n - (n - s) * (y + .5) / aH)) - a0) * 50)));
+    const ab = new Uint8Array(aq.buffer); let as = ''; for(let k = 0; k < ab.length; k += 0x8000) as += String.fromCharCode.apply(null, ab.subarray(k, k + 0x8000));
+    const alt = Object.assign({img: cv.toDataURL('image/jpeg', .88), alt: {W: aW, H: aH, n, s, w: oe, e: le, a0, q: btoa(as)}}, base);
     // setinhas e caminho da água
     const {para, A} = G.agua || (G.agua = aguaRel(G)), haPx = G.m * G.m / 10000, lim = Math.max(3, nT * haPx * .04) / haPx;
     const ux = X => (X - XS[0]) / (XS[w - 1] - XS[0]) * (w - 1) + .5, uy = Y => (Y - YS[0]) / (YS[h - 1] - YS[0]) * (h - 1) + .5;
@@ -6849,17 +6877,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         cx.lineWidth = (A[l[k]] > lim * 5 ? 7 : 4.5) + mais; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(P[k][0], P[k][1], b[0], b[1]); cx.stroke(); } }));
     return {rel: Object.assign({img: cv.toDataURL('image/jpeg', .88)}, base), rel2: alt};
   }
-  const relServe = (r, o) => r && r.v === VER_REL && Math.abs(r.wM - o.wM) < 2 && Math.abs(r.hM - o.hM) < 2 && Math.abs(r.cLat - o.cLat) < 1e-5 && Math.abs(r.cLng - o.cLng) < 1e-5;
+  const relServe = (r, o, alt) => r && (alt ? r.b && r.b.alt : r.v >= 1) && Math.abs(r.wM - o.wM) < 2 && Math.abs(r.hM - o.hM) < 2 && Math.abs(r.cLat - o.cLat) < 1e-5 && Math.abs(r.cLng - o.cLng) < 1e-5;
   // deixa o relevo pronto nos talhões (guardado no celular; internet só na 1ª vez). quieto = sem aviso na tela
-  async function garantirRelevo(nomes, quieto){
+  async function garantirRelevo(nomes, quieto, alt){
     let n = 0, erro = '', rodando = false;
     try{
       for(const nome of nomes){
         const o = S.ndvi[nome], t = S.talhoes.find(x => x.nome === nome);
         if(!o || o.fonte !== 'sentinel' || !o.camadas || !t) continue;
-        if(o.camadas.rel && o.camadas.rel2){ n++; continue; }
+        if(o.camadas.rel && o.camadas.rel2 && (!alt || o.camadas.rel2.alt)){ n++; continue; }
         const rec = await cachePegarZ(nome, 'rel');
-        if(relServe(rec, o)){ o.camadas.rel = rec.a; o.camadas.rel2 = rec.b; n++; continue; }
+        if(relServe(rec, o, alt)){ o.camadas.rel = rec.a; o.camadas.rel2 = rec.b; n++; continue; }
         if(!quieto){ processando('Montando o relevo de ' + nome + '...'); rodando = true; await umQuadro(); }
         try{
           const L = camadasRel(t, o, await gradeRel(bboxDe(t.rings)));
@@ -8482,6 +8510,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function cmpDesenhar(P){
     if(P && P.dt && P.sel){ const z = ehZona(P.sel.value) || ehRel(P.sel.value); P.dt.style.display = z ? 'none' : ''; }
+    if(cmp.A && cmp.B) botaoAn();
     const m = P.m, size = m.getSize(), dpr = window.devicePixelRatio || 1;
     const cv = P.canvas;
     cv.width = size.x * dpr; cv.height = size.y * dpr; cv.style.width = size.x + 'px'; cv.style.height = size.y + 'px';
@@ -8550,13 +8579,14 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     cmp.A.dt.innerHTML = optsD; cmp.B.dt.innerHTML = optsD;
     const dAtual = o.data || 'atual', atual = o.camada || 'ndvi';
     cmp.A.dt.value = dAtual; cmpCamadas(cmp.A, atual);
-    if(datas.length > 1){   // tem data anterior: mesma camada, data anterior
+    if(ehRel(atual)){ cmp.B.dt.value = dAtual; cmpCamadas(cmp.B, 'ndvi'); }   // V2.111: relevo de um lado, NDVI do outro
+    else if(datas.length > 1){   // tem data anterior: mesma camada, data anterior
       cmp.B.dt.value = datas.find(e => e.data !== dAtual).data; cmpCamadas(cmp.B, cmp.A.sel.value);
     } else {                // só uma data: compara com o True Color (ou outra camada)
       cmp.B.dt.value = dAtual; cmpCamadas(cmp.B, cmp.A.sel.value !== 'tc' ? 'tc' : 'ndvi');
       if(cmp.B.sel.value === cmp.A.sel.value){ const outra = Array.from(cmp.B.sel.options).map(x => x.value).find(k => k !== cmp.A.sel.value); if(outra) cmp.B.sel.value = outra; }
     }
-    $('cmpTitulo').textContent = S.sel;
+    $('cmpTitulo').textContent = S.sel; $('anTela').classList.add('hidden'); botaoAn();
     $('cmpDica').textContent = datas.length > 1 ? '' : 'Só há uma data deste talhão. Para comparar datas, baixe outra em Atualizar imagem: o app guarda até ' + (MAX_HIST + 1) + ' datas por talhão.';
     // contornos e pontos do talhão nos dois lados
     const t = talhaoSel();
@@ -8631,6 +8661,131 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   });
   $('cmpLayout').addEventListener('click', () => cmpLayout(!$('cmpArea').classList.contains('pilha')));
   $('cmpFechar').addEventListener('click', () => $('cmpOverlay').classList.add('hidden'));
+
+  // ---------- V2.111: analisar as duas imagens (só conta, sem internet e sem inteligência artificial) ----------
+  const baseAn = k => k === 'ndvif' ? 'ndvi' : k === 'rad30' ? 'rad' : k;
+  const NOME_AN = {ndvi: 'NDVI', ndre: 'NDRE', ndmi: 'NDMI', rad: 'RVI'};
+  const camAn = (o, k) => { const c = (o && o.camadas) || {}; const L = k === 'rad' ? (c.rad30 || c.rad) : c[k]; return L && L.grade ? L : null; };   // radar: usa o suavizado, sem o granulado
+  // que conta serve para as duas imagens escolhidas: 'datas', 'relevo' ou nada
+  function tipoAn(){
+    if(!cmp.A || !cmp.B) return null;
+    const a = baseAn(cmp.A.sel.value), b = baseAn(cmp.B.sel.value), ra = ehRel(a), rb = ehRel(b);
+    if(ra !== rb){ const P = ra ? cmp.B : cmp.A, k = ra ? b : a; return NOME_AN[k] && camAn(cmpDaData(P), k) ? {tipo: 'relevo', k, P} : null; }
+    if(ra || a !== b || !NOME_AN[a] || cmp.A.dt.value === cmp.B.dt.value) return null;
+    const oa = cmpDaData(cmp.A), ob = cmpDaData(cmp.B), La = camAn(oa, a), Lb = camAn(ob, a); if(!La || !Lb) return null;
+    const da = a === 'rad' && La.data ? La.data : cmp.A.dt.value, db = a === 'rad' && Lb.data ? Lb.data : cmp.B.dt.value;
+    if(da === db) return null;   // mesma passagem do radar nas duas datas
+    const x = {o: oa, L: La, d: da}, y = {o: ob, L: Lb, d: db};
+    return {tipo: 'datas', k: a, a: dataNum(da) <= dataNum(db) ? x : y, b: dataNum(da) <= dataNum(db) ? y : x};
+  }
+  function botaoAn(){ $('cmpAnalisar').classList.toggle('hidden', !tipoAn()); }
+  function valGrade(L, v, la, lo){ const g = L.grade, c = Math.floor((lo - g.w) / (g.e - g.w) * g.W), r = Math.floor((g.n - la) / (g.n - g.s) * g.H); return c < 0 || r < 0 || c >= g.W || r >= g.H ? NaN : v[r * g.W + c]; }
+  const mediaAn = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const haTx = v => fmtAlt(v, true) + ' ha';
+  function calcularAn(T){
+    const t = talhaoSel(), Lb = T.tipo === 'datas' ? T.b.L : camAn(cmpDaData(T.P), T.k), g = Lb.grade, vb = gradeDe(Lb), masc = mascaraTalhao(t, g);
+    const latC = (g.n + g.s) / 2, ha = (g.e - g.w) / g.W * mLng(latC) * (g.n - g.s) / g.H * mLat / 10000, px = [];
+    let tot = 0, va = null, alt = null, aq = null;
+    if(T.tipo === 'datas') va = gradeDe(T.a.L);
+    else { alt = S.ndvi[S.sel].camadas.rel2.alt; const s = atob(alt.q), b = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); aq = new Uint16Array(b.buffer); }
+    const altEm = (la, lo) => { const X = Math.max(0, Math.min(alt.W - 1.001, (lo - alt.w) / (alt.e - alt.w) * alt.W - .5)), Y = Math.max(0, Math.min(alt.H - 1.001, (alt.n - la) / (alt.n - alt.s) * alt.H - .5)), c = X | 0, r = Y | 0, f = X - c, q = Y - r, p = r * alt.W + c;
+      return alt.a0 + ((aq[p] * (1 - f) + aq[p + 1] * f) * (1 - q) + (aq[p + alt.W] * (1 - f) + aq[p + alt.W + 1] * f) * q) / 50; };
+    for(let r = 0; r < g.H; r++) for(let c = 0; c < g.W; c++){
+      const i = r * g.W + c; if(!masc[i]) continue; tot++;
+      const la = g.n - (r + .5) * (g.n - g.s) / g.H, lo = g.w + (c + .5) * (g.e - g.w) / g.W, y = vb[i], x = va ? valGrade(T.a.L, va, la, lo) : altEm(la, lo);
+      if(isFinite(x) && isFinite(y)) px.push({i, x, y});
+    }
+    if(px.length < 30 || px.length < tot * .5) return {erro: 'Muita nuvem no talhão para analisar estas duas imagens. Escolha outra data.'};
+    const R = {tipo: T.tipo, k: T.k, nome: NOME_AN[T.k], fora: Math.round(100 * (1 - px.length / tot)), g};
+    if(T.tipo === 'datas'){
+      R.ma = mediaAn(px.map(p => p.x)); R.mb = mediaAn(px.map(p => p.y)); R.a = T.a; R.b = T.b;
+      const lim = .05, dif = new Float32Array(g.W * g.H).fill(NaN); let q0 = 0, q2 = 0;
+      px.forEach(p => { const d = (p.y - R.mb) - (p.x - R.ma); dif[p.i] = d; if(d < -lim) q0++; else if(d > lim) q2++; });
+      R.ha = [q0 * ha, (px.length - q0 - q2) * ha, q2 * ha];
+      const C = [[178,24,43],[239,138,98],[247,247,242],[120,190,110],[20,120,50]];
+      const cor = d => { const u = Math.max(0, Math.min(.9999, (d + .2) / .4)) * 4, n = u | 0, f = u - n; return C[n].map((z, j) => z + (C[n + 1][j] - z) * f); };
+      R.img = pngDe(g.W, g.H, i => isFinite(dif[i]) ? cor(dif[i]) : [200, 200, 200]);
+      R.geo = {cLat: latC, cLng: (g.e + g.w) / 2, wM: (g.e - g.w) * mLng(latC), hM: (g.n - g.s) * mLat};
+    } else {
+      R.o = cmpDaData(T.P); R.L = Lb; R.d = T.k === 'rad' && Lb.data ? Lb.data : T.P.dt.value;
+      const z = px.map(p => p.x).sort((a, b) => a - b), t1 = z[Math.floor(z.length / 3)], t2 = z[Math.floor(z.length * 2 / 3)], fx = p => p.x < t1 ? 0 : p.x < t2 ? 1 : 2;
+      const G = [[], [], []]; px.forEach(p => G[fx(p)].push(p.y)); if(G.some(a => a.length < 5)) return {erro: 'O talhão é plano demais para separar baixada e parte alta.'};
+      R.med = G.map(mediaAn); R.des = z[z.length - 1] - z[0];
+      const fr = px.slice().sort((a, b) => a.y - b.y).slice(0, Math.max(5, Math.round(px.length * .2))), n = [0, 0, 0]; fr.forEach(p => n[fx(p)]++);
+      R.pc = n.map(v => Math.round(100 * v / fr.length));
+      const oq = T.k === 'ndmi' ? 'da área com menos umidade' : 'da área mais fraca do talhão';
+      R.frase = R.pc[0] >= 50 ? R.pc[0] + '% ' + oq + ' está na baixada.' : R.pc[2] >= 50 ? R.pc[2] + '% ' + oq + ' está na parte alta.' : R.pc[1] >= 50 ? R.pc[1] + '% ' + oq + ' está no meio do terreno.'
+        : 'Sem relação clara com o relevo: ' + R.pc[0] + '% ' + oq + ' na baixada, ' + R.pc[1] + '% no meio e ' + R.pc[2] + '% na parte alta.';
+    }
+    return R;
+  }
+  const carregadaAn = src => new Promise((ok, er) => { const im = new Image(); im.onload = () => ok(im); im.onerror = er; im.src = src; });
+  // desenha uma imagem recortada no talhão, do maior tamanho que couber na caixa
+  function miniAn(ctx, im, o, x, y, w, h){
+    const t = talhaoSel(), b = bboxDe(t.rings), la = (b.n + b.s) / 2, lo = (b.e + b.w) / 2, k = Math.min((w - 8) / ((b.e - b.w) * mLng(la)), (h - 8) / ((b.n - b.s) * mLat));
+    const pj = (A, B) => [x + w / 2 + (B - lo) * mLng(la) * k, y + h / 2 - (A - la) * mLat * k];
+    const cam = () => { ctx.beginPath(); t.rings.forEach(r => { r.forEach((p, i) => { const q = pj(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }); };
+    ctx.save(); cam(); ctx.clip(); const c = pj(o.cLat, o.cLng), iw = o.wM * k, ih = o.hM * k; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, c[0] - iw / 2, c[1] - ih / 2, iw, ih); ctx.restore();
+    cam(); ctx.lineWidth = Math.max(2, w / 220); ctx.strokeStyle = '#111'; ctx.stroke();
+  }
+  const TX_AN = ['desenvolveram abaixo da média', 'desenvolveram conforme a média do talhão', 'desenvolveram acima da média'], COR_AN = ['#b2182b', '#1f2b29', '#147832'], COR_TER = ['#1e87e1', '#e8c93a', '#a8500f'], TER = ['Baixada', 'Meio', 'Parte alta'];
+  const foraTx = R => R.fora >= 2 ? ' ' + R.fora + '% do talhão ficou fora da conta, por nuvem ou sombra.' : '';
+  function obsAn(R){
+    return R.tipo === 'datas' ? R.nome + ' médio do talhão: ' + fmtN(R.ma) + ' em ' + R.a.d.slice(0, 5) + ' e ' + fmtN(R.mb) + ' em ' + R.b.d.slice(0, 5) + '. ' + (R.mb >= R.ma ? 'O crescimento médio' : 'A queda média') + ' da lavoura já está descontad' + (R.mb >= R.ma ? 'o' : 'a') + '.' + foraTx(R)
+      : R.nome + ' médio em cada parte do terreno (cada uma com 1/3 da área). ' + (R.k === 'ndmi' ? 'Menos umidade' : 'Área mais fraca') + ' = os 20% com ' + R.nome + ' mais baixo; sem relação com o relevo, daria perto de 33% em cada parte.' + (R.des < 3 ? ' Atenção: o talhão é quase plano (desnível de ' + fmtAlt(R.des, true) + ' m), então a divisão pode enganar.' : '') + foraTx(R);
+  }
+  let anAtual = null;
+  async function imagensAn(R){
+    if(R.tipo === 'datas') return [[await carregadaAn(R.a.L.img), R.a.o, R.a.d], [await carregadaAn(R.b.L.img), R.b.o, R.b.d]];
+    const oR = S.ndvi[S.sel]; return [[await carregadaAn(oR.camadas.rel2.img), oR, 'Relevo'], [await carregadaAn(R.L.img), R.o, R.nome + ' ' + R.d]];
+  }
+  async function abrirAn(){
+    const T = tipoAn(); if(!T) return;
+    if(T.tipo === 'relevo' && !((S.ndvi[S.sel].camadas.rel2 || {}).alt)){ if(!await garantirRelevo([S.sel], false, true) || !((S.ndvi[S.sel].camadas.rel2 || {}).alt)) return toast('Para analisar o relevo deste talhão, abra uma vez com internet.', 4000); mudou(); }
+    const R = calcularAn(T); if(R.erro){ toast(R.erro, 4500); return; }
+    anAtual = R; $('anTitulo').textContent = S.sel + ' · Análise';
+    const ims = await imagensAn(R), dt = R.tipo === 'datas';
+    $('anCorpo').innerHTML = '<div class="an-duas">' + ims.map(x => '<div>' + esc(x[2]) + '<canvas width="520" height="' + (dt ? 400 : 520) + '"></canvas></div>').join('') + '</div><div class="an-cx">'
+      + (dt ? '<h3>Diferença entre as duas datas</h3><div class="an-mapa"><canvas width="1000" height="860"></canvas></div><div class="an-ha">' + R.ha.map((v, i) => '<div style="color:' + COR_AN[i] + '"><b>' + haTx(v) + '</b>' + TX_AN[i] + '</div>').join('') + '</div>'
+        : '<h3>Resultado</h3><div class="an-frase">' + esc(R.frase) + '</div>' + R.med.map((v, i) => '<div class="an-bar"><span>' + TER[i] + '</span><div><i style="background:' + COR_TER[i] + ';width:' + Math.max(2, 100 * Math.max(0, v) / Math.max(.01, ...R.med)) + '%"></i></div><b>' + fmtN(v) + '</b></div>').join(''))
+      + '<div class="an-obs">' + esc(obsAn(R)) + '</div></div>';
+    const cs = $('anCorpo').querySelectorAll('canvas'); ims.forEach((x, i) => miniAn(cs[i].getContext('2d'), x[0], x[1], 0, 0, cs[i].width, cs[i].height));
+    if(dt) miniAn(cs[2].getContext('2d'), await carregadaAn(R.img), R.geo, 0, 0, 1000, 860);
+    $('anCorpo').scrollTop = 0; $('anTela').classList.remove('hidden');
+  }
+  // imagem da análise no mesmo formato das outras do relatório (1000 px, em pé)
+  async function renderAn(R){
+    const c = document.createElement('canvas'); c.width = 1000; c.height = 1365; const g = c.getContext('2d'), dt = R.tipo === 'datas', ims = await imagensAn(R);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 1365); g.fillStyle = '#222'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const cabe = (tx, px, y, neg, x, larg) => { let f = px; do { g.font = (neg ? 'bold ' : '') + f + 'px Arial'; } while(g.measureText(tx).width > (larg || 920) && --f > 12); g.fillText(tx, x || 500, y); };
+    const linhas = (tx, px, x, y, larg, alt) => { g.font = px + 'px Arial'; let l = ''; tx.split(' ').forEach(p => { if(l && g.measureText(l + ' ' + p).width > larg){ g.fillText(l, x, y); y += alt; l = p; } else l = l ? l + ' ' + p : p; }); g.fillText(l, x, y); return y + alt; };
+    cabe(S.sel + (dt ? ' – Análise de duas datas' : ' – Análise: relevo e ' + R.nome), 34, 44, true);
+    cabe(dt ? R.nome + ' de ' + R.a.d + ' e ' + R.b.d : R.nome + ' de ' + R.d, 26, 84);
+    const hM = dt ? 320 : 440; ims.forEach((x, i) => { g.fillStyle = '#222'; cabe(x[2], 25, 126, true, 265 + i * 470, 440); miniAn(g, x[0], x[1], 45 + i * 470, 138, 440, hM); });
+    if(dt){
+      g.fillStyle = '#222'; cabe('Diferença entre as duas datas', 27, 502, true); miniAn(g, await carregadaAn(R.img), R.geo, 60, 516, 880, 570);
+      R.ha.forEach((v, i) => { const x = 40 + i * 312; g.fillStyle = '#f3f6ef'; g.beginPath(); g.roundRect ? g.roundRect(x, 1104, 296, 158, 12) : g.rect(x, 1104, 296, 158); g.fill(); g.fillStyle = COR_AN[i]; cabe(haTx(v), 38, 1150, true, x + 148, 270); linhas(TX_AN[i], 25, x + 148, 1184, 270, 29); });
+    } else {
+      g.fillStyle = '#222'; g.font = 'bold 34px Arial'; let y = 640; { let l = ''; R.frase.split(' ').forEach(p => { if(l && g.measureText(l + ' ' + p).width > 910){ g.fillText(l, 500, y); y += 42; l = p; } else l = l ? l + ' ' + p : p; }); g.fillText(l, 500, y); }
+      const mx = Math.max(.01, ...R.med); y += 40; g.textAlign = 'left'; R.med.forEach((v, i) => { g.fillStyle = '#222'; g.font = '28px Arial'; g.fillText(TER[i], 45, y + 34); g.fillStyle = COR_TER[i]; g.fillRect(200, y, Math.max(6, 620 * Math.max(0, v) / mx), 48); g.fillStyle = '#222'; g.font = 'bold 30px Arial'; g.fillText(fmtN(v), 216 + 620 * Math.max(0, v) / mx, y + 35); y += 68; });
+      g.fillStyle = '#5f6b68'; linhas(obsAn(R), 24, 45, y + 40, 910, 31); return c;
+    }
+    g.textAlign = 'left'; g.fillStyle = '#5f6b68'; linhas(obsAn(R), 22, 45, 1296, 910, 28); return c;
+  }
+  $('cmpAnalisar').addEventListener('click', () => abrirAn().catch(e => toast('Não consegui analisar: ' + e.message, 4000)));
+  $('anFechar').addEventListener('click', () => $('anTela').classList.add('hidden'));
+  $('anRelatorio').addEventListener('click', async () => {
+    try{
+      const c = await renderAn(anAtual); app().addItem(app().ensureTalhao(S.sel), {type: 'foto', dataUrl: c.toDataURL('image/jpeg', .9), caption: '', mapaTalhao: true}, {aposMapas: true});
+      toast('Análise colocada no talhão "' + S.sel + '" (aba Talhões). No PDF ela ocupa o espaço de uma imagem.', 3500);
+    }catch(e){ toast('Não consegui montar a imagem: ' + e.message, 4000); }
+  });
+  $('anBaixar').addEventListener('click', async () => {
+    try{
+      const R = anAtual, nome = ('analise-' + S.sel + '-' + (R.tipo === 'datas' ? R.nome + '-' + R.a.d + '-x-' + R.b.d : 'relevo-x-' + R.nome + '-' + R.d)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+      await baixarJpg(await renderAn(R), nome);
+    }catch(e){ toast('Não consegui montar a imagem: ' + e.message, 4000); }
+  });
 
   function imgDe(src){
     if(imgCache[src]) return imgCache[src];
