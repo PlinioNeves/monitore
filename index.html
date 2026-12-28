@@ -1796,6 +1796,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .menu108 .leaflet-popup-content-wrapper{background:var(--dark); color:#fff; border-radius:14px; padding:0; box-shadow:0 4px 16px rgba(0,0,0,.4);}
   .menu108 .leaflet-popup-tip{background:var(--dark);}
   .menu108 .leaflet-popup-content{margin:0; width:auto !important;}
+  /* V2.109: baixar só aquela imagem, no canto do gráfico */
+  #mpClimaRes:not(:empty){margin-top:12px; padding:12px; border:1.5px solid #b3d2d1; border-radius:14px; background:linear-gradient(180deg,#e2f0ef,#f5fafa);}
+  .tit109{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; color:var(--teal);}
+  .ico109{flex:0 0 auto; width:28px; height:28px; border-radius:8px; background:var(--teal); display:flex; align-items:center; justify-content:center;}
+  #mpClimaRes .mp-clima-graf{border-color:#cfe2e1;}
+  #mpClimaRes .mp-clima-num > div, #mpClimaRes .cl-pass{background:#fff; border:1px solid #cfe2e1;}
+  .bx109{flex:0 0 auto; width:36px; height:36px; padding:0; border-radius:50%; border:1.5px solid var(--dark); background:#fff; color:var(--dark); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
+  .bx109:active{background:#a8c256;}
   /* V2.108: textos de explicação atrás do ? */
   .res108{display:flex; align-items:center; gap:4px; margin-top:10px; font-size:13px; font-weight:700; color:#1f3d2b;}
   .res108 + .mp-ajuda{margin-top:6px;}
@@ -2176,7 +2184,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.108</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.109</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2252,7 +2260,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="mp-small mp-auto-status" id="clCStatus"></div>
         <div id="clCRes"></div>
       </div>
-      <div class="mp-row hidden" id="clAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="clBtnImg" style="flex:1;">Baixar imagem</button><button type="button" class="mp-btn" id="clBtnPdf" style="flex:1;">Baixar PDF</button><button type="button" class="mp-btn" id="clBtnRel" style="flex:1;">Enviar para o relatório</button></div>
+      <div class="mp-row hidden" id="clAcoes" style="margin-top:10px; gap:8px;"><button type="button" class="mp-btn" id="clBtnPdf" style="flex:1 0 100%;">Baixar PDF</button><button type="button" class="mp-btn" id="clBtnRel" style="flex:1 0 100%;">Enviar para o relatório</button></div>
     </div>
     <div class="section mp-sec hidden" id="clVazio"><p class="mp-small" style="margin:0;">Carregue os talhões (KML/KMZ) na aba <b>Talhões</b> para levantar a pluviometria e a nebulosidade.</p></div>
   </div>
@@ -4222,7 +4230,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.108</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.109</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4964,7 +4972,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.108', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.109', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5220,7 +5228,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.108',
+    versao: 'V2.109',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -7599,7 +7607,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpClimaStatus').className = 'mp-small mp-auto-status';
     const fonteS2 = c.s2ok ? (c.s2NoTalhao ? 'nuvem medida dentro do talhão' : 'nuvem da cena inteira — estimativa, sem medição própria do talhão') : 'não foi possível consultar';
     $('mpClimaRes').innerHTML =
-      `<div class="mp-clima-graf"><div class="cl-graf-tit">${esc(t.nome)}</div>${graficoClima(c, plantioIsoV259(t.nome))}
+      `<div class="tit109"><span class="ico109"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 1 1 .7-7.9A5.5 5.5 0 0 1 18 9a3 3 0 0 1 0 6H7zM8 18.5l-1 2M12.5 18.5l-1 2M17 18.5l-1 2"/></svg></span>Resultado do levantamento</div>
+      <div class="mp-clima-graf"><div class="cl-graf-tit">${esc(t.nome)}</div>${graficoClima(c, plantioIsoV259(t.nome))}
         <div class="mp-clima-leg"><span><i class="b" style="background:${COR_PASS.limpa}"></i>Passagem limpa</span><span><i class="b" style="background:${COR_PASS.parcial}"></i>Parcial</span><span><i class="b" style="background:${COR_PASS.encoberta}"></i>Encoberta</span>
         <span><i style="background:${COR_DIA.abe}"></i>Céu aberto</span><span><i style="background:${COR_DIA.par}"></i>Parcial</span><span><i style="background:${COR_DIA.nub}"></i>Nublado</span>${false ? '<span><i style="background:#e8730c"></i>Radiação (MJ/m²)</span>' : ''}<span><i style="background:#3b82c4"></i>Chuva (mm)</span>${legPlHtmlV260(plantioIsoV259(t.nome), c.ini, c.fim)}</div></div>
       <div class="mp-clima-num">
@@ -7610,7 +7619,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         ${r.radMed != null ? `<div><b>${r.radMed.toFixed(1).replace('.', ',')} MJ/m²</b>radiação solar média por dia</div><div><b>${Math.round(r.solTot)} h</b>de sol no período (${(r.solTot / r.nDias).toFixed(1).replace('.', ',')} h/dia)</div>` : ''}
       </div>
       ${c.s2ok && (c.s2 || []).length ? `<details class="cl-pass"><summary class="cl-pass-t">Passagens do satélite (${(c.s2 || []).length})<span class="cl-pass-seta">▾</span></summary><div class="cl-pass-l">${(c.s2 || []).slice().sort((a, b) => a.d < b.d ? -1 : 1).map(p => `<span class="cl-p ${classePass(p.nuvem)}"><i style="background:${COR_PASS[classePass(p.nuvem)]}"></i>${curtoDia(p.d)}${p.nuvem != null ? ' · ' + p.nuvem + '%' : ''}</span>`).join('')}</div><div class="cl-pass-a">% = nuvem ou sombra dentro do talhão naquela passagem</div></details>` : ''}
-      <div class="res108"><span>${textoPlantioV259(c, plantioIsoV259(t.nome)) || 'Resumo do período'}</span><button type="button" class="mp-q" data-q="clTxt108" title="Resumo do período" aria-label="Resumo do período">?</button></div>
+      <div class="res108"><span>${textoPlantioV259(c, plantioIsoV259(t.nome)) || 'Resumo do período'}</span><button type="button" class="mp-q" data-q="clTxt108" title="Resumo do período" aria-label="Resumo do período">?</button><button type="button" class="bx109" style="margin-left:auto" id="clBtnImg" title="Baixar esta imagem" aria-label="Baixar esta imagem"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
       <div class="mp-clima-txt mp-ajuda${c.tempook && c.s2ok ? '' : ' show'}" id="clTxt108">${c.tempook ? `Clima: ${r.cont.nub} nublados, ${r.cont.par} parciais e ${r.cont.abe} de céu aberto.` + (r.best >= 2 ? ` Maior sequência nublada: <b>${r.best} dias</b> (${curtoDia(r.bIni)} a ${curtoDia(r.bFim)}).` : '') : 'Clima: ' + esc(c.erroTempo || 'sem dados') + '.'}<br>
         Satélite: ${c.s2ok ? `${r.nPass} passagens — ${r.pc.limpa} limpas, ${r.pc.parcial} parciais, ${r.pc.encoberta} encobertas (${fonteS2}).` + (r.limpas.length ? ' Datas limpas: ' + r.limpas.slice(-6).map(curtoDia).join(', ') + '.' : '') + (r.pc.limpa === 0 || (r.desde != null && r.desde > 15) ? ' <b>Bom momento para usar a camada RVI</b> (radar), que enxerga através da nuvem.' : '') : esc(c.erroS2 || 'sem dados') + '.'}</div>`;
   }
@@ -7678,7 +7687,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     toast('Imagem baixada (' + Math.round(blob.size / 1024) + ' KB) — aparece na galeria (pasta Download).', 3500);
   }
   const nomeArq = txt => txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  $('clBtnImg').addEventListener('click', async () => {
+  $('mpClimaRes').addEventListener('click', async e => {
+    if(!e.target.closest('#clBtnImg')) return;
     const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
     processando('Gerando a imagem...'); await umQuadro();
     try{ const cv = await renderClimaImagem(t, c); fimProcessando(); await baixarJpg(cv, nomeArq('monitore-clima-' + t.nome + '-' + c.dias + 'dias-' + c.fim) + '.jpg'); }
@@ -7983,10 +7993,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         <div><b>${A.nub} x ${r.nAnos === 1 ? r.anos[1].nub : fmt1(r.mNub).replace(',0', '')}</b>dias nublados (${A.rot} x ${r.nAnos === 1 ? r.anos[1].rot : 'média'})</div></div>
       <div class="lz-graf"><div class="mp-small" style="margin:0 0 4px; font-weight:700">Chuva acumulada no período (mm)</div>${graficoCmpChuvaV258(r, 340, 170, 1, (talhaoClima() ? plantioIsoV259(talhaoClima().nome) : ''))}<div class="lz-leg" style="flex-wrap:wrap; row-gap:4px">${r.anos.map(a => `<span><i style="background:${a.cor};height:${a.atual ? 4 : 3}px;vertical-align:3px"></i>${a.rot}</span>`).join('')}${legPlHtmlV260(talhaoClima() ? plantioIsoV259(talhaoClima().nome) : '', r.ini, r.ate)}</div></div>
       <table class="lz-anos-t"><tr><td><b>Ano</b></td><td class="n">Chuva</td><td class="n">Dias de chuva</td><td class="n">Nublados</td></tr>${r.anos.map(a => `<tr class="${a.atual ? 'atual' : ''}"><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${a.cor}"></i>${a.rot}</td><td class="n">${Math.round(a.ch)} mm</td><td class="n">${a.dc}</td><td class="n">${a.nub}</td></tr>`).join('')}</table>
-      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="clCTxt108" title="Resumo do período" aria-label="Resumo do período">?</button></div>
+      <div class="res108"><span>Resumo do período</span><button type="button" class="mp-q" data-q="clCTxt108" title="Resumo do período" aria-label="Resumo do período">?</button><button type="button" class="bx109" style="margin-left:auto" id="clCBtnImg109" title="Baixar a comparação" aria-label="Baixar a comparação"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
       <div class="lz-txt mp-ajuda${r.n < r.total ? ' show' : ''}" id="clCTxt108">${textoCmpChuvaV258(r)}</div>`;
   }
-  async function paginaCmpChuvaV258(c, nomeTalhao, fz, logo){
+  async function paginaCmpChuvaV258(c, nomeTalhao, fz, logo, soImagem){
     if(fz == null) fz = ($('f_fazenda') && $('f_fazenda').value.trim()) || ($('f_produtor') && $('f_produtor').value.trim()) || '';
     if(logo === undefined) logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = LOGO_APP; });
     const r = cmpChuvaResumoV258(c), W = 1240, H = 1754, k = 1240 / 794, mg = 47;
@@ -8028,7 +8038,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const txt = textoCmpChuvaV258(r).replace(/<[^>]+>/g, ''); let lin = '';
     txt.split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(19 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y); y += Math.round(30 * k);
     g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
-    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + ': mesma estimativa das páginas anteriores; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
+    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + (soImagem ? ': estimativa do Open-Meteo' : ': mesma estimativa das páginas anteriores') + '; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
+    if(soImagem){ const c2 = document.createElement('canvas'); c2.width = W; c2.height = Math.min(H, Math.ceil(y + mg)); c2.getContext('2d').drawImage(cv, 0, 0); return c2; }   // V2.109: sem a sobra branca da folha
     return cv.toDataURL('image/jpeg', 0.9);
   }
   // V2.75: a comparação vai para o relatório como página inteira própria, logo depois da chuva e nuvens
@@ -8040,6 +8051,14 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     app().addItem(tid, {type: 'foto', dataUrl: img, caption: '', climaCmpPagina: true, paginaInteira: true}, {aposMapas: true});
     return true;
   }
+  // V2.109: baixa só a comparação entre anos, como imagem
+  $('clCRes').addEventListener('click', async e => {
+    if(!e.target.closest('#clCBtnImg109')) return;
+    const t = talhaoClima(), c = t && S.clima && S.clima[t.nome], r = c && cmpChuvaResumoV258(c); if(!r || !r.n) return;
+    processando('Gerando a imagem...'); await umQuadro();
+    try{ const cv = await paginaCmpChuvaV258(c, t.nome, null, undefined, true); fimProcessando(); await baixarJpg(cv, nomeArq('monitore-comparacao-anos-' + t.nome + '-' + c.fim) + '.jpg'); }
+    catch(err){ fimProcessando(); toast('Não consegui gerar a imagem: ' + err.message, 4000); }
+  });
   $('clCDd').addEventListener('click', () => $('clCLista').classList.toggle('hidden'));
   $('clCLista').addEventListener('change', e => { const cb = e.target.closest('[data-ano]'); if(!cb) return; const t = talhaoClima(), c = t && S.clima && S.clima[t.nome]; if(!c) return;
     const C = cmpChuvaC(c), sel = new Set(deslocs(C).map(k => +c.ini.slice(0, 4) + k)); cb.checked ? sel.add(+cb.dataset.ano) : sel.delete(+cb.dataset.ano);
