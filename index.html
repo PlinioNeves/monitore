@@ -2190,7 +2190,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.110</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.111</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -4237,7 +4237,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.110</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.111</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4979,7 +4979,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.110', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.111', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5235,7 +5235,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.110',
+    versao: 'V2.111',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -7135,6 +7135,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }catch(_){ return 0; }
   }
   const estTxtV283 = r => r && r.accEst >= 0.5 ? ' · ' + Math.round(r.accEst) + ' estimados' : '';
+  // V2.111: nas imagens e no PDF a fonte dos dados não aparece (na tela do app continua); o aviso de dado estimado ou em falta fica
+  function semFonteV111(tx){
+    return String(tx).replace(/Luz: NASA POWER \(satélite\) até [\d\/]+; de ([\d\/]+(?: a [\d\/]+)?) a NASA ainda não publicou, então a luz é estimativa do Open-Meteo \(modelo de previsão do tempo\), em pontilhado/, 'A luz de $1 é estimativa, em pontilhado')
+      .replace(/a NASA ainda não publicou esses dias \([^)]*\)/, 'esses dias ainda não têm dado').replace(' (a fonte não publicou)', '');
+  }
   function estNotaV283(r){
     if(!r || !r.accEst || !r.estIni) return '';
     return ' <i>Luz: NASA POWER (satélite) até ' + brDia(isoMais(r.estIni, -1)) + '; de ' + brDia(r.estIni) + (r.estFim !== r.estIni ? ' a ' + brDia(r.estFim) : '') + ' a NASA ainda não publicou, então a luz é estimativa do Open-Meteo (modelo de previsão do tempo), em pontilhado: ' + Math.round(r.accEst) + ' dos ' + Math.round(r.acc != null ? r.acc : r.accA) + ' MJ/m².</i>';
@@ -7339,7 +7344,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(r.nAnos > 1){ g.font = '18px Arial'; r.anos.forEach((x, i) => { const col = i % 3, lin = Math.floor(i / 3), xx = pad + col * ((W - 2 * pad) / 3), yy = yT + lin * 30;
       g.fillStyle = x.atual ? '#c25e05' : COR_ANOS[(i - 1) % COR_ANOS.length]; g.font = (x.atual ? 'bold ' : '') + '18px Arial'; g.fillText(x.rot + ': ' + Math.round(x.acc) + ' MJ/m²' + (x.atual ? '' : ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)'), xx, yy); });
       yT += Math.ceil(r.anos.length / 3) * 30 + 10; }
-    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite CERES)' : 'Open-Meteo (reanálise ERA5)') + ', grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + C.dados.quando + '.';
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoCmp(C, r).replace(/<[^>]+>/g, '')) + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Dado em grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + C.dados.quando + '.';
     g.fillStyle = '#2a3a30'; g.font = '20px Arial'; let y = yT + 20, linha = '';
     txt.split(' ').forEach(p => { const tst = linha ? linha + ' ' + p : p; if(g.measureText(tst).width > W - 2 * pad){ g.fillText(linha, pad, y); y += 30; linha = p; } else linha = tst; });
     if(linha){ g.fillText(linha, pad, y); y += 30; }
@@ -7383,7 +7388,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(r.nAnos > 1){ r.anos.forEach((x, i) => { const col = i % 4, lin = Math.floor(i / 4), xx = mg + col * ((W - 2 * mg) / 4), yy = yT + lin * 30;
       g.fillStyle = x.atual ? '#c25e05' : COR_ANOS[(i - 1) % COR_ANOS.length]; g.font = (x.atual ? 'bold ' : '') + '18px Arial'; g.fillText(x.rot + ': ' + Math.round(x.acc) + (x.atual ? ' MJ/m²' : ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)'), xx, yy); });
       yT += Math.ceil(r.anos.length / 4) * 30 + 6; }
-    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km.';
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoCmp(C, r).replace(/<[^>]+>/g, '')) + ' Dado da região, em grade de uns 50 km.';
     g.fillStyle = '#2a3a30'; g.font = '19px Arial'; let li = '';
     txt.split(' ').forEach(p => { const tst = li ? li + ' ' + p : p; if(g.measureText(tst).width > W - 2 * mg){ g.fillText(li, mg, yT); yT += 27; li = p; } else li = tst; });
     if(li) g.fillText(li, mg, yT);
@@ -7422,7 +7427,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const itens = [[A + ': ' + Math.round(r.accA) + ' MJ/m²', '#f2a900', 6, '#c25e05']].concat(r.anos.slice(1).map((x, j) => [x.rot + ': ' + Math.round(x.acc) + ' (' + ((r.accA / x.acc - 1) * 100 > 0 ? '+' : '') + fmt1((r.accA / x.acc - 1) * 100) + '%)', COR_ANOS[j % COR_ANOS.length], 3, COR_ANOS[j % COR_ANOS.length]])).concat(r.nAnos > 1 ? [['média (tracejado)', '#263634', 3, '#333']] : []);
     itens.forEach(([tx, cor, h, ct]) => { const w = 36 + g.measureText(tx).width + 30; if(lx + w > W - mg){ lx = gx; ly += 32; } g.fillStyle = cor; g.fillRect(lx, ly - h / 2, 28, h); g.fillStyle = ct; g.fillText(tx, lx + 36, ly + 6); lx += w; });
     if(noPeriodoV260(plantioIsoV259(t.nome), C.ini, C.fim)){ const tw = 36 + g.measureText('Data de plantio (00/00)').width + 30; if(lx + tw > W - mg){ lx = gx; ly += 32; } legPlCvV260(g, lx, ly, plantioIsoV259(t.nome), C.ini, C.fim); }
-    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoCmp(C, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (C.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km.';
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoCmp(C, r).replace(/<[^>]+>/g, '')) + ' Dado da região, em grade de uns 50 km.';
     g.fillStyle = '#2a3a30'; g.font = '19px Arial'; let yT = ly + 46, li = '';
     txt.split(' ').forEach(p => { const tst = li ? li + ' ' + p : p; if(g.measureText(tst).width > W - 2 * mg){ g.fillText(li, mg, yT); yT += 27; li = p; } else li = tst; });
     if(li) g.fillText(li, mg, yT);
@@ -7468,7 +7473,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     [['Luz do dia', '#f2a900', 'b'], ['Dia de luz baixa (menos de 75% do normal)', '#9aa5a2', 'b'], ].concat(L.semMedia ? [] : [['Média histórica (' + (D.anoA ? D.anoA + '–' + D.anoB : D.anos + ' anos') + ')', '#1f3d2b', 'd']]).forEach(([tx, cor, tp]) => {
       g.fillStyle = cor; if(tp === 'd'){ g.save(); g.setLineDash([8, 5]); g.strokeStyle = cor; g.lineWidth = 4; g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + 28, ly); g.stroke(); g.restore(); } else if(tp === 'l') g.fillRect(lx, ly - 2, 28, 5); else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
     legPlCvV260(g, lx, ly, L.plantio, L.ini, L.fim);
-    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + textoLuz(L, r).replace(/<[^>]+>/g, '') + ' Fonte: ' + (D.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + ', grade de uns 50 km. Levantado em ' + D.quando + '.');
+    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoLuz(L, r).replace(/<[^>]+>/g, '')) + ' Dado da região, em grade de uns 50 km. Levantado em ' + D.quando + '.');
     return c.toDataURL('image/jpeg', 0.9);
   }
   // ---------- nuvem e luz ----------
@@ -7581,7 +7586,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     legN.forEach(([tx, cor, tp]) => {
       g.fillStyle = cor; if(tp === 'l') g.fillRect(lx, ly - 3, 28, 6); else if(tp === 'd'){ g.fillRect(lx, ly - 2, 11, 4); g.fillRect(lx + 17, ly - 2, 11, 4); } else g.fillRect(lx + 4, ly - 10, 20, 20); g.fillStyle = '#333'; g.fillText(tx, lx + 36, ly + 6); lx += 36 + g.measureText(tx).width + 34; });
     legPlCvV260(g, lx, ly, plantioIsoV259(t.nome), dias[0].d, dias[dias.length - 1].d);
-    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + textoNuv(N, r) + ' Fonte: ' + (N.dados.fonte === 'nasa' ? 'NASA POWER (satélite)' : 'Open-Meteo (reanálise)') + (N.dados.fonteNuv && N.dados.fonte === 'nasa' ? '; nuvem: Open-Meteo' : '') + ', grade de uns 50 km. Levantado em ' + N.dados.quando + '.');
+    textoPaisagem(g, W, mg, ly + 48, (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoNuv(N, r)) + ' Dado da região, em grade de uns 50 km. Levantado em ' + N.dados.quando + '.');
     return c.toDataURL('image/jpeg', 0.9);
   }
   $('lzNRes').addEventListener('change', e => { const c = e.target.closest('[data-nmed]'); if(!c) return; const t = talhaoLuz(); if(!t) return; nuvDe(t.nome)[c.dataset.nmed] = c.checked; mudou(); renderLuz(t); });
@@ -7726,7 +7731,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     [['#f2a900', 'Luz do dia'], ['#9aa5a2', 'Dia de luz baixa (menos de 75% do normal)'], ['#1f3d2b', 'Média histórica']].forEach(([cor, tx], i) => {
       g.fillStyle = cor; if(i === 2) g.fillRect(lx, gy + gh + 50, 24, 4); else g.fillRect(lx, gy + gh + 42, 18, 18); g.fillStyle = '#333'; g.fillText(tx, lx + (i === 2 ? 32 : 26), gy + gh + 57); lx += g.measureText(tx).width + 60; });
     // texto
-    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + textoLuz(L, r).replace(/<[^>]+>/g, '') + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Média histórica de ' + D.anos + ' anos para os mesmos dias. Fonte: ' + (D.fonte === 'nasa' ? 'NASA POWER (satélite CERES)' : 'Open-Meteo (reanálise ERA5)') + ', grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + D.quando + '.';
+    const txt = (subTodos(t) ? subTodos(t) + '. ' : '') + semFonteV111(textoLuz(L, r).replace(/<[^>]+>/g, '')) + ' PAR é a luz que a planta usa na fotossíntese (cerca de 48% da radiação solar). Média histórica de ' + D.anos + ' anos para os mesmos dias. Dado em grade de uns 50 km: mostra o tempo da região, não diferenças dentro do talhão. Levantado em ' + D.quando + '.';
     g.fillStyle = '#2a3a30'; g.font = '20px Arial'; let y = gy + gh + 110, linha = '';
     txt.split(' ').forEach(p => { const tst = linha ? linha + ' ' + p : p; if(g.measureText(tst).width > W - 2 * pad){ g.fillText(linha, pad, y); y += 30; linha = p; } else linha = tst; });
     if(linha){ g.fillText(linha, pad, y); y += 30; }
@@ -8081,7 +8086,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       }
       textos.forEach(t2 => { quebra(g, t2, dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(18 * k); }); y += Math.round(4 * k); });
       g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
-      quebra(g, 'Passagem limpa = satélite passou e até 20% do talhão estava com nuvem ou sombra. Clima: estimativa diária do Open-Meteo (nuvem média das 8h às 17h).' + (c.s2ok && !c.s2NoTalhao ? ' Nuvem do satélite medida na cena inteira.' : ''), dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(15 * k); });
+      quebra(g, 'Passagem limpa = satélite passou e até 20% do talhão estava com nuvem ou sombra. Clima: estimativa diária (nuvem média das 8h às 17h).' + (c.s2ok && !c.s2NoTalhao ? ' Nuvem do satélite medida na cena inteira.' : ''), dw).forEach(l => { g.fillText(l, dx, y); y += Math.round(15 * k); });
       paginas.push(cv.toDataURL('image/jpeg', 0.9));
     }
     return paginas;
@@ -8205,7 +8210,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const txt = textoCmpChuvaV258(r).replace(/<[^>]+>/g, ''); let lin = '';
     txt.split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(19 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y); y += Math.round(30 * k);
     g.fillStyle = '#7a867d'; g.font = Math.round(10.5 * k) + 'px Arial';
-    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + (soImagem ? ': estimativa do Open-Meteo' : ': mesma estimativa das páginas anteriores') + '; anos anteriores: reanálise do Open-Meteo.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
+    lin = ''; ('Dia nublado = nuvem média das 8h às 17h de 70% ou mais. Dia de chuva = 1 mm ou mais. ' + A.rot + (soImagem ? ': estimativa' : ': mesma estimativa das páginas anteriores') + '; anos anteriores: estimativa da região.').split(' ').forEach(p => { if(g.measureText(lin + p).width > gw && lin){ g.fillText(lin.trim(), mg, y); y += Math.round(15 * k); lin = ''; } lin += p + ' '; }); g.fillText(lin.trim(), mg, y);
     if(soImagem){ const c2 = document.createElement('canvas'); c2.width = W; c2.height = Math.min(H, Math.ceil(y + mg)); c2.getContext('2d').drawImage(cv, 0, 0); return c2; }   // V2.109: sem a sobra branca da folha
     return cv.toDataURL('image/jpeg', 0.9);
   }
@@ -9635,7 +9640,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + (ehRel(cam) ? '' : ehZona(cam) && s2.camadas[cam] && s2.camadas[cam].zonas ? ' · safras ' + s2.camadas[cam].zonas.safras : ehRadar(cam) ? (s2.camadas && s2.camadas[cam] && s2.camadas[cam].data ? ' ' + s2.camadas[cam].data : '') : (s2.data ? ' ' + s2.data : '')) : ' – NDVI e pontos de avaliação'));
     const cabeV282 = (txt, px, peso) => { let f = px; do { ctx.font = (peso || '') + f + 'px Arial'; } while(ctx.measureText(txt).width > W - 2*pad && --f > 14); };
     cabeV282(tit, 34, 'bold '); ctx.fillText(tit, ox, 44);
-    if(s2){ const subV282 = ehRel(cam) && relDe(s2) ? 'altitude de ' + txtRel(relDe(s2)).min + ' a ' + txtRel(relDe(s2)).max + ' · desnível ' + txtRel(relDe(s2)).des + ' · ' + relDe(s2).fonte : (ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''); cabeV282(subV282, 26); ctx.fillText(subV282, ox, 84); }
+    if(s2){ const subV282 = ehRel(cam) && relDe(s2) ? 'altitude de ' + txtRel(relDe(s2)).min + ' a ' + txtRel(relDe(s2)).max + ' · desnível ' + txtRel(relDe(s2)).des : (ehZona(cam) ? 'zonas em relação à média do talhão' : cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : cam === 'ndvif' ? 'escala fixa (0 a 1)' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null && !ehRadar(cam) && !ehZona(cam) ? ' · nuvem ' + s2.nuvem + '%' : ''); cabeV282(subV282, 26); ctx.fillText(subV282, ox, 84); }
     // (legenda de cores vai embaixo do mapa, depois da escala)
     // norte
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(pad + largMapa - 46, topo + 8, 38, 56);
@@ -9647,10 +9652,6 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.fillStyle = '#263634'; ctx.fillRect(pad, ey, escalaM * k, 6);
     ctx.font = '22px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM + ' m', pad, ey - 16);
     if(s2 && s2.nuvem > 0 && cam !== 'tc' && !ehZona(cam) && !ehRel(cam)){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 500, ey - 8, 20, 20); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 472, ey + 3); }
-    [['#c0392b', 'Mancha', pad + largMapa - 290], ['#2471a3', 'Referência', pad + largMapa - 140]].forEach(([cor, txt, x]) => {
-      ctx.beginPath(); ctx.arc(x, ey + 2, 10, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill();
-      ctx.fillStyle = '#333'; ctx.fillText(txt, x + 18, ey + 3);
-    });
     // legenda de cores, menor, embaixo
     let ly = ey + 52;
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
@@ -9937,12 +9938,9 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.font = '30px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(escalaM >= 1000 ? (escalaM/1000) + ' km' : escalaM + ' m', pad, ey - 16);
     const leg = cam === 'tc' ? 'Cor natural: nuvem branca, sombra de nuvem escura.'
       : cam === 'fc' ? 'Vermelho forte = mais biomassa · verde-azulado = solo exposto ou palha.'
-      : ehRel(cam) ? 'Azul = baixada · marrom = parte alta' + (cam === 'rel' ? ' · linha azul = caminho da água' : '') + '. Fonte: ' + ((relDe(o1) || {}).fonte || '') + '.'
+      : ehRel(cam) ? (um ? '' : 'Azul = baixada · marrom = parte alta, dentro de cada talhão.')
       : cam ? 'Vermelho = valor mais baixo · verde = mais alto' + (um ? '' : ' (cada talhão com o seu próprio contraste)') + '.' : '';
     ctx.fillStyle = '#333'; ctx.font = '32px Arial'; ctx.fillText(leg, pad, ey + 80);
-    if(S.pontos.some(p => nomes.includes(p.talhao))){
-      [['#c0392b', 'Mancha', pad], ['#2471a3', 'Referência', pad + 220]].forEach(([cor, txt, x]) => { ctx.beginPath(); ctx.arc(x + 14, ey + 132, 14, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill(); ctx.fillStyle = '#333'; ctx.fillText(txt, x + 38, ey + 143); });
-    }
     // marca: o ícone do app (fundo verde-escuro com a lupa e o nome)
     await new Promise(ok => { const im = new Image(); im.onload = () => { const lh = 170; ctx.drawImage(im, W - pad - lh, ey - 10, lh, lh); ok(); }; im.onerror = ok; im.src = LOGO_APP; });
     return c;
