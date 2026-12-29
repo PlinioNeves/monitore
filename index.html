@@ -4432,7 +4432,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 ? `<div class="rd-media-wrap"><span class="rd-talhao-badge">${talhaoLabel(t)}</span><img src="${it.dataUrl}"></div>`
                 : `<div class="rd-media-wrap"><span class="rd-talhao-badge">${talhaoLabel(t)}</span><div class="vidph" data-play-video="${idx}">▶ Toque para assistir<br><span style="font-size:10px; opacity:.8;">${it.videoName || 'vídeo'}</span></div></div>
                    <button class="btn btn-secondary no-print" style="width:100%; margin-bottom:6px;" data-share-video="${idx}" type="button">Compartilhar vídeo pelo WhatsApp</button>`}
-              ${it.gps && !it.mapaTalhao ? `<div class="coord">📍 ${it.pontoRotulo ? String(it.pontoRotulo).replace(/</g, '&lt;') + ' · ' : ''}${it.gps.lat.toFixed(6)}, ${it.gps.lng.toFixed(6)}${it.gps.acc ? ' (±' + it.gps.acc + ' m)' : ''}</div>` : ''}
+              ${it.gps && !it.mapaTalhao ? `<div class="coord">📍 ${it.gps.lat.toFixed(6)}, ${it.gps.lng.toFixed(6)}${it.gps.acc ? ' (±' + it.gps.acc + ' m)' : ''}</div>` : ''}
               ${String(it.caption || '').trim() ? `<div class="cap">${escHtmlText(it.caption)}</div>` : ''}
             </div>
           </div>`;
@@ -4594,9 +4594,9 @@ document.addEventListener('DOMContentLoaded', function(){
     pdf.text(selo, px + 2.5, y + 4.4);
 
     // legenda
-    // V2.113: sem legenda fica em branco; a coordenada vai sempre logo abaixo da foto, numa linha só dela, menor; a legenda vem depois
+    // V2.113: sem legenda fica em branco; a coordenada vai sempre logo abaixo da foto, numa linha só dela, menor e sem o nome do ponto; a legenda vem depois
     const legenda = pdfTexto(it.caption), larguraLeg = Math.max(w, Math.min(cellW, 70));
-    const coordPdf = (it.gps && !it.mapaTalhao) ? (it.pontoRotulo ? pdfTexto(it.pontoRotulo) + ' · ' : '') + 'COORD.: ' + it.gps.lat.toFixed(6) + ', ' + it.gps.lng.toFixed(6) + (it.gps.acc ? ' (±' + it.gps.acc + ' M)' : '') : '';
+    const coordPdf = (it.gps && !it.mapaTalhao) ? 'COORD.: ' + it.gps.lat.toFixed(6) + ', ' + it.gps.lng.toFixed(6) + (it.gps.acc ? ' (±' + it.gps.acc + ' M)' : '') : '';
     pdf.setFont('helvetica', 'normal'); pdf.setTextColor(34, 34, 34); pdf.setLineHeightFactor(1.2);
     let yLeg = py + h;
     if(coordPdf){
