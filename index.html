@@ -1901,7 +1901,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cmp-dica{color:#cfd8d6; font-size:11.5px; padding:0 10px 6px;}
   .cmp-dica:empty{display:none;}
   /* V2.111: analisar as duas imagens */
-  .cmp-anal{position:absolute; left:50%; transform:translateX(-50%); width:calc(100% - 32px); max-width:420px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:950; height:50px; border:0; border-radius:14px; background:var(--green); color:var(--dark); font-size:16px; font-weight:800; box-shadow:0 3px 10px rgba(0,0,0,.45); cursor:pointer;}
+  /* V2.112: botão pequeno no canto, para não cobrir a imagem (o ::after aumenta só a área do toque) */
+  .cmp-anal{position:absolute; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:950; height:30px; padding:0 12px; border:0; border-radius:15px; background:var(--green); color:var(--dark); font-size:13px; font-weight:800; line-height:30px; box-shadow:0 1px 5px rgba(0,0,0,.4); cursor:pointer;}
+  .cmp-anal::after{content:""; position:absolute; inset:-8px;}
   .cmp-anal.hidden, .an-tela.hidden{display:none;}
   .an-tela{position:absolute; inset:0; z-index:1000; background:#eef0ef; display:flex; flex-direction:column; color:#1f2b29;}
   .an-tela .cmp-top{background:#1f2b29;}
@@ -2206,7 +2208,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.111</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.112</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2584,7 +2586,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapA"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataA" aria-label="Data da primeira imagem"></select><select class="cmp-sel" id="cmpSelA" aria-label="Camada da primeira imagem"></select><button type="button" class="cmp-q" data-cmpq="A" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpA"></div></div></div>
     <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapB"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataB" aria-label="Data da segunda imagem"></select><select class="cmp-sel" id="cmpSelB" aria-label="Camada da segunda imagem"></select><button type="button" class="cmp-q" data-cmpq="B" aria-label="O que é esta imagem">?</button><div class="cmp-exp hidden" id="cmpExpB"></div></div></div>
   </div>
-  <button type="button" class="cmp-anal hidden" id="cmpAnalisar">Analisar as duas imagens</button>
+  <button type="button" class="cmp-anal hidden" id="cmpAnalisar" title="Analisar as duas imagens" aria-label="Analisar as duas imagens">Analisar</button>
   <div class="an-tela hidden" id="anTela">
     <div class="cmp-top"><div class="cmp-titulo" id="anTitulo"></div>
     <button type="button" class="cmp-btn" id="anBaixar" title="Baixar a análise para a galeria" aria-label="Baixar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
@@ -4262,7 +4264,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.111</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.112</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -5004,7 +5006,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.111', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.112', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5260,7 +5262,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.111',
+    versao: 'V2.112',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
