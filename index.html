@@ -2208,7 +2208,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.114</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.115</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -4264,7 +4264,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.114</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.115</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -5024,7 +5024,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.114', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.115', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5280,7 +5280,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.114',
+    versao: 'V2.115',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6678,7 +6678,22 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     return lista;
   }
-  async function calcularZonas(ind, nomes){
+  // V2.115: deixa as zonas prontas na imagem atual dos talhões: já feitas, guardadas no aparelho ou calculadas (com internet)
+  async function garantirZonas(ind, nomes, naComparacao){
+    const base = ind === 'ndre' ? 'zr' : 'zn';
+    const faltam = nomes.filter(n => { const c = S.ndvi[n].camadas[base]; return !c || !c.zonas || c.zonas.jan !== JAN_Z[ind]; });
+    if(!faltam.length) return {ok: true, calculou: false};
+    const ult = (janelasZonas(ind).slice(-1)[0] || {}).safra;
+    for(const n of faltam.slice()){
+      const rec = await cachePegarZ(n, base), x = S.ndvi[n];
+      if(rec && rec.ult === ult && rec.jan === JAN_Z[ind] && rec.c5 && Math.abs(rec.wM - x.wM) < 2 && Math.abs(rec.hM - x.hM) < 2){ x.camadas[base] = rec.c5; x.camadas[base + '3'] = rec.c3; faltam.splice(faltam.indexOf(n), 1); }
+    }
+    if(!faltam.length) return {ok: true, calculou: false};
+    if(!await calcularZonas(ind, faltam, naComparacao)) return {ok: false};
+    faltam.forEach(n => { const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas) cacheGuardarZ(n, base, {c5: x.camadas[base], c3: x.camadas[base + '3'], ult, jan: JAN_Z[ind], wM: x.wM, hM: x.hM}); });
+    return {ok: true, calculou: true};
+  }
+  async function calcularZonas(ind, nomes, naComparacao){
     const jan = janelasZonas(ind);
     const acc = {};
     let feitas = 0, erro = '';
@@ -6687,7 +6702,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         processando('Zonas ' + ind.toUpperCase() + ': safra ' + jan[j].safra + ' (' + (j + 1) + ' de ' + jan.length + ')...');
         let t;
         try{
-          const r = await api('/zonas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bbox: bboxFazenda(), ini: jan[j].ini, fim: jan[j].fim, indice: ind})});
+          const r = await api('/zonas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bbox: bboxFazenda(nomes), ini: jan[j].ini, fim: jan[j].fim, indice: ind})});
           t = lerGeoTiff(new Uint8Array(await r.arrayBuffer()));
         }catch(err){ erro = err.message; if(/caminho n/i.test(err.message)) break; continue; }
         const v = t.bandas[0];
@@ -6733,8 +6748,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       });
       n++;
     });
-    if(!n){ toast(feitas ? 'Não deu para montar as zonas: poucas safras com imagem limpa neste talhão.' : 'Não consegui buscar o histórico: ' + (/caminho n/i.test(erro) ? 'o intermediário ainda não foi atualizado para as zonas.' : erro || 'sem internet?'), 4500); return 0; }
-    toast('Zonas ' + ind.toUpperCase() + ' prontas (' + n + (n > 1 ? ' talhões' : ' talhão') + ') ✓ Toque de novo para 3 níveis.', 3000);
+    if(!n){ toast(feitas ? 'Não deu para montar as zonas: poucas safras com imagem limpa neste talhão.' : 'Não consegui buscar o histórico: ' + (/caminho n/i.test(erro) ? 'o intermediário ainda não foi atualizado para as zonas.' : !erro || /failed to fetch|network|load failed/i.test(erro) ? 'confira a internet e tente de novo.' : erro), 4500); return 0; }
+    toast('Zonas ' + ind.toUpperCase() + ' prontas (' + n + (n > 1 ? ' talhões' : ' talhão') + ') ✓' + (naComparacao ? '' : ' Toque de novo para 3 níveis.'), 3000);
     return n;
   }
   // Sentinel-1 (radar): RVI = 4·VH/(VV+VH), recortado em cada talhão na mesma grade do Sentinel-2
@@ -8522,7 +8537,17 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const linhas = L.layerGroup().addTo(m);
     const P = {m, canvas, linhas, sel: $(idSel), dt: $(idSel.replace('Sel', 'Data'))};
     m.on('move zoom resize viewreset', () => cmpDesenhar(P));
-    P.sel.addEventListener('change', async () => { if(ehRel(P.sel.value) && !relDe(S.ndvi[S.sel])){ if(await garantirRelevo([S.sel])) mudou(); else cmpCamadas(P, 'ndvi'); } cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1)); });
+    P.sel.addEventListener('change', async () => {
+      const quer = P.sel.value, o = S.ndvi[S.sel];
+      if(ehRel(quer) && !relDe(o)){ if(await garantirRelevo([S.sel])) mudou(); else cmpCamadas(P, 'ndvi'); }
+      if(ehZona(quer)){   // V2.115: zonas sempre na lista; se faltar, calcula na hora. Não deu: volta para a camada de antes
+        const tinha = !!(o && o.camadas && o.camadas[quer]);
+        let g = {ok: false}; if(o && o.camadas) try{ g = await garantirZonas(quer[1] === 'r' ? 'ndre' : 'ndvi', [S.sel], true); }catch(_){}
+        if(g.ok && o.camadas[quer]){ if(!tinha || g.calculou) mudou(); } else cmpCamadas(P, P.antes || 'ndvi');
+      }
+      P.antes = P.sel.value;
+      cmpDesenhar(P); cmpAtualizaAjuda(P, idSel.slice(-1));
+    });
     const Lq = idSel.slice(-1), bq = document.querySelector('[data-cmpq="' + Lq + '"]');
     if(bq) bq.addEventListener('click', () => { const box = $('cmpExp' + Lq); const abre = box.classList.contains('hidden'); box.classList.toggle('hidden', !abre); bq.classList.toggle('on', abre); if(abre) box.innerHTML = htmlAjuda(P.sel.value, P); });
     P.dt.addEventListener('change', () => { cmpCamadas(P, P.sel.value); cmpDesenhar(P); });
@@ -8555,18 +8580,19 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.drawImage(im, -w/2, -h/2, w, h);
     ctx.restore();
   }
-  // o relevo não tem data: vem sempre da imagem atual do talhão
-  function cmpImagem(P){ return ehRel(P.sel.value) ? S.ndvi[S.sel] : cmpDaData(P); }
+  // o relevo e as zonas não têm data: vêm sempre da imagem atual do talhão
+  function cmpImagem(P){ return ehRel(P.sel.value) || ehZona(P.sel.value) ? S.ndvi[S.sel] : cmpDaData(P); }
   function cmpDaData(P){ const e = datasDe(S.sel).find(x => x.data === P.dt.value); return e ? e.o : null; }
   // preenche as camadas que a data escolhida tem, mantendo a escolhida se existir
   function cmpCamadas(P, quer){
     const o = cmpDaData(P);
     if(o && o.camadas && o.camadas.ndvi && !o.camadas.ndvif) garantirNdviFixo(o);
-    const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k] || ehRel(k)) : [];
+    const disp = o && o.camadas ? ORDEM_TODAS.filter(k => o.camadas[k] || ehRel(k) || ehZona(k)) : [];
     const ndv = disp.indexOf('ndvi'); if(ndv >= 0 && o.camadas.ndvif && !disp.includes('ndvif')) disp.splice(ndv + 1, 0, 'ndvif');
     const rotC = k => k === 'ndvi' ? 'NDVI contrastado' : k === 'ndvif' ? 'NDVI escala fixa (0–1)' : ehRel(k) ? (k === 'rel' ? 'Relevo com a água' : 'Relevo (altimetria)') : ehZona(k) ? CAMADAS[k].titulo : CAMADAS[k].curto;
     P.sel.innerHTML = disp.map(k => `<option value="${k}">${rotC(k)}</option>`).join('');
     P.sel.value = disp.includes(quer) ? quer : (disp.includes('ndvi') ? 'ndvi' : disp[0] || '');
+    P.antes = P.sel.value;
   }
   function cmpLayout(pilha){
     $('cmpArea').className = 'cmp-area ' + (pilha ? 'pilha' : 'lado');
@@ -8599,7 +8625,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     cmp.A.dt.innerHTML = optsD; cmp.B.dt.innerHTML = optsD;
     const dAtual = o.data || 'atual', atual = o.camada || 'ndvi';
     cmp.A.dt.value = dAtual; cmpCamadas(cmp.A, atual);
-    if(ehRel(atual)){ cmp.B.dt.value = dAtual; cmpCamadas(cmp.B, 'ndvi'); }   // V2.111: relevo de um lado, NDVI do outro
+    if(ehRel(atual) || ehZona(atual)){ cmp.B.dt.value = dAtual; cmpCamadas(cmp.B, 'ndvi'); }   // relevo ou zonas de um lado, NDVI do outro
     else if(datas.length > 1){   // tem data anterior: mesma camada, data anterior
       cmp.B.dt.value = datas.find(e => e.data !== dAtual).data; cmpCamadas(cmp.B, cmp.A.sel.value);
     } else {                // só uma data: compara com o True Color (ou outra camada)
@@ -9080,8 +9106,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     }
     return r;
   }
-  function bboxFazenda(){
-    const m0 = marcados(), ts = m0.length ? S.talhoes.filter(t => m0.includes(t.nome)) : S.talhoes;
+  function bboxFazenda(mais){   // mais: talhões que precisam entrar mesmo sem estar marcados
+    const m0 = marcados(), ts = m0.length ? S.talhoes.filter(t => m0.includes(t.nome) || (mais && mais.includes(t.nome))) : S.talhoes;
     const b = bboxDe(ts.flatMap(t => t.rings));
     const m = 0.0015;   // ~150 m de folga
     return [b.w - m, b.s - m, b.e + m, b.n + m].map(x => +x.toFixed(6));
@@ -9237,23 +9263,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const alvos = alvosVG().filter(n => S.ndvi[n] && S.ndvi[n].fonte === 'sentinel' && S.ndvi[n].camadas);
       if(!alvos.length){ toast('Baixe primeiro uma imagem do satélite deste talhão (Buscar imagens).', 3000); return; }
       const ref = S.ndvi[alvos[0]];
-      const faltam = alvos.filter(n => { const c = S.ndvi[n].camadas[base]; return !c || !c.zonas || c.zonas.jan !== JAN_Z[ind]; });
-      if(faltam.length){
-        const ult = (janelasZonas(ind).slice(-1)[0] || {}).safra;
-        for(const n of faltam.slice()){
-          const rec = await cachePegarZ(n, base), x = S.ndvi[n];
-          if(rec && rec.ult === ult && rec.jan === JAN_Z[ind] && rec.c5 && Math.abs(rec.wM - x.wM) < 2 && Math.abs(rec.hM - x.hM) < 2){ x.camadas[base] = rec.c5; x.camadas[base + '3'] = rec.c3; faltam.splice(faltam.indexOf(n), 1); }
-        }
-        if(faltam.length){
-          const ok = await calcularZonas(ind, faltam); if(!ok) return;
-          faltam.forEach(n => { const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas) cacheGuardarZ(n, base, {c5: x.camadas[base], c3: x.camadas[base + '3'], ult, jan: JAN_Z[ind], wM: x.wM, hM: x.hM}); });
-        }
-      }
+      const gz = await garantirZonas(ind, alvos); if(!gz.ok) return;
       const atual = ref.camada;
       const k = atual === base ? base + '3' : atual === base + '3' ? base : base;
       alvos.forEach(n => { const x = S.ndvi[n]; if(x.camadas[k]) usarCamada(x, k); });
       renderAjuste(); desenharNdvi(); mudou();
-      if(!faltam.length) toast(CAMADAS[k].titulo + ' · toque de novo para ' + (k.endsWith('3') ? '5' : '3') + ' níveis', 2200);
+      if(!gz.calculou) toast(CAMADAS[k].titulo + ' · toque de novo para ' + (k.endsWith('3') ? '5' : '3') + ' níveis', 2200);
       return;
     }
     if(e.target.closest('[data-rel]')){
