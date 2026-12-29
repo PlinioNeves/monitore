@@ -2208,7 +2208,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.113</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.114</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -4264,7 +4264,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.113</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.114</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -4433,7 +4433,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 : `<div class="rd-media-wrap"><span class="rd-talhao-badge">${talhaoLabel(t)}</span><div class="vidph" data-play-video="${idx}">▶ Toque para assistir<br><span style="font-size:10px; opacity:.8;">${it.videoName || 'vídeo'}</span></div></div>
                    <button class="btn btn-secondary no-print" style="width:100%; margin-bottom:6px;" data-share-video="${idx}" type="button">Compartilhar vídeo pelo WhatsApp</button>`}
               ${it.gps && !it.mapaTalhao ? `<div class="coord">📍 ${it.gps.lat.toFixed(6)}, ${it.gps.lng.toFixed(6)}${it.gps.acc ? ' (±' + it.gps.acc + ' m)' : ''}</div>` : ''}
-              ${String(it.caption || '').trim() ? `<div class="cap">${escHtmlText(it.caption)}</div>` : ''}
+              ${legendaV114(it) ? `<div class="cap">${escHtmlText(legendaV114(it))}</div>` : ''}
             </div>
           </div>`;
       }).join('');
@@ -4531,6 +4531,15 @@ document.addEventListener('DOMContentLoaded', function(){
     return ()=> guardadas.forEach(([img, src]) => img.setAttribute('src', src));
   }
 
+  // V2.114: foto tirada num ponto marcado: a legenda começa com o nome do ponto ("Ponto 1 – texto"); sem texto, só o nome.
+  // Se a pessoa já escreveu o nome do ponto na legenda, não repete.
+  function legendaV114(it){
+    const c = String(it.caption || '').trim(), p = String(it.pontoRotulo || '').trim();
+    if(!p || it.mapaTalhao) return c;
+    if((' ' + c.toLowerCase().replace(/[^0-9a-zà-ÿ]+/g, ' ') + ' ').includes(' ' + p.toLowerCase() + ' ')) return c;
+    return c ? p + ' – ' + c : p;
+  }
+
   function pdfTexto(s){
     return String(s || '')
       .replace(/\s*[\r\n]+\s*/g, ' ')
@@ -4595,7 +4604,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     // legenda
     // V2.113: sem legenda fica em branco; a coordenada vai sempre logo abaixo da foto, numa linha só dela, menor e sem o nome do ponto; a legenda vem depois
-    const legenda = pdfTexto(it.caption), larguraLeg = Math.max(w, Math.min(cellW, 70));
+    const legenda = pdfTexto(legendaV114(it)), larguraLeg = Math.max(w, Math.min(cellW, 70));
     const coordPdf = (it.gps && !it.mapaTalhao) ? 'COORD.: ' + it.gps.lat.toFixed(6) + ', ' + it.gps.lng.toFixed(6) + (it.gps.acc ? ' (±' + it.gps.acc + ' M)' : '') : '';
     pdf.setFont('helvetica', 'normal'); pdf.setTextColor(34, 34, 34); pdf.setLineHeightFactor(1.2);
     let yLeg = py + h;
@@ -5015,7 +5024,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.113', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.114', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5271,7 +5280,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.113',
+    versao: 'V2.114',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
