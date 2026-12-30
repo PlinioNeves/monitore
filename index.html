@@ -1872,6 +1872,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-selo svg{width:11px !important; height:11px !important;}
   .mp-selo small{font-weight:600; opacity:.85;}
   .mp-selo.hidden{display:none;}
+  /* V2.116: sugestão de olhar o NDRE quando o NDVI do talhão passa de 0,8 */
+  .mp-dica-ndre{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; padding:4px 4px 4px 10px; background:#eef3e6; border-left:3px solid var(--green); border-radius:6px; font-size:12px; line-height:1.3; color:var(--dark);}
+  .mp-dica-ndre.hidden{display:none;}
+  .mp-dica-ndre button{flex:none; min-height:32px; padding:0 12px; border:0; border-radius:16px; background:var(--dark); color:#fff; font-size:12px; font-weight:700; cursor:pointer;}
   .mp-selo-plantio{font-size:10px; line-height:13px; font-weight:700;}
   #mpMap .leaflet-control-attribution{font-size:7px !important; line-height:9px !important; padding:0 3px !important; background:rgba(255,255,255,.55) !important; color:#555 !important;}
   #mpMap .leaflet-control-attribution a{color:#555 !important;}
@@ -2208,7 +2212,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.115</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.116</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2388,6 +2392,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <!-- camadas e legenda logo abaixo do mapa -->
     <div class="mp-legmapa hidden" id="mpLegMapa">
+          <div class="mp-dica-ndre hidden" id="mpDicaNdre"></div>
           <div class="mp-leg-zonas hidden" id="mpLegZonas"></div><div class="mp-camadas-row"><div class="mp-camadas" id="mpCamadas"></div><button type="button" class="mp-q" data-q="mpCamadasAjuda" title="O que é cada imagem">?</button></div>
           <div class="mp-ajuda mp-guia" id="mpCamadasAjuda">
             <p class="mp-guia-tit">Como ler cada imagem</p>
@@ -4264,7 +4269,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.115</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.116</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -5024,7 +5029,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.115', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.116', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5280,7 +5285,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.115',
+    versao: 'V2.116',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -9447,7 +9452,16 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const box = $('mpAjMan'); box.classList.toggle('hidden');
     $('mpBtnAjMan').classList.toggle('on', !box.classList.contains('hidden'));
   });
-  function renderAjuste(){ renderAjuste0(); ajustarEnviada(); mostrarGuardadas(); }
+  function renderAjuste(){ renderAjuste0(); dicaNdreV116(); ajustarEnviada(); mostrarGuardadas(); }
+  // V2.116: NDVI do talhão acima de 0,8 (lavoura fechada, NDVI satura): sugere o NDRE. Só com o NDVI na tela; não vai para imagem nem relatório
+  const NDVI_SATURA = 0.8;
+  function dicaNdreV116(){
+    const el = $('mpDicaNdre'), o = S.ndvi[S.sel], c = o && o.fonte === 'sentinel' && o.camadas, cam = o && (o.camada || 'ndvi');
+    const med = c && c.ndvi ? c.ndvi.med : NaN, mostra = !!(c && c.ndre && (cam === 'ndvi' || cam === 'ndvif') && med > NDVI_SATURA);
+    el.classList.toggle('hidden', !mostra);
+    if(mostra) el.innerHTML = '<span>NDVI alto (' + fmtN(med) + '): veja também o <b>NDRE</b></span><button type="button">Ver NDRE</button>';
+  }
+  $('mpDicaNdre').addEventListener('click', e => { if(!e.target.closest('button')) return; const b = document.querySelector('#mpCamadas [data-cam="ndre"]'); if(b) b.click(); });
   // V2.75: nome curto do talhão (tira o prefixo comum, ex.: "FFL_")
   function nomeCurtoV259(n, lst){
     const ns = lst.map(x => String(x.n)); let p = '';
