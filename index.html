@@ -2212,7 +2212,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     })();
     </script>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.116</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26 V2.117</div>
   <div class="tab-add-linha"><button type="button" id="btClientes" class="bt-clientes"><b>‹</b> Voltar</button><button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button></div>
   </div>
 
@@ -2404,8 +2404,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <dt>NDMI (umidade)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
               <dt>RVI (radar)</dt><dd><i>Radar Vegetation Index</i>, do satélite de <b>radar</b>: <b>enxerga através das nuvens</b>. Mostra vigor e biomassa pela forma como a lavoura devolve o sinal do radar (verde = mais biomassa). Vem da passagem mais próxima da data escolhida (até 6 dias), por isso tem <b>data própria</b>. Use quando a imagem vier com nuvem. A imagem é mais "granulada" que as outras imagens. <b>Toque de novo no botão RVI</b> para alternar para o <b>RVI 30m</b> (média de 3×3 pixels): sem o granulado, mais fácil de ler, mas com menos detalhe. Com a lavoura ainda aberta, o radar mostra mais o <b>solo</b> (umidade, rugosidade) do que a planta.</dd>
               <dt>Relevo</dt><dd>Mostra a <b>altitude</b> dentro do talhão: <b>azul = baixada</b>, <b>marrom = parte alta</b>. As <b>setinhas</b> apontam para onde a água escorre e a <b>linha azul</b> é o caminho por onde ela se junta. <b>Toque de novo</b> para ver só a altimetria. Use para ver se a mancha do NDVI cai na baixada (botão de comparar). O dado é de 30 em 30 metros: serve para o desenho geral do terreno, <b>não para curva de nível, terraço ou drenagem</b>. Em talhão muito plano o caminho da água pode sair errado, e onde tem mata ele mede a copa. Não muda com a data. Precisa de internet só na primeira vez. Fonte: Copernicus DEM (© DLR e Airbus, União Europeia/ESA), via Mapterhorn.</dd>
-              <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI de 1º de novembro a 31 de dezembro</b>, fase inicial da lavoura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
-              <dt>Zonas NDRE</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDRE de dezembro a janeiro</b>, com a lavoura já fechada, quando o NDVI satura. Em cada safra, as imagens limpas do período são juntadas num mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (vigor no pico, nitrogênio); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
+              <dt>Zonas NDVI</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDVI da fase de crescimento</b>, entre 1º de novembro e 15 de janeiro. Em cada safra, o app escolhe para o talhão só as imagens limpas com NDVI médio de 0,3 a 0,8: antes disso aparece mais solo e palha, e depois o NDVI satura. Elas formam o mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (stand, arranque); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
+              <dt>Zonas NDRE</dt><dd>Compilado de todas as safras <b>desde 2020</b> (20/21 em diante), usando o <b>NDRE do pico da lavoura</b>, entre dezembro e fevereiro, quando o NDVI já satura. Em cada safra, o app acha o período em que o NDRE médio do talhão foi mais alto e usa ele e os dias próximos: plantio atrasado pega mais tarde, plantio cedo pega antes, e lavoura amarelando fica fora. As imagens limpas formam o mapa do ano, comparado com a média do próprio talhão; depois os anos são cruzados. <b>Vermelho</b> = parte que fica abaixo da média safra após safra (vigor no pico, nitrogênio); <b>verde</b> = acima. Não é uma data, é o padrão das safras. Toque de novo no botão para alternar entre 5 e 3 níveis.</dd>
               <dt>False Color (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
             </dl>
             <p class="mp-guia-tit" style="font-size:13px; margin-top:4px;">Valores da legenda</p>
@@ -4269,7 +4269,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.116</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26 V2.117</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -5029,7 +5029,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - mR - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26 V2.116', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26 V2.117', mL + (pw - mL - mR) / 2, ph - mB - 1, {align:'center'});
       }
 
       const d = getFormData();
@@ -5285,7 +5285,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // ===== monitore. 2.0: ponte com o cadastro (clientes, fazendas, talhões) =====
   const cad2 = {
     el: null,
-    versao: 'V2.116',
+    versao: 'V2.117',
     mostrar(){ cad2.el.classList.remove('hidden'); lembrarLugar(); try{ const w = cad2.el.querySelector('iframe').contentWindow; w.__atualizar && w.__atualizar(); }catch(_){} },
     esconder(){ cad2.el.classList.add('hidden'); window.scrollTo(0, 0); setTimeout(lembrarLugar, 0); },
     // só grava visita que tem algo de fato (registro, ponto ou resumo), ou que já estava salva
@@ -6441,10 +6441,10 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   CAMADAS.rad30 = {curto: 'RVI 30m', titulo: 'RVI suavizado 30 m (radar)', dica: 'média de 3×3 pixels do radar, sem o granulado; verde = mais biomassa'};
   CAMADAS.ndvi.titulo = 'NDVI contrastado';
   CAMADAS.ndvif = {curto: 'NDVI 0–1', titulo: 'NDVI escala fixa (0 a 1)', dica: 'mesmas cores para todas as datas e talhões — bom para comparar'};
-  CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
-  CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI de 1/nov a 31/dez, cada safra comparada com a média do talhão'};
-  CAMADAS.zr  = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (5 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
-  CAMADAS.zr3 = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (3 níveis)', dica: 'histórico de safras: NDRE de dez a jan (lavoura fechada), cada safra comparada com a média do talhão'};
+  CAMADAS.zn  = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (5 níveis)', dica: 'histórico de safras: NDVI na fase de crescimento (1/nov a 15/jan, com NDVI médio de 0,3 a 0,8), cada safra comparada com a média do talhão'};
+  CAMADAS.zn3 = {curto: 'Zonas NDVI', titulo: 'Zonas NDVI (3 níveis)', dica: 'histórico de safras: NDVI na fase de crescimento (1/nov a 15/jan, com NDVI médio de 0,3 a 0,8), cada safra comparada com a média do talhão'};
+  CAMADAS.zr  = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (5 níveis)', dica: 'histórico de safras: NDRE no pico da lavoura (1/dez ao fim de fev), cada safra comparada com a média do talhão'};
+  CAMADAS.zr3 = {curto: 'Zonas NDRE', titulo: 'Zonas NDRE (3 níveis)', dica: 'histórico de safras: NDRE no pico da lavoura (1/dez ao fim de fev), cada safra comparada com a média do talhão'};
   CAMADAS.rel  = {curto: 'Relevo', titulo: 'Relevo e caminho da água', dica: 'azul = baixada, marrom = parte alta; setas = para onde a água escorre; linha azul = por onde ela se junta'};
   CAMADAS.rel2 = {curto: 'Relevo', titulo: 'Relevo (altimetria)', dica: 'azul = baixada, marrom = parte alta'};
   const ehRel = k => k === 'rel' || k === 'rel2';
@@ -6673,15 +6673,37 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     return feitos;
   }
   // ---------- zonas por histórico ----------
-  const JAN_Z = {ndvi: '11-01/12-31', ndre: '12-01/01-31'};
+  // V2.117: em cada safra o app olha pedaços de 10 dias e escolhe, por talhão, quais entram:
+  //   NDVI (1/nov a 15/jan): só a fase de crescimento, com NDVI médio de 0,3 até 0,8 (depois satura e quem mostra é o NDRE)
+  //   NDRE (1/dez ao fim de fev): o pico da safra (maior NDRE médio) e os pedaços vizinhos que ficam perto dele
+  const JAN_Z = {ndvi: 'v117 11-01/01-15', ndre: 'v117 12-01/02-fim'};
+  const Z_NDVI_MIN = 0.3, Z_NDVI_MAX = 0.8, Z_PICO = 0.9, Z_DIAS = 10;
   function janelasZonas(ind){
     const hoje = new Date(), lista = [];
     for(let y = 2020; y < 2100; y++){
-      const ini = ind === 'ndre' ? y + '-12-01' : y + '-11-01', fim = ind === 'ndre' ? (y + 1) + '-01-31' : y + '-12-31';
+      const ini = ind === 'ndre' ? y + '-12-01' : y + '-11-01', fim = ind === 'ndre' ? (y + 1) + ((y + 1) % 4 ? '-02-28' : '-02-29') : (y + 1) + '-01-15';
       if(new Date(fim + 'T23:59:59') > hoje) break;
       lista.push({safra: String(y % 100).padStart(2, '0') + '/' + String((y + 1) % 100).padStart(2, '0'), ini, fim});
     }
     return lista;
+  }
+  function pedacosZ(ini, fim){   // pedaços de 10 dias; sobra de até 4 dias entra no último
+    const l = [], d = x => x.toISOString().slice(0, 10), f = new Date(fim + 'T12:00:00Z');
+    for(let a = new Date(ini + 'T12:00:00Z'); a <= f;){
+      let b = new Date(a.getTime() + (Z_DIAS - 1) * 864e5); if((f - b) / 864e5 < 5) b = f;
+      l.push({ini: d(a), fim: d(b)}); a = new Date(b.getTime() + 864e5);
+    }
+    return l;
+  }
+  // quais pedaços da safra entram na conta (ps: [{k: ordem, m: média do talhão}], só os com imagem limpa)
+  function escolherZ(ind, ps){
+    if(!ps.length) return [];
+    let p = 0; ps.forEach((x, i) => { if(x.m > ps[p].m) p = i; });
+    if(ind === 'ndre') return ps.filter(x => Math.abs(x.k - ps[p].k) <= 1 && x.m >= ps[p].m * Z_PICO);
+    let i0 = 0; for(let i = 0; i <= p; i++) if(ps[i].m <= ps[i0].m) i0 = i;   // começa no ponto mais baixo antes do pico: mato de antes do plantio fica fora
+    const usa = [];
+    for(let i = i0; i <= p; i++){ if(ps[i].m > Z_NDVI_MAX) break; if(ps[i].m >= Z_NDVI_MIN) usa.push(ps[i]); }
+    return usa;
   }
   // V2.115: deixa as zonas prontas na imagem atual dos talhões: já feitas, guardadas no aparelho ou calculadas (com internet)
   async function garantirZonas(ind, nomes, naComparacao){
@@ -6694,45 +6716,74 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       if(rec && rec.ult === ult && rec.jan === JAN_Z[ind] && rec.c5 && Math.abs(rec.wM - x.wM) < 2 && Math.abs(rec.hM - x.hM) < 2){ x.camadas[base] = rec.c5; x.camadas[base + '3'] = rec.c3; faltam.splice(faltam.indexOf(n), 1); }
     }
     if(!faltam.length) return {ok: true, calculou: false};
-    if(!await calcularZonas(ind, faltam, naComparacao)) return {ok: false};
-    faltam.forEach(n => { const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas) cacheGuardarZ(n, base, {c5: x.camadas[base], c3: x.camadas[base + '3'], ult, jan: JAN_Z[ind], wM: x.wM, hM: x.hM}); });
+    if(!await calcularZonas(ind, faltam, naComparacao)){
+      // sem internet: usa as zonas que já estavam no aparelho, mesmo calculadas do jeito antigo
+      for(const n of faltam){
+        const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas) continue;
+        const rec = await cachePegarZ(n, base);
+        if(rec && rec.c5 && Math.abs(rec.wM - x.wM) < 2 && Math.abs(rec.hM - x.hM) < 2){ x.camadas[base] = rec.c5; x.camadas[base + '3'] = rec.c3; }
+      }
+      if(!nomes.every(n => S.ndvi[n].camadas[base] && S.ndvi[n].camadas[base].zonas)) return {ok: false};
+      toast('Mostrando as zonas que já estavam no celular. Com internet, toque de novo para atualizar.', 4000);
+      return {ok: true, calculou: true};
+    }
+    faltam.forEach(n => { const x = S.ndvi[n]; if(x.camadas[base] && x.camadas[base].zonas && x.camadas[base].zonas.jan === JAN_Z[ind] && !x.camadas[base].zonas.falta) cacheGuardarZ(n, base, {c5: x.camadas[base], c3: x.camadas[base + '3'], ult, jan: JAN_Z[ind], wM: x.wM, hM: x.hM}); });
     return {ok: true, calculou: true};
   }
   async function calcularZonas(ind, nomes, naComparacao){
     const jan = janelasZonas(ind);
-    const acc = {};
-    let feitas = 0, erro = '';
-    try{
-      for(let j = 0; j < jan.length; j++){
-        processando('Zonas ' + ind.toUpperCase() + ': safra ' + jan[j].safra + ' (' + (j + 1) + ' de ' + jan.length + ')...');
-        let t;
+    const acc = {}, falta = [];
+    let feitas = 0, erro = '', parar = false;
+    const pedir = async pd => {
+      for(let tent = 0; ; tent++){
         try{
-          const r = await api('/zonas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bbox: bboxFazenda(nomes), ini: jan[j].ini, fim: jan[j].fim, indice: ind})});
-          t = lerGeoTiff(new Uint8Array(await r.arrayBuffer()));
-        }catch(err){ erro = err.message; if(/caminho n/i.test(err.message)) break; continue; }
-        const v = t.bandas[0];
-        const dx = (t.geo.e - t.geo.w) / t.W, dy = (t.geo.n - t.geo.s) / t.H;
-        nomes.forEach(nome => {
-          const tl = S.talhoes.find(x => x.nome === nome); if(!tl) return;
-          const bb = bboxDe(tl.rings);
-          const c0 = Math.max(0, Math.floor((bb.w - t.geo.w) / dx) - 3), c1 = Math.min(t.W, Math.ceil((bb.e - t.geo.w) / dx) + 3);
-          const r0 = Math.max(0, Math.floor((t.geo.n - bb.n) / dy) - 3), r1 = Math.min(t.H, Math.ceil((t.geo.n - bb.s) / dy) + 3);
-          const w = c1 - c0, h = r1 - r0; if(w < 3 || h < 3) return;
-          let A = acc[nome];
-          if(!A){
-            const g = {W: w, H: h, w: t.geo.w + c0 * dx, e: t.geo.w + c1 * dx, n: t.geo.n - r0 * dy, s: t.geo.n - r1 * dy};
-            A = acc[nome] = {g, w, h, masc: mascaraTalhao(tl, g), soma: new Float32Array(w * h), n: new Uint8Array(w * h), anos: [], dxM: dx * mLng((bb.n + bb.s) / 2), dyM: dy * mLat};
+          const r = await api('/zonas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bbox: bboxFazenda(nomes), ini: pd.ini, fim: pd.fim, indice: ind})});
+          return lerGeoTiff(new Uint8Array(await r.arrayBuffer()));
+        }catch(err){ erro = err.message; if(/caminho n/i.test(erro)){ parar = true; return null; } if(tent >= 1) return null; await new Promise(k => setTimeout(k, 1200)); }
+      }
+    };
+    try{
+      for(let j = 0; j < jan.length && !parar; j++){
+        processando('Zonas ' + ind.toUpperCase() + ': safra ' + jan[j].safra + ' (' + (j + 1) + ' de ' + jan.length + ')...');
+        const pds = pedacosZ(jan[j].ini, jan[j].fim), porT = {};
+        let prox = 0, ruim = false;
+        const fila = async () => {
+          while(prox < pds.length && !ruim){
+            const k = prox++, t = await pedir(pds[k]); if(!t){ ruim = true; return; }
+            const v = t.bandas[0], dx = (t.geo.e - t.geo.w) / t.W, dy = (t.geo.n - t.geo.s) / t.H;
+            nomes.forEach(nome => {
+              const tl = S.talhoes.find(x => x.nome === nome); if(!tl) return;
+              const bb = bboxDe(tl.rings);
+              const c0 = Math.max(0, Math.floor((bb.w - t.geo.w) / dx) - 3), c1 = Math.min(t.W, Math.ceil((bb.e - t.geo.w) / dx) + 3);
+              const r0 = Math.max(0, Math.floor((t.geo.n - bb.n) / dy) - 3), r1 = Math.min(t.H, Math.ceil((t.geo.n - bb.s) / dy) + 3);
+              const w = c1 - c0, h = r1 - r0; if(w < 3 || h < 3) return;
+              let A = acc[nome];
+              if(!A){
+                const g = {W: w, H: h, w: t.geo.w + c0 * dx, e: t.geo.w + c1 * dx, n: t.geo.n - r0 * dy, s: t.geo.n - r1 * dy};
+                A = acc[nome] = {g, w, h, masc: mascaraTalhao(tl, g), soma: new Float32Array(w * h), n: new Uint8Array(w * h), anos: [], usadas: [], dxM: dx * mLng((bb.n + bb.s) / 2), dyM: dy * mLat};
+              }
+              if(A.w !== w || A.h !== h) return;
+              const vv = recorte(v, t.W, c0, r0, w, h);
+              let s = 0, s2 = 0, nn = 0, tot = 0;
+              for(let i = 0; i < vv.length; i++) if(A.masc[i]){ tot++; if(isFinite(vv[i])){ s += vv[i]; s2 += vv[i] * vv[i]; nn++; } }
+              if(nn < 20 || nn < tot * 0.5) return;   // pouca imagem limpa no talhão nesses dias
+              const m = s / nn;
+              (porT[nome] = porT[nome] || []).push({k, m, sd: Math.sqrt(Math.max(1e-9, s2 / nn - m * m)), vv});
+            });
           }
-          if(A.w !== w || A.h !== h) return;
-          const vv = recorte(v, t.W, c0, r0, w, h);
-          let s = 0, s2 = 0, nn = 0, tot = 0;
-          for(let i = 0; i < vv.length; i++) if(A.masc[i]){ tot++; if(isFinite(vv[i])){ s += vv[i]; s2 += vv[i] * vv[i]; nn++; } }
-          if(nn < 20 || nn < tot * 0.5) return;   // safra com pouca imagem limpa no talhão: fica de fora
-          const m = s / nn, sd = Math.sqrt(Math.max(1e-9, s2 / nn - m * m));
-          for(let i = 0; i < vv.length; i++) if(A.masc[i] && isFinite(vv[i])){ A.soma[i] += (vv[i] - m) / sd; A.n[i]++; }
-          A.anos.push(jan[j].safra);
-        });
+        };
+        await Promise.all([fila(), fila(), fila()]);
+        if(ruim){ falta.push(jan[j].safra); if(!feitas && falta.length >= 2) break; continue; }   // sem resposta: a safra fica de fora, para não escolher errado
         feitas++;
+        Object.keys(porT).forEach(nome => {
+          const A = acc[nome], usa = escolherZ(ind, porT[nome].sort((a, b) => a.k - b.k)); if(!usa.length) return;
+          for(let i = 0; i < A.soma.length; i++) if(A.masc[i]){   // cada safra pesa igual, com um ou vários pedaços
+            let s = 0, q = 0; usa.forEach(x => { if(isFinite(x.vv[i])){ s += (x.vv[i] - x.m) / x.sd; q++; } });
+            if(q){ A.soma[i] += s / q; A.n[i]++; }
+          }
+          A.anos.push(jan[j].safra);
+          A.usadas.push(jan[j].safra + ': ' + pds[usa[0].k].ini.split('-').reverse().slice(0, 2).join('/') + ' a ' + pds[usa[usa.length - 1].k].fim.split('-').reverse().slice(0, 2).join('/'));
+        });
       }
     } finally { fimProcessando(); }
     let n = 0;
@@ -6749,12 +6800,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         const cls = new Int8Array(mm.length).fill(-1), ha = new Array(niv).fill(0);
         for(let i = 0; i < mm.length; i++) if(isFinite(mm[i])){ const z = (mm[i] - me) / sd; let c = 0; while(c < cortes.length && z >= cortes[c]) c++; cls[i] = c; ha[c] += haPx; }
         o.camadas[niv === 5 ? base : base + '3'] = {img: pngDe(A.w, A.h, i => cls[i] >= 0 ? COR_Z[niv][cls[i]] : null), vmin: 0, vmax: niv - 1, med: NaN,
-          zonas: {niveis: niv, ha, anos: A.anos.length, safras: A.anos[0] + ' a ' + A.anos[A.anos.length - 1], indice: ind, jan: JAN_Z[ind]}};
+          zonas: {niveis: niv, ha, anos: A.anos.length, safras: A.anos[0] + ' a ' + A.anos[A.anos.length - 1], indice: ind, jan: JAN_Z[ind], usadas: A.usadas, falta: falta.length ? falta : undefined}};
       });
       n++;
     });
     if(!n){ toast(feitas ? 'Não deu para montar as zonas: poucas safras com imagem limpa neste talhão.' : 'Não consegui buscar o histórico: ' + (/caminho n/i.test(erro) ? 'o intermediário ainda não foi atualizado para as zonas.' : !erro || /failed to fetch|network|load failed/i.test(erro) ? 'confira a internet e tente de novo.' : erro), 4500); return 0; }
-    toast('Zonas ' + ind.toUpperCase() + ' prontas (' + n + (n > 1 ? ' talhões' : ' talhão') + ') ✓' + (naComparacao ? '' : ' Toque de novo para 3 níveis.'), 3000);
+    toast('Zonas ' + ind.toUpperCase() + ' prontas (' + n + (n > 1 ? ' talhões' : ' talhão') + ') ✓' + (falta.length ? ' Faltou a safra ' + falta.join(', ') + ', por falha na internet.' : naComparacao ? '' : ' Toque de novo para 3 níveis.'), falta.length ? 5000 : 3000);
     return n;
   }
   // Sentinel-1 (radar): RVI = 4·VH/(VV+VH), recortado em cada talhão na mesma grade do Sentinel-2
@@ -9562,7 +9613,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         $('mpLegBarra').classList.add('hidden'); $('mpLegMin').textContent = ''; $('mpLegMax').textContent = ''; $('mpLegMeio').textContent = '';
         legZ.innerHTML = Z.ha.map((h, j) => `<span><i style="background:rgb(${COR_Z[Z.niveis][j].join(',')})"></i>${NOME_Z[Z.niveis][j]}: ${h.toFixed(1).replace('.', ',')} ha</span>`).join('');
         legZ.classList.remove('hidden');
-        $('mpAjusteInfo').textContent = C.titulo + ' · ' + Z.anos + ' safras (' + Z.safras + '). ' + C.dica + '. Toque de novo no botão para ' + (Z.niveis === 5 ? '3' : '5') + ' níveis.';
+        $('mpAjusteInfo').textContent = C.titulo + ' · ' + Z.anos + ' safras (' + Z.safras + '). ' + C.dica + '.' + (Z.usadas ? ' Período usado em cada safra: ' + Z.usadas.join('; ') + '.' : '') + ' Toque de novo no botão para ' + (Z.niveis === 5 ? '3' : '5') + ' níveis.';
         $('mpGuiaAtual').textContent = 'Agora: ' + $('mpAjusteInfo').textContent;
       } else legZ.classList.add('hidden');
       return;
